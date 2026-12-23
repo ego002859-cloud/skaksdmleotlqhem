@@ -157,11 +157,17 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 .ckr{display:flex;align-items:center;gap:8px;padding:3px 0}.ckr .cb{width:18px;height:18px;accent-color:var(--blue);flex-shrink:0}
 .ckr .ckt{flex:1;min-width:0}.ckr .ckx{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;padding:0 6px}
 @media(max-width:820px){.dayc.two{display:block}.dlist{border-right:0;border-bottom:1px solid var(--line)}}
-.vlock{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:56px 20px;max-width:340px;margin:0 auto}
-.vlock[hidden]{display:none}.vl-ico{font-size:38px}.vlock h2{font-size:18px}.vlock p{font-size:13px;color:var(--muted);line-height:1.6}
-.vlock input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px 14px;font-size:16px;text-align:center;outline:none;color:var(--text)}
-.vlock .btn{width:100%;padding:12px}.vl-err{min-height:18px;font-size:12px;color:var(--red)}
-#page-notes.locked .notes,#page-notes.locked .topline .btn.primary{display:none}
+.vlock{display:grid;gap:9px;max-width:420px;margin:0 auto;padding-top:28px}
+.vlock[hidden]{display:none}.vl-ico{font-size:30px}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;display:grid;gap:10px;justify-items:center;text-align:center;min-width:0}
+.vcard h2{font-size:16px}.vcard p{font-size:12.5px;color:var(--muted);line-height:1.5}
+.vline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%}
+.vline input{min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 13px;font-size:16px;outline:none;color:var(--text)}
+.vline input:disabled{opacity:.5}.vline .btn{padding:0 16px;font-size:14px}
+.vl-err{font-size:12px;color:var(--red)}.vl-err:empty{display:none}
+.vmemo{justify-items:stretch;text-align:left;padding:14px}.vmemo h4{font-size:14.5px}
+.vwait{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:5px;font-size:13px;color:#c3cad8}.vwait:empty{display:none}.vwait small{color:#5f6775;font-size:12px;line-height:1.6}
+#page-notes.locked .notes,#page-notes.locked .topline .btn{display:none}
 
 /* CALENDAR */
 .cal-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
@@ -183,7 +189,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 
 /* NOTES */
 #page-notes .wrap{max-width:none}   /* 노트도 창 너비 꽉 차게(일정 탭과 같은 여백) */
-.notes{display:grid;grid-template-columns:clamp(240px,20vw,320px) minmax(0,1fr);gap:12px;height:calc(100vh - 140px);min-height:380px}
+.notes{display:grid;grid-template-columns:clamp(280px,26vw,330px) minmax(0,1fr);gap:12px;height:calc(100vh - 140px);min-height:380px}
 .notes-list{overflow:auto;display:flex;flex-direction:column;gap:5px;flex:1;min-height:0}
 .note-it{padding:9px 11px;border-radius:9px;background:var(--panel2);border:1px solid #202532;cursor:pointer}
 .note-it.active{border-color:var(--blue)}.note-it b{font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.note-it small{color:var(--muted);font-size:10px}
@@ -219,7 +225,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
   /* 폰 노트 = 아이폰 메모처럼 세 화면: 폴더 → 메모 목록 → 메모 */
   .ftree-head{display:none!important}
   #page-notes .notes{display:block;height:auto}
-  #page-notes[data-v=folders] .notes-side>:not(.ftree):not(.note-q),#page-notes[data-v=folders] .note-ed{display:none}
+  #page-notes[data-v=folders] .note-ed{display:none}
   #page-notes[data-v=folders] .ftree{display:block;max-height:none;padding:4px 0;border-radius:16px}
   #page-notes[data-v=list] .ftree,#page-notes[data-v=list] .note-ed{display:none}
   #page-notes[data-v=list] .notes-list{max-height:none}
@@ -333,7 +339,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 .slash i{font-style:normal;width:20px;text-align:center;color:var(--muted)}
 .note-meta{font-size:10px;color:#5f6775;white-space:nowrap}
 .note-ed{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden;position:relative}
-.note-ed.none>*{visibility:hidden}.note-ed.none::after{content:'왼쪽 폴더에서 노트를 고르거나 「+ 새 노트」';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5f6775;font-size:13px}
+.note-ed.none>*{visibility:hidden}.note-ed.none::after{content:'왼쪽에서 노트를 고르거나 「+ 새 노트」';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5f6775;font-size:13px}
 .note-ed input{border:0;background:transparent;padding:14px 16px 6px;font-size:17px;font-weight:700;outline:none}
 
 .note-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
@@ -755,6 +761,126 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
   #page-cal .dpanel{position:static;transform:none;width:auto;max-width:none;box-shadow:none;border-left:0;background:transparent;z-index:auto;padding:6px 14px 26px}   /* 폰: 그날 목록이 달력 아래에 늘 붙어 있다 */
   #page-cal .dp-x,#page-cal.list .dpanel{display:none}
 }
+/* 12-23g 편집 장부: '편집' = 세 업체 한 화면(PC 세 칸 · 폰은 편집→컨펌→촬영 순 목록) · 줄마다 버튼 하나 = 다음 단계 · 줄을 누르면 편 하나 창 · 완료 기록 */
+#page-ed .wrap{max-width:1200px}
+.ed-lnk{color:var(--yellow);font-size:13.5px;font-weight:700;white-space:nowrap;cursor:pointer;align-self:center}
+.ed-add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px;margin-bottom:12px}
+.ed-add input{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:13.5px;min-width:0;width:100%;outline:none}.ed-add input:focus{border-color:#34405a}
+.ed-chs{display:flex;gap:6px}
+.ed-ch{border:1px solid var(--line);background:transparent;border-radius:99px;padding:7px 12px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}
+.ed-ch.on{background:#1a2130;color:#fff;border-color:#2e3a52}
+.ed-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ed-col{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ed-col h5{font-size:13.5px;display:flex;align-items:baseline;gap:7px}.ed-col h5 span{color:var(--muted);font-weight:600}.ed-col h5 small{margin-left:auto;font-weight:400;font-size:11px;color:#5f6775}.ed-col h5 i{font-style:normal}
+.ed-cd{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;cursor:pointer}
+.ed-cd:hover{border-color:#34405a}
+.ed-cd .t{display:flex;align-items:center;gap:7px;min-width:0}.ed-cd .t b{font-size:14px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-cd .m{grid-column:1;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ed-cd .m em{font-style:normal;color:var(--red);font-weight:700}
+.ed-cd .a{grid-column:2;grid-row:1/span 2;display:flex;gap:6px}
+.ed-go{border:1px solid #2e3a52;background:#1a2130;color:#dce6f7;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+.ed-go.ok{background:#12301f;border-color:#1f5a3a;color:#7ee8b8}.ed-go.back{background:transparent;border-color:var(--line);color:var(--muted);font-weight:600}
+.ed-none{font-size:12px;color:#5f6775;padding:6px 2px}.ed-empty{display:none}
+.ed-donebar{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;align-items:center;gap:14px;font-size:13px;flex-wrap:wrap;margin-top:12px}
+.ed-donebar b{font-size:14px}.ed-donebar span{display:flex;align-items:center;gap:6px;color:#c3cad8}.ed-donebar .sp{flex:1}.ed-donebar a{color:var(--yellow);font-weight:700;cursor:pointer}
+.ed-links{gap:6px 12px;font-size:12.5px;color:var(--muted);padding:18px 2px 0;flex-wrap:wrap}.ed-links a{color:#c3cad8;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.kan .ed-cd{margin-top:6px}#edList .r>span:first-child{cursor:pointer}
+/* 완료 기록 */
+.ed-lt{align-items:center}.ed-lt h1{font-size:20px;letter-spacing:-.5px}@media(min-width:821px){.ed-lt{justify-content:flex-start;gap:16px}}
+.ed-mon{display:flex;align-items:center;justify-content:center;gap:18px;font-size:13.5px;color:#5f6775;margin-bottom:12px}.ed-mon b{font-size:17px;color:#fff}.ed-mon a{cursor:pointer;padding:8px 4px}.ed-mon a.dim{opacity:.35;cursor:default}
+.ed-tot{display:grid;gap:10px;margin-bottom:6px}.ed-tot h4{font-size:15px}.ed-tot h4 small{font-weight:400;color:var(--muted);font-size:12.5px;margin-left:6px}
+.ed-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ed-tiles div{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 10px;font-size:11.5px;color:var(--muted);display:grid;gap:2px;min-width:0}.ed-tiles b{font-size:20px;color:#fff}
+.ed-tiles span{display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 28px;align-items:start}
+.ed-dl h6{font-size:12px;color:#c3cad8;padding:10px 2px 4px;display:flex;align-items:center;gap:6px}
+.ed-dl .r{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid #161b24;font-size:14.5px;cursor:pointer}
+.ed-dl .r span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ed-dl .r span::before{content:'✓ ';color:#7ee8b8}
+.ed-dl .r small{color:#5f6775;font-size:12px;white-space:nowrap;align-self:center}
+.ed-note{font-size:12px;color:var(--muted);padding:12px 2px}
+/* 편 하나 창 */
+.modal.eds{display:grid;gap:14px;background:#12151d;padding-top:10px}
+.eds .hd{width:38px;height:4px;border-radius:9px;background:#3a4152;justify-self:center}
+.eds .ti{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:13px 14px;font-size:18px !important;font-weight:700;outline:none;width:100%;min-width:0}
+.eds .efl{display:grid;gap:7px}.eds .efl>label{font-size:11.5px;color:#5f6775;font-weight:700}
+.eds .pick{display:grid;gap:6px}.eds .pick.c3g{grid-template-columns:repeat(3,minmax(0,1fr))}.eds .pick.c4g{grid-template-columns:repeat(4,minmax(0,1fr))}
+.eds .pick button{border:1px solid var(--line);background:transparent;border-radius:11px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;color:var(--muted);cursor:pointer;min-width:0;padding:0 4px}
+.eds .pick button.on{background:#1a2130;color:#fff;border-color:#4b6396;font-weight:700}
+.eds .hint{font-size:12px;color:var(--muted)}
+.eds .dates{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.eds .dates label{position:relative;border:1px solid var(--line);border-radius:11px;padding:8px 10px;font-size:11.5px;color:#5f6775;cursor:pointer;min-width:0}.eds .dates label.no{cursor:default;opacity:.55}
+.eds .dates b{display:block;font-size:14.5px;color:#e6eaf2;margin-top:2px}.eds .dates em{font-style:normal;color:var(--red);font-size:11.5px;font-weight:700}.eds .dates em.g{color:var(--muted);font-weight:500}
+.eds .dates input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.eds .memo{border:1px solid var(--line);background:var(--panel2);border-radius:11px;padding:12px 13px;font-size:15px;color:#dfe4ee;outline:none;width:100%;min-height:52px;resize:vertical}
+.eds .foot{display:flex;justify-content:space-between;align-items:center}.eds .del{border:0;background:transparent;color:var(--red);font-size:14px;font-weight:600;cursor:pointer;padding:10px 4px}.eds .foot .btn{padding:11px 22px;font-size:14px}
+.dp-it.edd{cursor:pointer}.dp-it.edd .tm{color:#7ee8b8}
+@media(min-width:821px){.ed-board{min-height:calc(100dvh - 318px)}.eds .hd{display:none}}
+@media(max-width:820px){
+  .ed-add{grid-template-columns:minmax(0,1fr)}.ed-add input{padding:12px 13px}
+  .ed-chs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ed-ch{justify-content:center;padding:10px 4px;font-size:13.5px}
+  .ed-board{grid-template-columns:minmax(0,1fr);gap:10px}
+  .ed-col{background:transparent;border:0;border-radius:0;padding:0}.ed-col.wip{order:1}.ed-col.confirm{order:2}.ed-col.todo{order:3}.ed-col.none{display:none}
+  .ed-col h5{color:#c3cad8;padding:4px 2px 0}.ed-col h5 span{color:#c3cad8;font-weight:700}.ed-col h5 small{font-size:11.5px}
+  .ed-cd{padding:12px}.ed-cd .t b{font-size:15.5px}.ed-cd .m{font-size:12.5px}
+  #page-ed .ed-go{padding:11px 12px;font-size:13.5px;min-height:44px;display:grid;place-items:center}
+  .ed-donebar{display:none}.ed-empty{display:block;font-size:13px;color:#5f6775;padding:14px 2px}
+}
+
+/* 12-23g 노트 업그레이드(시안_노트업그레이드): 첫 화면 = 최근 노트 · 검색하면 찾은 줄 · 휴지통 · 폰 큰 버튼 6개 */
+.nq-w{position:relative}.nq-w .note-q{padding-right:34px}.note-q::-webkit-search-cancel-button{display:none}
+#noteQx{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;background:transparent;color:var(--muted);font-size:13px;cursor:pointer;border-radius:8px}#noteQx[hidden]{display:none}
+.nseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}.nseg[hidden]{display:none}
+.nseg button{border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);padding:7px 0;border-radius:7px;cursor:pointer}.nseg button.on{background:#262c3a;color:#fff}
+.ncnt{font-size:11.5px;color:var(--muted);padding:2px 4px}.ncnt[hidden]{display:none}.ncnt a{color:var(--yellow);font-weight:600;cursor:pointer;margin-right:8px}
+.ftree{scrollbar-width:thin;scrollbar-color:#2a3140 transparent}
+.ftree h6{font-size:10.5px;color:#5f6775;font-weight:700;letter-spacing:.04em;padding:11px 8px 4px;margin:0}
+.nr{padding:9px;border-radius:10px;min-width:0;cursor:pointer}.nr:hover{background:#151a24}.nr.on{background:#1a2130;outline:1px solid #2e3a52}
+.nr .l1{display:flex;gap:8px;align-items:baseline}.nr .l1 b{flex:1;min-width:0;font-size:13.5px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nr .l1 time{font-size:10.5px;color:#5f6775;flex-shrink:0}
+.nr .l2{font-size:12px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nr .l2 i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:1px}.nr .l2 u{text-decoration:none;color:#c3cad8}
+.nr mark{background:#5c4a12;color:#ffe9a8;border-radius:3px;padding:0 2px}
+.ntr{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:10px 9px;border-top:1px solid #1a1f29;font-size:12.5px;color:var(--muted);cursor:pointer}.ntr:hover{color:#dfe4ee}.ntr span{font-size:11px;font-variant-numeric:tabular-nums}
+.ndel{display:flex;gap:6px}
+.nb-more{display:none}
+@media(max-width:820px){
+  .nq-w .note-q{padding:11px 40px 11px 13px;border-radius:10px}#noteQx{width:40px;height:40px;font-size:15px}
+  .nseg button{font-size:14px;padding:9px 0}
+  #page-notes .ftree.flat{border:0;background:transparent;padding:0;border-radius:0}
+  .ftree h6{font-size:11.5px;padding:12px 4px 2px}
+  .nr{padding:11px 6px;border-bottom:1px solid #161b24;border-radius:0}.nr.on{background:none;outline:0}
+  .nr .l1 b{font-size:15.5px}.nr .l1 time{font-size:11.5px}.nr .l2{font-size:13px;margin-top:4px}
+  .ntr{padding:14px 8px;font-size:15px;border-top:0}.ntr span{font-size:14px}
+  .vlock{padding-top:0}
+  /* 폰 편집: 맨 윗줄 = ‹ 노트 · 폴더 · 고정, 그 아래 큰 버튼 6개(체크·목록·제목·굵게·말로·더). 나머지 서식은 '더'를 누르면 둘째 줄에 */
+  .nm-edhead{gap:8px;padding:10px 10px 0;margin-bottom:0}
+  .nm-edhead .nm-back{flex:1;text-align:left;max-width:none}
+  .nm-edhead select{min-width:0;max-width:46vw;height:40px;background:var(--panel2);border:1px solid var(--line);color:#dfe4ee;border-radius:10px;padding:0 10px;text-overflow:ellipsis}
+  .nm-edhead #notePin{flex-shrink:0;width:44px;height:40px;border:1px solid var(--line);background:var(--panel2);border-radius:10px;font-size:15px;padding:0;cursor:pointer}
+  .nm-edhead #notePin{opacity:1}.nm-edhead #notePin.on{border-color:#5a4a1a;background:#2b2612}
+  .note-bar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:0 10px 10px;overflow:visible}
+  .note-bar>*{display:none}
+  .note-bar>[data-l]:not([hidden]){display:grid;place-items:center;align-content:center;gap:2px;min-width:0;height:50px;padding:0;border:1px solid var(--line);background:var(--panel2);border-radius:11px;font-size:17px;font-weight:700;color:#e6eaf2}
+  .note-bar>[data-l].rec{background:#3a1717}
+  .note-bar>[data-l]::after{content:attr(data-l);font-size:10px;font-weight:500;color:var(--muted);font-style:normal;text-decoration:none}
+  .note-ed.more .note-bar>button:not([data-l]):not([hidden]){display:block;order:1;min-width:0;height:40px;margin:0;border:1px solid var(--line);border-radius:9px;font-size:15px;color:#c7cdd6}
+  .note-ed.more .nb-more{border-color:#3a4a66;background:#1a2130}
+  .note-foot .btn.sm{padding:9px 12px;font-size:13px}
+  .note-foot .ndel{margin-left:auto}
+  #noteTitle{font-size:20px !important;padding:14px 14px 10px}
+  #page-notes .page-title p{display:none}
+}
+/* 12-23h 노트의 체크 줄 → 할 일: 고른 줄 + 바로 아래 버튼 줄 · 보낸 줄 꼬리표 · 노트 아래 건수 */
+.ed .b.ntdsel{z-index:0;padding-bottom:52px}
+.ed .b.ntdsel::before{content:'';position:absolute;z-index:-1;inset:-3px -9px 49px;background:#1a2130;border-radius:9px}
+.ed .b[data-tdl]{display:flow-root}                                   /* 꼬리표(오른쪽에 띄움)가 아랫줄로 넘치지 않게 */
+.ed .b[data-tdl]::before{content:attr(data-tdl);float:right;margin:1px 0 0 8px;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--purple);border:1px solid #3d3360;background:#1b1730;border-radius:99px;padding:1px 9px;white-space:nowrap}
+@media (max-width:820px),(pointer:coarse){.ed .b[data-tdl]::before{line-height:1.7;margin-top:1.4px}}   /* 글자가 큰 화면(폰·터치)은 시안 크기 그대로 */
+.ntdbar{position:absolute;z-index:19;display:flex;gap:6px}.ntdbar[hidden]{display:none}
+.ntdbar button,.ntdbar label{position:relative;font:inherit;font-size:13.5px;font-weight:700;line-height:1.2;border:1px solid var(--line);background:var(--panel2);color:#dfe4ee;border-radius:10px;padding:9px 12px;white-space:nowrap;cursor:pointer}
+.ntdbar .go{background:var(--purple);border-color:var(--purple);color:#140d24}
+.ntdbar input{position:absolute;inset:0;width:100%;height:100%;padding:0;opacity:0;font-size:16px;cursor:pointer}
+.ntd-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}.ntd-foot[hidden]{display:none}
+.ntd-foot b{color:#dfe4ee;font-weight:600}.ntd-foot a{color:inherit;cursor:pointer;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -772,7 +898,7 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
 <section class="page" id="page-today"><div class="wrap">
   <div class="topline">
     <div class="page-title"><h1>오늘</h1><p id="todayDate"></p></div>
-    <div class="tbtns"><span id="mStatus" style="font-size:11px;color:var(--muted)"></span><button class="btn sm ph-only" onclick="goPage('cal')">달력</button><button class="btn sm ph-only" onclick="tlShow()">시간표</button><button class="btn sm ph-only" onclick="openM('moreModal')" aria-label="더 보기">⋯</button></div>
+    <div class="tbtns"><span id="mStatus" style="font-size:11px;color:var(--muted)"></span><button class="btn sm ph-only" onclick="goPage('cal')">달력</button><button class="btn sm ph-only" onclick="goPage('notes')">노트</button><button class="btn sm ph-only" onclick="tlShow()">시간표</button><button class="btn sm ph-only" onclick="openM('moreModal')" aria-label="더 보기">⋯</button></div>
   </div>
   <div class="t2" id="t2">
     <div class="t2m">
@@ -849,32 +975,38 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
 <section class="page" id="page-notes"><div class="wrap">
   <div class="topline"><div class="page-title"><h1>노트</h1><p>회의 · 교육 · 메모</p></div><span style="display:flex;gap:8px"><button class="btn" id="vaultBtn" onclick="openVault(true)">🔒 잠금 켜기</button><button class="btn primary" onclick="newNote()">+ 새 노트</button></span></div>
   <div class="vlock" id="vaultLock" hidden>
-    <div class="vl-ico">🔒</div><h2>잠긴 노트</h2><p>비밀번호를 입력하면 열립니다.<br>이 기기와 시트에 있는 건 암호문뿐입니다.</p>
-    <input id="vaultPw" type="password" placeholder="비밀번호" autocomplete="current-password" onkeydown="if(event.key==='Enter'&&!event.isComposing)vaultTry()">
-    <button class="btn primary" onclick="vaultTry()">잠금 해제</button><div class="vl-err" id="vaultErr"></div>
+    <div class="vcard"><div class="vl-ico">🔒</div><h2>노트가 잠겨 있어요</h2><p>비밀번호를 넣으면 열립니다</p>
+      <div class="vline"><input id="vaultPw" type="password" placeholder="비밀번호" autocomplete="current-password" onkeydown="if(event.key==='Enter'&&!event.isComposing)vaultTry()"><button class="btn primary" onclick="vaultTry()">열기</button></div>
+      <div class="vl-err" id="vaultErr"></div></div>
+    <div class="vcard vmemo"><h4>잠긴 채로 메모 적기</h4>
+      <div class="vline"><input id="lkIn" placeholder="메모 적기…" enterkeyhint="done" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();lkAdd();}"><button class="btn" onclick="lkAdd()">넣기</button></div>
+      <p id="lkHint"></p><div class="vwait" id="lkWait"></div></div>
   </div>
   <div class="notes">
     <div class="notes-side">
       <div class="nm-head"><button class="nm-back" onclick="history.back()">‹ 폴더</button><b id="nmTitle"></b><span class="nm-tools" id="nmTools"></span></div>
-      <input class="note-q" id="noteQ" type="search" placeholder="검색 — 제목·내용·태그" oninput="noteQ=this.value.trim();renderNotesList()">
+      <div class="nq-w"><input class="note-q" id="noteQ" type="search" placeholder="검색 — 제목·내용·태그" oninput="noteQ=this.value.trim();renderNotesList()"><button id="noteQx" hidden aria-label="검색 지우기" onclick="$('noteQ').value='';noteQ='';renderNotesList();$('noteQ').focus()">✕</button></div>
+      <div class="nseg" id="noteSeg"><button data-t="recent" onclick="noteTabSet('recent')">최근</button><button data-t="folders" onclick="noteTabSet('folders')">폴더</button></div>
+      <div class="ncnt" id="noteCnt" hidden></div>
       <button class="ftree-head" id="ftreeHead" onclick="state.ftOpen=!state.ftOpen;persist();renderFolders()"></button>
       <div class="ftree" id="noteFolders"></div>
     </div>
     <div class="note-ed" id="noteEd">
       <div class="nm-edhead"><button class="nm-back" onclick="history.back()" id="nmEdBack">‹ 메모</button></div>
-      <input id="noteTitle" placeholder="제목 없음" oninput="noteDirty()">
+      <input id="noteTitle" placeholder="제목 없음" oninput="noteDirty()" enterkeyhint="next" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();ED().focus();setCaret(ED().querySelector('.b:not([data-t=hr])')||ED().querySelector('.b'),0);}">
       <div class="note-bar">
-        <button title="체크리스트" onclick="setBlockType('ck')">☐</button>
-        <button title="목록" onclick="setBlockType('li')">•</button>
+        <button title="체크리스트" data-l="체크" onclick="setBlockType('ck')">☐</button>
+        <button title="목록" data-l="목록" onclick="setBlockType('li')">•</button>
         <button title="번호 목록" onclick="setBlockType('ol')">1.</button>
-        <button title="소제목" onclick="setBlockType('h2')" style="font-weight:700">H</button>
-        <button title="굵게" onmousedown="event.preventDefault()" onclick="document.execCommand('bold');edChanged()" style="font-weight:800">B</button>
+        <button title="소제목" data-l="제목" onclick="setBlockType('h2')" style="font-weight:700">H</button>
+        <button title="굵게" data-l="굵게" onmousedown="event.preventDefault()" onclick="document.execCommand('bold');edChanged()" style="font-weight:800">B</button>
         <button title="기울임 (⌘I)" onmousedown="event.preventDefault()" onclick="document.execCommand('italic')" style="font-style:italic;font-family:Georgia,serif;font-weight:700">I</button>
         <button title="밑줄 (⌘U)" onmousedown="event.preventDefault()" onclick="document.execCommand('underline')" style="text-decoration:underline;font-weight:700">U</button>
         <button title="색 (⌘⇧H = 마지막 색)" class="cbtn" onmousedown="event.preventDefault()" onclick="toggleColorPop()">A</button>
         <button title="내어쓰기 (Shift+Tab)" onmousedown="event.preventDefault()" onclick="indent(null,-1)">⇤</button>
         <button title="들여쓰기 (Tab)" onmousedown="event.preventDefault()" onclick="indent(null,1)">⇥</button>
-        <button id="micBtn" title="받아쓰기 — 말하면 커서 자리에 글로 들어갑니다" onmousedown="event.preventDefault()" onclick="micToggle()">🎙</button>
+        <button id="micBtn" data-l="말로" title="받아쓰기 — 말하면 커서 자리에 글로 들어갑니다" onmousedown="event.preventDefault()" onclick="micToggle()">🎙</button>
+        <button class="nb-more" data-l="더" title="나머지 서식" onmousedown="event.preventDefault()" onclick="$('noteEd').classList.toggle('more')">⋯</button>
         <button id="nodeBtn" title="고른 문장에 깨달음·질문·실천 달기" onmousedown="event.preventDefault()" onclick="nodePop()">💡</button>
         <span class="sp"></span>
         <button id="nvBtn" class="nvb" title="넓은 창에서 오른쪽을 두 쪽으로 / 깨달음으로" onclick="noteViewToggle()">두 쪽</button>
@@ -884,9 +1016,10 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
       <div class="cpop" id="colorPop" hidden></div>
       <div class="cpop npop" id="nodePopEl" hidden><button onmousedown="event.preventDefault()" onclick="nodeAdd('k')" class="nk">💡 깨달음</button><button onmousedown="event.preventDefault()" onclick="nodeAdd('q')" class="nq">❓ 질문</button><button onmousedown="event.preventDefault()" onclick="nodeAdd('a')" class="na">✅ 실천</button><small>커서가 있는 문장에 달립니다</small></div>
       <textarea id="noteBody" hidden></textarea>
-      <div class="edw"><div class="ed" id="noteEdit" contenteditable="true" spellcheck="false"></div><div class="ed-ph">내용을 입력하세요<br><small># ## ### 제목 · - 목록 · 1. 번호 · [] 체크 · &gt; 토글 · **굵게** — 치고 스페이스. 콜아웃·코드는 / · Tab 들여쓰기</small></div><div class="bh" id="blockHandle">⋮⋮</div><div class="drop" id="dropLine"></div><div class="colrz" id="colRz"></div><div class="slash" id="slashMenu" hidden></div><svg class="nlink" id="nLink" aria-hidden="true"></svg><div class="nrail" id="nRail"></div></div>
+      <div class="edw"><div class="ed" id="noteEdit" contenteditable="true" spellcheck="false"></div><div class="ed-ph">내용을 입력하세요<br><small># ## ### 제목 · - 목록 · 1. 번호 · [] 체크 · &gt; 토글 · **굵게** — 치고 스페이스. 콜아웃·코드는 / · Tab 들여쓰기</small></div><div class="bh" id="blockHandle">⋮⋮</div><div class="ntdbar" id="ntdBar" hidden><button class="go" onmousedown="event.preventDefault()" onclick="ntdSend('')">→ 할 일로</button><button onmousedown="event.preventDefault()" onclick="ntdSend(today())">오늘</button><button onmousedown="event.preventDefault()" onclick="ntdSend(addDays(today(),1))">내일</button><label>날짜…<input type="date" id="ntdDate" aria-label="날짜를 골라 할 일로" onclick="try{this.showPicker()}catch(e){}" onchange="if(this.value){ ntdSend(this.value); this.value=''; }"></label></div><div class="drop" id="dropLine"></div><div class="colrz" id="colRz"></div><div class="slash" id="slashMenu" hidden></div><svg class="nlink" id="nLink" aria-hidden="true"></svg><div class="nrail" id="nRail"></div></div>
       <div class="nlist" id="nList"></div>
-      <div class="note-foot"><div class="chips" id="noteTags"></div><span class="note-meta" id="noteMeta"></span><span id="noteSaved"></span><button class="btn sm danger" onclick="deleteNote()">삭제</button></div>
+      <div class="ntd-foot" id="ntdFoot" hidden><span id="ntdCnt"></span><a onclick="ntdGo()">할 일 보기 ›</a></div>
+      <div class="note-foot"><div class="chips" id="noteTags"></div><span class="note-meta" id="noteMeta"></span><span id="noteSaved"></span><span class="ndel" id="noteDel"></span></div>
     </div>
   </div>
 </div></section>
@@ -895,6 +1028,16 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
   <div class="topline"><div class="page-title"><h1>채널</h1><p id="chSub"></p></div><button class="btn primary" onclick="openItem({category:state.chSel})">＋ 할 일</button></div>
   <div class="chips chs" id="chChips"></div>
   <div class="chg" id="chBody"></div>
+</div></section>
+
+<section class="page" id="page-ed"><div class="wrap">
+  <div id="edV">
+    <div class="topline"><div class="page-title"><h1>편집</h1><p id="edSub" class="pc-only"></p></div><a class="ed-lnk ph-only" id="edLnk" onclick="edView(true)"></a></div>
+    <div class="card ed-add"><input id="edNewIn" enterkeyhint="done" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();edNewAdd();}"><div class="ed-chs" id="edChs"></div></div>
+    <div class="ed-board" id="edBoard"></div>
+    <div id="edFoot"></div>
+  </div>
+  <div id="edLogV" hidden></div>
 </div></section>
 
 <section class="page" id="page-biz"><div class="biz">
@@ -973,13 +1116,23 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
 </div></div>
 <div class="overlay" id="moreModal" onclick="if(event.target===this)closeM('moreModal')"><div class="modal more">
   <h3>더</h3>
-  <button class="btn" onclick="closeM('moreModal');goCh(PD_CH.includes(state.chSel)?state.chSel:PD_CH[0])">편집 · 최고집 · 루프킹 · 상상</button>
+  <button class="btn" onclick="closeM('moreModal');goPage('ed')">편집 · 최고집 · 루프킹 · 상상</button>
   <button class="btn" onclick="closeM('moreModal');goPpl('문화부')">문화부장 · 인재</button>
   <button class="btn" onclick="closeM('moreModal');goPpl('전도')">전도 · 1년 DB</button>
   <button class="btn" onclick="closeM('moreModal');goCh('개인')">개인 할 일</button>
   <button class="btn" onclick="closeM('moreModal');goPage('gym')">운동</button>
   <button class="btn" onclick="closeM('moreModal');goPage('notes')">노트</button>
   <button class="btn" onclick="closeM('moreModal');openSettings()">설정 · 연결</button>
+</div></div>
+
+<div class="overlay" id="edModal"><div class="modal eds">
+  <div class="hd"></div>
+  <input class="ti" id="edmTitle" placeholder="편 제목" onchange="edmSet('title',this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing)this.blur()">
+  <div class="efl"><label>업체</label><div class="pick c3g" id="edmCh"></div></div>
+  <div class="efl"><label>단계 — 눌러서 바로 옮김</label><div class="pick c4g" id="edmSt"></div><div class="hint">수정 요청이 오면 '편집', 잘못 끝냈으면 완료 기록에서 열어 되돌립니다.</div></div>
+  <div class="efl"><label>날짜 — 저절로 적힘 · 눌러서 고침</label><div class="dates" id="edmDates"></div></div>
+  <div class="efl"><label>메모</label><textarea class="memo" id="edmMemo" placeholder="수정 요청 내용 등" onchange="edmSet('memo',this.value)"></textarea></div>
+  <div class="foot"><button class="del" onclick="edmDel()">지우기</button><button class="btn primary" onclick="closeM('edModal')">닫기</button></div>
 </div></div>
 
 <div class="overlay" id="pplModal"><div class="modal">
@@ -1033,7 +1186,7 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
 </div></div>
 
 <div class="overlay" id="cmdModal"><div class="modal cmd">
-  <input id="cmdIn" placeholder="찾기 · 추가 — 내일 3시 미팅 / 메모 가온파 … / 체중 72 골격근 34 체지방 18" autocomplete="off" enterkeyhint="go" oninput="cmdSel=0;cmdMsg='';cmdRender()" onkeydown="cmdKey(event)"><div class="qcats"></div>
+  <input id="cmdIn" placeholder="찾기 · 추가 — 내일 3시 미팅 / 메모 최고집 … / 체중 72 골격근 34 체지방 18" autocomplete="off" enterkeyhint="go" oninput="cmdSel=0;cmdMsg='';cmdRender()" onkeydown="cmdKey(event)"><div class="qcats"></div>
   <div id="cmdList"></div>
 </div></div>
 
@@ -1060,14 +1213,16 @@ const TEAMS = ['공연예술과','문화기획과','사진과','영상제작과'
 const PST = {문화부:['후보','연락함','면담','합류'], 전도:['대상','만남','교육 중','수료']};
 const EDU_MAX = 12;
 const ALIAS = {문화부장:'문화부', 상상:'상상스퀘어', 사업:'개인', 신차장:'개인', 신부장:'개인', 가온파:'개인', 육아:'개인'};   // 예전 분류(신부장·가온파·육아)는 개인으로 보인다 · 시트 값은 그대로
+const TRASH = '🗑';                                                    // 휴지통 = 맨 위 폴더 '🗑' (지운 노트의 폴더 앞에 붙인다 · 옛 버전에서는 그냥 '🗑' 폴더로 보인다)
 const CHS = CATS.filter(c=>c!=='운동');   // 채널 = 할 일 분류 · 편집 채널 · 노트 맨 위 폴더가 같이 쓰는 축
-const APP_VER = '12-23e 달력화면';   // 올릴 때마다 바꾼다. 설정 창에 보임 · 올리기.command 가 이 줄로 본체인지 확인
+const APP_VER = '12-23h 노트→할 일';   // 올릴 때마다 바꾼다. 설정 창에 보임 · 올리기.command 가 이 줄로 본체인지 확인
 const BIZ_URL = { shin:'', choe:'', roof:'' };   // 주소를 넣으면 사업 탭이 생긴다
 const PAGES = [
   ['week','이번 주','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'],
   ['today','오늘','<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 9h16"/></svg>'],
   ['cal','달력','<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9.3 10v10M14.7 10v10M4 15h16"/></svg>'],
-  ['ch','편집','<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>'],
+  ['ed','편집','<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>'],
+  ['ch','채널','<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>'],
   ['ppl','사람','<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.6.8 2.7 2.5 3 5.2"/></svg>'],
   ['notes','노트','<svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'],
   ['gym','운동','<svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>'],
@@ -1161,7 +1316,7 @@ async function applyServer(d){
   if(Array.isArray(d.settings) && !ps.has('rocks') && st.rocks && typeof st.rocks==='object') state.rocks=st.rocks;   // 주마다 역할별 큰 돌   // 사람 장부 = settings 한 칸(JSON)
   if(Array.isArray(d.settings)){ if(!ps.has('edDone')) state.edDone=st.edDone||null; if(!ps.has('edits') && Array.isArray(st.edits)) state.edits=st.edits; }   // 편집 장부 = settings 한 칸(JSON)
   if(Array.isArray(st.folders)){ if(!vaultOn()) state.folders=st.folders; else if(vaultKey) legacyFolders=st.folders; }
-  if(Array.isArray(srvNotes)) await mergeNotes(srvNotes);
+  if(Array.isArray(srvNotes)){ await mergeNotes(srvNotes); noteFresh(); }
 }
 let lastSync = '';
 function setSync(kind){
@@ -1246,14 +1401,20 @@ function applyLock(){
   const locked = vaultOn() && !vaultKey;
   const pg = $('page-notes'); if(pg) pg.classList.toggle('locked', locked);
   const lk = $('vaultLock'); if(lk) lk.hidden = !locked;
-  const b = $('vaultBtn'); if(b) b.textContent = !vaultOn() ? '🔒 잠금 켜기' : vaultKey ? '🔓 지금 잠그기' : '🔒 잠김';
+  const b = $('vaultBtn'); if(b) b.innerHTML = (vaultKey?'🔓':'🔒')+`<span class="pc-only">&nbsp;${!vaultOn()?'잠금 켜기':vaultKey?'지금 잠그기':'잠김'}</span>`;   // 폰은 그림만
   if(locked && pg && pg.dataset) pg.dataset.v = 'folders';
+  if(locked && $('lkIn')){ const can = mqCan(), q = (state.mq && state.mq.q) || [];
+    $('lkIn').disabled = !can;
+    $('lkHint').textContent = can ? "적은 메모는 바로 잠가 둡니다. 잠금을 풀면 '메모' 노트에 들어가요. 그 전에는 다시 볼 수 없습니다." : '이 기기에서 잠금을 한 번 풀면, 그 뒤로는 잠긴 채로도 메모할 수 있어요.';
+    setHtml('lkWait', q.length ? `<div>🔒 잠가 둔 메모 ${q.length}건</div><small>${q.slice().reverse().map(x=>lkWhen(x.at)).join(' · ')}</small>` : ''); }
 }
+function lkWhen(at){ const t = fmtStamp(at); return iso(new Date(at))===today() ? '오늘 '+t.split(' ')[1] : t; }
+function lkAdd(){ const i = $('lkIn'), v = i.value.trim(); if(v && memoAdd(v)!==false) i.value = ''; }
 function vaultLock(){
   if(!vaultOn() || !vaultKey) return;
   if(noteTimer){ clearTimeout(noteTimer); saveNote(); }            // 쓰던 것 먼저 암호화해 보낸다(키는 그 작업이 쥐고 있다)
   micStop(); vaultKey = null; state.notes = []; state.folders = []; curNote = null;
-  ['noteTitle','noteBody'].forEach(i=>{ const e=$(i); if(e) e.value=''; }); const ed=$('noteEdit'); if(ed) ed.innerHTML='';
+  ['noteTitle','noteBody'].forEach(i=>{ const e=$(i); if(e) e.value=''; }); const ed=$('noteEdit'); if(ed) ed.innerHTML=''; ntdHide();
   persist(); applyLock(); renderNotesList();
 }
 async function vaultTry(){
@@ -1263,7 +1424,7 @@ async function vaultTry(){
     const key = await deriveKey(pw, state.vault.salt, state.vault.iter);
     if(await decStr(state.vault.check, 'check', key) !== VAULT_CHECK) throw 0;
     vaultKey = key; lastActive = Date.now(); inp.value = ''; err.textContent = '';
-    await vaultLoad(); applyLock(); render(); sync();
+    await vaultLoad(); applyLock(); render(); sync().then(mqDrain);   // 최신을 받은 뒤, 잠가 둔 메모를 풀어 넣는다
   }catch(e){ err.textContent = '비밀번호가 맞지 않습니다'; inp.value = ''; inp.focus(); }
 }
 let lastActive = Date.now();                                        // 15분 동안 아무것도 안 하면 자동으로 잠근다(다른 앱에 가 있던 시간도 포함)
@@ -1290,7 +1451,7 @@ async function vaultSubmit(){
     if(!wasOn && vaultOn()) throw new Error('이미 잠금이 켜져 있습니다. 창을 닫고 기존 비밀번호로 여세요');   // 다른 기기에서 켠 잠금을 새 잠금으로 덮지 않는다
     if(state.notes.some(isEnc)) throw new Error('아직 풀리지 않은 노트가 있습니다. 새로고침 후 다시 하세요');
     if(!wasOn && (state.queue.length || !lastSync)) throw new Error('시트와 아직 연결되지 않았습니다. 잠시 뒤 다시 하세요');   // 서버 상태를 모르고 켜면 기존 잠금을 덮을 수 있다
-    await vaultChain;
+    await mqDrain(); await vaultChain;                             // 잠가 둔 메모가 남았으면 옛 키로 먼저 풀어 넣는다
     const salt = b64(crypto.getRandomValues(new Uint8Array(16))), key = await deriveKey(a, salt, VAULT_ITER);
     const notes = state.notes.map(n=>({...n, tags:[...(n.tags||[])]})), folders = [...(state.folders||[])];
     state.queue = state.queue.filter(o=>!(o.sheet==='notes' && o.action!=='delete') && !(o.sheet==='settings' && o.row && o.row.id==='folders'));   // 평문 대기분 제거
@@ -1298,7 +1459,7 @@ async function vaultSubmit(){
     for(const n of notes){ const row = await encRow(n, key); state.vaultRows[n.id] = row; state.queue.push({action:'upsert',sheet:'notes',row}); }
     state.foldersEnc = await encStr(JSON.stringify(folders), 'folders', key);
     state.queue.push({action:'upsert',sheet:'settings',row:{id:'folders',value:state.foldersEnc}}, {action:'upsert',sheet:'settings',row:{id:'vault',value:JSON.stringify(state.vault)}});
-    state.notes = notes; state.folders = folders; lastActive = Date.now(); persist(); setSync(); sync(); closeM('vaultModal'); applyLock(); render();
+    state.notes = notes; state.folders = folders; lastActive = Date.now(); persist(); setSync(); sync(); closeM('vaultModal'); applyLock(); render(); mqDrain();
   }catch(e){ err.textContent = '실패: '+(e.message||e); }
   $('vmGo').disabled = false;
 }
@@ -1338,13 +1499,14 @@ function goPage(p){
   document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active',s.id==='page-'+p));
   document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
   if(p==='biz') setBiz($('bizShin').classList.contains('active')?'shin':$('bizChoe').classList.contains('active')?'choe':'roof');
-  if(p==='notes'&&!curNote&&state.notes.length) selectNote(state.notes[0].id);
-  if(p==='notes') nmSet('folders');
+  if(p==='notes'){ trashPurge(); noteTrash=false; const n=!curNote&&recentTop(); if(n) selectNote(n.id); }
+  if(p==='notes'){ nmSet('folders'); ntdSync(); }                     // 다른 화면에서 끝낸 할 일을 열어 둔 노트에 맞춘다
   if(p!=='cal' && dpDay) dpClose();
   if(p==='cal'){ if(isPhone() && !dpDay) openDay(today()); else renderCal(); }   // 숨어 있던 동안엔 칸 높이를 못 쟀다 → 들어올 때 다시. 폰은 달력 아래에 그날 목록이 늘 보인다
   document.body.classList.toggle('gym', p==='gym');
   if(p==='gym'){ gymDay=today(); gymRoutine=null; renderGym(); }
   if(p==='week') renderWeek();
+  if(p==='ed'){ edLog=false; renderEd(); }
   renderCh();
   $('app').querySelector('.main').scrollTop=0; window.scrollTo(0,0);
 }
@@ -1356,27 +1518,82 @@ function navBtn([id,n,ic]){ return `<button class="nav-btn" data-page="${id}" on
 
 // ── 채널: 한 채널의 편집·할 일·노트를 한 화면에. 편집 = 내가 손으로 적는 장부(settings 'edits') ──
 // 폴더 자동 기록(edit_scan → editScan)은 12-22 대표님 요청으로 끊음 — 촬영·편집 폴더 정리 뒤 다시. 예전 앱은 지금도 폴더 것을 읽는다
-// 상태 4칸: 촬영 → 편집 → 컨펌(sent = 보낸 날) → 완료(done = 끝낸 날). 칸은 내가 눌러서만 넘어간다
+// 상태 4칸: 촬영(date = 적은 날) → 편집(start = 들어온 날 · rev = 수정 횟수) → 컨펌(sent = 보낸 날) → 완료(done = 끝낸 날). 칸은 내가 눌러서만 넘어가고, 날짜는 그때 저절로 적힌다
 const ED_ST = {todo:'촬영', wip:'편집', confirm:'컨펌', done:'완료'}, ED_NEXT = {todo:'wip', wip:'confirm', confirm:'done', done:'todo'};
 const edAgo = x => x.sent ? Math.round((new Date(today()) - new Date(x.sent)) / 864e5) : null;   // 컨펌 보낸 지 며칠
 const edOf = x => x.st || 'todo';
 const edChOf = x => x.ch;
 const edItems = () => state.edits.filter(x=>PD_CH.includes(x.ch));
-function editsPut(){ persist(); putSetting('edits', state.edits); render(); }
-// 완료 기록(settings edDone): id → [끝낸 날, 채널, 제목] — 이번 달·이번 주 완료 수. 오늘 편집 카드에 손으로 적은 끝낸 편(id m:…)도 여기
+// ponytail: 장부는 settings 한 칸(5만 자 ≈ 350편). 끝낸 지 반년 넘은 편은 장부에서 빼고 완료 기록(edDone ≈ 1,000편)에만 둔다 — 그것도 차면 해마다 칸을 나눈다
+function editsPut(){ const old=addDays(today(),-180), m=state.edDone||{}; state.edits=state.edits.filter(x=>!(edOf(x)==='done'&&x.done&&x.done<old&&m[x.id])); persist(); putSetting('edits', state.edits); render(); }
+// 완료 기록(settings edDone): id → [끝낸 날, 채널, 제목, 걸린 날(촬영→완료 · 없을 수 있음)] — 이번 달·이번 주 완료 수 · 완료 기록 화면 · 달력 ✓. 오늘 편집 카드에 손으로 적은 끝낸 편(id m:…)도 여기
 function edPut(m){ state.edDone=m; persist(); putSetting('edDone', m); render(); }
-function edSet(id,st,d){ const x=state.edits.find(y=>y.id===id); if(!x) return; const m={...(state.edDone||{})};
-  x.st=st; x.sent = st==='confirm' ? (x.sent||today()) : ''; x.done = st==='done' ? (d||today()) : '';
-  if(st==='done') m[id]=[x.done,x.ch,x.title]; else delete m[id];
+function edDays(x){ return x.date&&x.done ? Math.max(0,dGap(x.date,x.done)) : null; }   // 촬영 → 완료까지 걸린 날 (아래 함수들은 첫 render 보다 먼저 불려도 되게 function 으로)
+function edGet(id){ let x=state.edits.find(y=>y.id===id); const v=!x&&(state.edDone||{})[id];   // 완료 기록에만 있는 편(손으로 적은 끝낸 편 · 반년 지난 편)은 열 때 장부로 되살린다
+  if(v){ x={id,ch:v[1]||'',title:v[2]||'',st:'done',date:v[3]!=null?addDays(v[0],-v[3]):v[0],sent:'',done:v[0]}; state.edits.push(x); }
+  return x; }
+function edSave(x){ const m={...(state.edDone||{})};                              // 완료 기록은 장부와 늘 같이 고친다
+  if(edOf(x)==='done') m[x.id]=[x.done,x.ch,x.title,edDays(x)]; else delete m[x.id];
   state.edDone=m; putSetting('edDone', m); editsPut(); }
+function edSet(id,st,d){ const x=edGet(id); if(!x||!ED_ST[st]) return; const was=edOf(x), td=today();
+  if(st==='wip'&&was!=='wip'){ if(was==='confirm') x.rev=(+x.rev||0)+1; if(was!=='done'||!x.start) x.start=td; }   // 편집 칸에 들어온 날 · 컨펌에서 돌아오면(수정) 횟수 +1 · 완료를 되돌릴 땐 날짜 그대로
+  if(st==='todo') x.start='';
+  x.sent = st==='confirm' ? (x.sent||td) : st==='done' ? (x.sent||'') : '';
+  x.done = st==='done' ? (d||(was==='done'&&x.done)||td) : '';
+  x.st=st; edSave(x); }
 function edNew(ch,title){ title=String(title||'').trim(); if(!title||!PD_CH.includes(ch)) return false;
   state.edits=[...state.edits,{id:'e:'+uuid(),ch,title,st:'todo',date:today(),sent:'',done:''}]; editsPut(); return true; }
-function edNewAsk(ch){ const v=prompt(ch?`${ch} · 새 편 제목 (촬영 칸에 들어가요)`:'새 편 · 채널 + 제목 (예: 루프킹 내부랙)'); if(!v||!v.trim()) return;
-  let c=ch, t=v.trim(); if(!c){ const m=t.match(/^(최고집|루프킹|상상스퀘어|상상)\s+(.+)$/); if(!m) return alert('최고집·루프킹·상상 중 하나로 시작해 주세요'); c=m[1]==='상상'?'상상스퀘어':m[1]; t=m[2]; }
-  edNew(c,t); }
-function edEdit(id){ const x=state.edits.find(y=>y.id===id); if(!x) return; const v=prompt('편 제목 (비우면 지움)', x.title); if(v===null) return;
-  if(v.trim()){ x.title=v.trim(); return editsPut(); }
-  if(!confirm('이 편을 지울까요?')) return; state.edits=state.edits.filter(y=>y!==x); const m={...(state.edDone||{})}; delete m[id]; state.edDone=m; putSetting('edDone', m); editsPut(); }
+// 새 편: 편집 화면 맨 위 한 줄 — 제목 적고 엔터(고른 업체로) 또는 업체 버튼(그 업체로). 입력칸은 다시 그리지 않는다
+function edCh(){ return PD_CH.includes(state.edCh) ? state.edCh : PD_CH[0]; }
+function edDot(c){ return `<i class="cdot" style="background:var(--c-${esc(c)},var(--muted))"></i>`; }
+function edChDraw(){ const cur=edCh(); setHtml('edChs', QCATS.filter(([c])=>PD_CH.includes(c)).map(([c,n])=>`<button class="ed-ch${c===cur?' on':''}" onmousedown="event.preventDefault()" onclick="edChPick('${c}')">${edDot(c)}${n}</button>`).join('')); }
+function edChPick(c){ state.edCh=c; persist(); if($('edNewIn').value.trim()) edNewAdd(); else edChDraw(); }
+function edNewAdd(){ const el=$('edNewIn'); if(edNew(edCh(), el.value)) el.value=''; edChDraw(); }
+function edNewGo(c){ if(PD_CH.includes(c)){ state.edCh=c; persist(); } goPage('ed'); $('edNewIn').focus(); }
+// 줄 하나: 제목 · 저절로 적힌 날짜로 센 '며칠째' · 버튼 하나(= 다음 단계). 컨펌만 둘(‹ 수정 = 편집으로 되돌림 · 완료 ✓)
+function edNth(n){ return n>0 ? n+'일째' : '오늘'; }
+function edMeta(x){ const s=edOf(x), g=a=>a?Math.max(0,dGap(a,today())):0, a=edAgo(x)||0;
+  return s==='todo' ? `${md(x.date)} 촬영 · ${edNth(g(x.date))}` : s==='wip' ? (g(x.start||x.date)?`편집 ${g(x.start||x.date)}일째`:'오늘 편집 시작')+(+x.rev?` · 수정 ${+x.rev}회`:'')
+    : s==='confirm' ? (a>=3?`<em>보낸 지 ${a}일</em>`:a?`보낸 지 ${a}일`:'오늘 보냄') : `${md(x.done)} 완료`; }
+function edActs(x,sm){ const s=edOf(x), id=esc(x.id), b=(c,to,l)=>`<button class="${sm?c[1]:'ed-go'+c[0]}" onclick="event.stopPropagation();edSet('${id}','${to}')">${l}</button>`;
+  return s==='todo' ? b(['','ed-st todo'],'wip','편집 시작 ›') : s==='wip' ? b(['','ed-st wip'],'confirm','컨펌 보냄 ›') : s==='confirm' ? b([' back','ed-st'],'wip','‹ 수정')+b([' ok','ed-ok'],'done','완료 ✓') : ''; }
+function edCd(x,noCh){ return `<div class="ed-cd" onclick="edOpen('${esc(x.id)}')"><div class="t">${edDot(x.ch)}<b>${esc(x.title)}</b></div><div class="m">${noCh?'':esc(x.ch)+' · '}${edMeta(x)}</div><div class="a">${edActs(x)}</div></div>`; }
+// 편 하나 창: 제목 · 업체 · 단계(눌러서 바로 옮김 — 되돌리기 포함) · 날짜(눌러서 고침) · 메모 · 지우기
+let edmId=null;
+function edOpen(id){ const x=edGet(id); if(!x) return; edmId=id; $('edmTitle').value=x.title||''; $('edmMemo').value=x.memo||''; edmDraw(); openM('edModal'); }
+function edmDraw(){ const x=edGet(edmId); if(!x) return closeM('edModal'); const s=edOf(x), td=today();
+  setHtml('edmCh', PD_CH.map(c=>`<button class="${c===x.ch?'on':''}" onclick="edmSet('ch','${c}')">${edDot(c)}${c}</button>`).join(''));
+  setHtml('edmSt', Object.keys(ED_ST).map(k=>`<button class="${k===s?'on':''}" onclick="edmStage('${k}')">${ED_ST[k]}</button>`).join(''));
+  const box=(k,l,note)=>`<label class="${x[k]?'':'no'}">${l}<b>${x[k]?md(x[k]):'—'}</b>${note||''}${x[k]?`<input type="date" value="${esc(x[k])}" max="${td}" aria-label="${l} 날짜" onclick="try{this.showPicker()}catch(e){}" onchange="edmSet('${k}',this.value)">`:''}</label>`;
+  setHtml('edmDates', box('date','촬영')+box('start','편집 시작')+box('sent','컨펌 보냄', s==='confirm'&&edAgo(x)?`<em>${edAgo(x)}일째</em>`:'')+(s==='done'?box('done','완료', edDays(x)!=null?`<em class="g">${edDays(x)}일 걸림</em>`:''):'')); }
+function edmStage(k){ const x=edGet(edmId); if(!x) return; if(k!=='done'&&!PD_CH.includes(x.ch)) return alert('업체를 먼저 골라 주세요'); edSet(edmId,k); edmDraw(); }
+function edmSet(k,v){ const x=edGet(edmId); if(!x) return; v=String(v||'').trim();
+  if(!v&&k!=='memo'){ $('edmTitle').value=x.title||''; return edmDraw(); }      // 제목·날짜는 못 비운다
+  x[k]=v; edSave(x); edmDraw(); }
+function edmDel(){ const x=edGet(edmId); if(!x||!confirm('이 편을 지울까요?')) return; state.edits=state.edits.filter(y=>y!==x); const m={...(state.edDone||{})}; delete m[x.id]; state.edDone=m; putSetting('edDone', m); closeM('edModal'); editsPut(); }
+// 편집 화면: 남은 편 세 칸(촬영 · 편집 · 컨펌) ↔ 완료 기록(달별 · 업체별). 끝낸 편은 여기와 달력에만 남는다
+let edLog=false, edLogMon=0;                          // 완료 기록 보는 중 · 몇 달 전
+function edOn(ds){ return Object.entries(state.edDone||{}).filter(([,v])=>v[0]===ds); }   // 그날 끝낸 편(달력 ✓)
+function edView(log){ edLog=!!log; edLogMon=0; renderEd(); window.scrollTo(0,0); $('app').querySelector('.main').scrollTop=0; }
+function renderEd(){ if(page!=='ed') return; $('edV').hidden=edLog; $('edLogV').hidden=!edLog;
+  const td=today(), all=edItems(), k=st=>all.filter(x=>edOf(x)===st), fin=ym=>Object.entries(state.edDone||{}).filter(([,v])=>String(v[0]).startsWith(ym));
+  if(edLog){ const d=new Date(td.slice(0,7)+'-01T00:00:00'); d.setMonth(d.getMonth()-edLogMon); const ym=iso(d).slice(0,7), M=n=>{ const y=new Date(d); y.setMonth(y.getMonth()+n); return y.getMonth()+1; };
+    const F=fin(ym).sort((a,b)=>b[1][0].localeCompare(a[1][0])), days=F.map(([,v])=>v[3]).filter(n=>n!=null), avg=days.length?Math.round(days.reduce((a,b)=>a+b,0)/days.length):null;
+    const grp=[...PD_CH,''].map(c=>[c,F.filter(([,v])=>c?v[1]===c:!PD_CH.includes(v[1]))]), yr=ym.slice(0,4)!==td.slice(0,4)?ym.slice(0,4)+'년 ':'';
+    setHtml('edLogV', `<div class="topline ed-lt"><a class="ed-lnk" onclick="edView(false)">‹ 편집</a><h1>완료 기록</h1></div>
+      <div class="ed-mon"><a onclick="edLogMon++;renderEd()">‹ ${M(-1)}월</a><b>${yr}${M(0)}월</b><a class="${edLogMon?'':'dim'}" onclick="${edLogMon?'edLogMon--;renderEd()':''}">${M(1)}월 ›</a></div>
+      <div class="card ed-tot"><h4>${M(0)}월 ${F.length}편${avg!=null?`<small>평균 ${avg}일 걸림</small>`:''}</h4><div class="ed-tiles">${grp.slice(0,3).map(([c,xs])=>`<div><span>${edDot(c)} ${c}</span><b>${xs.length}</b></div>`).join('')}</div></div>
+      <div class="ed-dl">${grp.filter(([,xs])=>xs.length).map(([c,xs])=>`<div><h6>${c?edDot(c):''}${c||'기타'} ${xs.length}</h6>${xs.map(([id,v])=>`<div class="r" onclick="edOpen('${esc(id)}')"><span>${esc(v[2])}</span><small>${+v[0].slice(5,7)}/${v[0].slice(8,10)}${v[3]!=null?` · ${v[3]}일`:''}</small></div>`).join('')}</div>`).join('')||'<div class="ed-none">이 달에 끝낸 편이 없어요</div>'}</div>
+      <div class="ed-note">끝낸 날은 달력에도 ✓ 로 남습니다 · 줄을 누르면 되돌리거나 날짜를 고칩니다</div>`);
+    return; }
+  const todo=k('todo').sort((a,b)=>a.date.localeCompare(b.date)), wip=k('wip').sort((a,b)=>(a.start||a.date).localeCompare(b.start||b.date)), cf=k('confirm').sort((a,b)=>(a.sent||'').localeCompare(b.sent||''));
+  const F=fin(td.slice(0,7)), tot=`${+td.slice(5,7)}월 완료 ${F.length}편`, left=todo.length+wip.length+cf.length;
+  $('edSub').textContent=`남은 편 ${left} · 컨펌 답 기다림 ${cf.length} · ${tot}`; $('edLnk').textContent=tot+' ›';
+  $('edNewIn').placeholder=isPhone()?'＋ 새 편 제목':'＋ 새 편 제목 적고 엔터 — 촬영 칸에 들어갑니다'; edChDraw();
+  const col=(st,l,note,xs)=>`<div class="ed-col ${st}${xs.length?'':' none'}"><h5>${l} <span>${xs.length}</span><small>${note}</small></h5>${xs.map(x=>edCd(x)).join('')||'<div class="ed-none">없음</div>'}</div>`;
+  setHtml('edBoard', col('todo','촬영','편집 기다림<i class="pc-only"> · 오래된 순</i>',todo)+col('wip','편집','지금 만드는 것',wip)+col('confirm','컨펌','답 기다림',cf)+(left?'':'<div class="ed-empty">남은 편이 없어요 · 위에 제목을 적고 업체를 누르면 촬영 칸에 들어갑니다</div>'));
+  setHtml('edFoot', `<div class="ed-donebar"><b>✓ ${tot}</b>${PD_CH.map(c=>`<span>${edDot(c)}${c} ${F.filter(([,v])=>v[1]===c).length}</span>`).join('')}<i class="sp"></i><a onclick="edView(true)">완료 기록 보기 ›</a></div><div class="ed-links ph-only">업체별 할 일·노트 ›${PD_CH.map(c=>`<a onclick="goCh('${c}')">${c}</a>`).join('')}</div>`);
+}
 // 오늘 화면 편집 카드: 한 줄 = [어제|그제|M/D] [채널] 제목. 폴더에 있는 편집과 맞으면 그걸 완료로(두 번 세지 않게), 없으면 손으로 적은 줄(id m:…)
 // 할 일용 quickParse 는 제목 낱말을 건드려서 안 쓴다
 let edMon=0;                                         // 몇 달 전을 보는 중인지 · 남은 편집 펼침
@@ -1401,9 +1618,9 @@ function renderCh(){
   const c=CHS.includes(state.chSel)?state.chSel:CHS[0], all=edItems(), opn=k=>state.todo.filter(t=>!isDone(t)&&cat(t)===k), edLeft=k=>all.filter(x=>edChOf(x)===k&&edOf(x)!=='done').length;
   const P=Object.fromEntries(PAGES.map(p=>[p[0],p])), sub=k=>{ const n=opn(k).length+edLeft(k); return `<button class="nav-btn sub${page==='ch'&&k===c?' active':''}" onclick="goCh('${k}')" title="${k}"><i class="cdot" style="background:var(--c-${k})"></i><span>${k}<em>${n||''}</em></span></button>`; },
     top=(id,n,on,go)=>`<button class="nav-btn${on?' active':''}" onclick="${go}">${P[id][2]}<span>${n}</span></button>`, lab=t=>`<div class="nav-label">${t}</div>`, pn=k=>state.people.filter(x=>x.grp===k&&x.stage!==PST[k][3]).length;
-  const inEd=page==='ch'&&PD_CH.includes(c), inMe=page==='ch'&&c==='개인', role=(k,n,on,go)=>`<button class="nav-btn${on?' active':''}" onclick="${go}"><i class="cdot" style="background:${PCOL[k]}"></i><span>${n}</span></button>`;
+  const inEd=page==='ed'||page==='ch'&&PD_CH.includes(c), inMe=page==='ch'&&c==='개인', role=(k,n,on,go)=>`<button class="nav-btn${on?' active':''}" onclick="${go}"><i class="cdot" style="background:${PCOL[k]}"></i><span>${n}</span></button>`;
   setHtml('sideCh', top('today','오늘',page==='today',"goPage('today')")+top('week','이번 주',page==='week',"goPage('week')")+top('cal','달력',page==='cal',"goPage('cal')")+lab('역할')
-    +role('편집','편집',inEd,`goCh('${PD_CH.includes(c)?c:PD_CH[0]}')`)+(inEd?PD_CH.map(sub).join(''):'')
+    +role('편집','편집',inEd,"goPage('ed')")+(inEd?PD_CH.map(sub).join(''):'')
     +role('문화부장',`문화부장<em class="nn">${pn('문화부')||''}</em>`,page==='ppl'&&state.pplSel==='문화부',"goPpl('문화부')")+role('전도',`전도<em class="nn">${pn('전도')||''}</em>`,page==='ppl'&&state.pplSel==='전도',"goPpl('전도')")
     +role('개인','개인',inMe,"goCh('개인')")+(inMe?sub('개인'):'')
     +lab('기록')+top('gym','운동',page==='gym',"goPage('gym')")+top('notes','노트',page==='notes',"goPage('notes')"));   // 12-23d: 운동·노트는 '개인' 안에 접혀 있어 못 찾았다 → 항상 보이게
@@ -1412,9 +1629,9 @@ function renderCh(){
   const eds=all.filter(x=>edChOf(x)===c), grp=(st,asc)=>eds.filter(x=>edOf(x)===st).sort((a,b)=>asc?a.date.localeCompare(b.date):b.date.localeCompare(a.date)), wip=grp('wip',true), cf=eds.filter(x=>edOf(x)==='confirm').sort((a,b)=>(a.sent||'').localeCompare(b.sent||'')), wait=grp('todo',true), fin=grp('done',false);
   const todos=opn(c).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||(a.time||'99').localeCompare(b.time||'99')), mon=today().slice(0,7), finM=state.todo.filter(t=>isDone(t)&&cat(t)===c&&String(t.done_at||'').slice(0,7)===mon).length;
   $('chSub').textContent=[eds.length?`편집 ${wip.length} · 컨펌 ${cf.length} · 촬영 ${wait.length}`:'', `할 일 ${todos.length}`, `이번 달 끝낸 일 ${finM}`].filter(Boolean).join(' · ');
-  const erow=x=>`<div class="ed-row"><div class="t"><b onclick="edEdit('${esc(x.id)}')" title="눌러서 제목 고치기·지우기">${esc(x.title)}</b><small>${esc(x.date)}${edOf(x)==='confirm'&&edAgo(x)!=null?` · <span class="ed-late">보낸 지 ${edAgo(x)}일</span>`:''}</small></div><button class="ed-st ${edOf(x)}" onclick="edCycle('${esc(x.id)}')" title="누르면 다음 칸">${ED_ST[edOf(x)]} ›</button><button class="ed-ok" onclick="edSet('${esc(x.id)}','done')">완료 ✓</button></div>`;
-  const edCard = PD_CH.includes(c) ? `<div class="card sc"><h4>편집<em><button class="btn sm" onclick="edNewAsk('${c}')">＋ 새 편</button></em></h4>${eds.some(x=>edOf(x)!=='done')?`<div class="kan"><div><h5>촬영 · 오래된 순<span>${wait.length}</span></h5>${wait.map(erow).join('')||'<div class="emp">없음</div>'}</div><div><h5>편집<span>${wip.length}</span></h5>${wip.map(erow).join('')||'<div class="emp">없음</div>'}</div><div><h5>컨펌 · 답 기다림<span>${cf.length}</span></h5>${cf.map(erow).join('')||'<div class="emp">없음</div>'}</div></div>`:'<div class="emp">진행 중인 편이 없어요 · ＋ 새 편으로 적으면 촬영 칸에 들어가요</div>'}</div>` : '';
-  const locked=vaultOn()&&!vaultKey, notes=state.notes.filter(n=>String(n.folder||'').split('/')[0]===c).sort((a,b)=>String(b.updated_at||'').localeCompare(String(a.updated_at||'')));
+  const erow=x=>edCd(x,true);
+  const edCard = PD_CH.includes(c) ? `<div class="card sc"><h4>편집<em><button class="btn sm" onclick="edNewGo('${c}')">＋ 새 편</button></em></h4>${eds.some(x=>edOf(x)!=='done')?`<div class="kan"><div><h5>촬영 · 오래된 순<span>${wait.length}</span></h5>${wait.map(erow).join('')||'<div class="emp">없음</div>'}</div><div><h5>편집<span>${wip.length}</span></h5>${wip.map(erow).join('')||'<div class="emp">없음</div>'}</div><div><h5>컨펌 · 답 기다림<span>${cf.length}</span></h5>${cf.map(erow).join('')||'<div class="emp">없음</div>'}</div></div>`:'<div class="emp">진행 중인 편이 없어요 · ＋ 새 편으로 적으면 촬영 칸에 들어가요</div>'}</div>` : '';
+  const locked=vaultOn()&&!vaultKey, notes=state.notes.filter(n=>{ const t=String(n.folder||'').split('/')[0]; return (ALIAS[t]||t)===c; }).sort((a,b)=>String(b.updated_at||'').localeCompare(String(a.updated_at||'')));
   const noteCard = `<div class="card sc"><h4>노트<em>${locked?'잠김':notes.length}</em></h4>${locked?`<div class="emp">🔒 노트가 잠겨 있어요 · <a onclick="goPage('notes')">풀기</a></div>`:notes.slice(0,8).map(n=>`<div class="r" onclick="goPage('notes');openNote('${esc(n.id)}')"><span>${esc(n.title)||'제목 없음'}</span><small>${esc(fmtStamp(n.updated_at).split(' ')[0])}</small></div>`).join('')||`<div class="emp">'${c}' 폴더의 노트가 여기 모인다</div>`}${locked?'':`<div style="margin-top:8px"><button class="btn sm" onclick="noteFold='${c}';newNote()">＋ 노트</button></div>`}</div>`;
   const trow=t=>{ const d=dueInfo(t); return `<div class="dg${isDone(t)?' done':''}"><input type="checkbox" class="cb" ${isDone(t)?'checked':''} onchange="toggleTodo('${t.id}',this.checked)"><span class="t" onclick="openItem(null,'${t.id}')">${+t.priority?'<span class="star">★</span>':''}${esc(t.title)}${t.rep?'<span class="rp">↻</span>':''}</span><span class="du${d.cls==='over'?' over':''}">${esc(d.txt||'받은함')}</span></div>`; };
   const todoCard = `<div class="card sc"><h4>할 일<em>${todos.length}</em></h4>${todos.map(trow).join('')||'<div class="emp">남은 할 일 없음</div>'}</div>`;
@@ -1478,9 +1695,9 @@ function renderWeek(){
       + (rk.length ? '' : `<button class="big ghost" onclick="rockAdd('${n}')">＋ 이번 주 큰 돌 정하기</button>`);
     let body='', sub='', add=`<input class="add" placeholder="＋ ${n} 할 일 (엔터)" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();colAdd(this,'${n}');}">`;
     if(n==='편집'){ const e=edItems(), k=st=>e.filter(x=>edOf(x)===st), cf=k('confirm').sort((a,b)=>(a.sent||'').localeCompare(b.sent||'')), fin=Object.values(state.edDone||{}).filter(v=>v[0]>=ws&&v[0]<=we).length, t=wkTodos(cats);
-      const flow=`<div class="funnel ed4">${[['todo','촬영',k('todo').length],['wip','편집',k('wip').length],['confirm','컨펌',cf.length],['done','이번 주 완료',fin]].map(([,l,v])=>`<button onclick="goCh(state.chSel&&PD_CH.includes(state.chSel)?state.chSel:PD_CH[0])"><b>${v}</b><small>${l}</small></button>`).join('')}</div>`;
-      const crow=x=>`<div class="it"><span>${esc(edChOf(x))} · ${esc(x.title)}</span>${edAgo(x)!=null?`<em class="${edAgo(x)>=3?'ov':''}">${edAgo(x)}일째</em>`:''}<button class="ed-ok" onclick="edSet('${esc(x.id)}','done')">완료 ✓</button></div>`;
-      sub=`편집 ${k('wip').length} · 3곳`; body=sec('촬영 → 편집 → 컨펌 → 완료', flow)+(cf.length?sec('컨펌 · 답 기다림', cf.map(crow).join('')):'')+sec('이번 주 할 일', t.map(it).join('')||'<div class="emp">이번 주 할 일 없음</div>')+lateRow(cats); add+=`<button class="add" onclick="edNewAsk(null)">＋ 새 편</button>`; }
+      const flow=`<div class="funnel ed4">${[['todo','촬영',k('todo').length],['wip','편집',k('wip').length],['confirm','컨펌',cf.length],['done','이번 주 완료',fin]].map(([,l,v])=>`<button onclick="goPage('ed')"><b>${v}</b><small>${l}</small></button>`).join('')}</div>`;
+      const crow=x=>`<div class="it"><span onclick="edOpen('${esc(x.id)}')">${esc(edChOf(x))} · ${esc(x.title)}</span>${edAgo(x)!=null?`<em class="${edAgo(x)>=3?'ov':''}">${edAgo(x)}일째</em>`:''}<button class="ed-ok" onclick="edSet('${esc(x.id)}','done')">완료 ✓</button></div>`;
+      sub=`편집 ${k('wip').length} · 3곳`; body=sec('촬영 → 편집 → 컨펌 → 완료', flow)+(cf.length?sec('컨펌 · 답 기다림', cf.map(crow).join('')):'')+sec('이번 주 할 일', t.map(it).join('')||'<div class="emp">이번 주 할 일 없음</div>')+lateRow(cats); add+=`<button class="add" onclick="edNewGo()">＋ 새 편</button>`; }
     if(n==='문화부장'){ const P=ppl('문화부').filter(x=>x.stage!==PST.문화부[3]&&x.next&&x.next<=we).sort((a,b)=>a.next.localeCompare(b.next)); const t=wkTodos(cats);
       body=sec('연락할 사람', P.map(mini).join('')||'<div class="emp">이번 주 연락할 사람 없음</div>')+sec('이번 주 할 일', t.map(it).join('')||'<div class="emp">이번 주 할 일 없음</div>')+lateRow(cats); add+=`<button class="add" onclick="pplOpen(null,'문화부')">＋ 후보</button>`; }
     if(n==='전도'){ const yr=td.slice(0,4), all=ppl('전도'), P=all.filter(x=>x.stage!=='수료').sort((a,b)=>(a.next||'9999').localeCompare(b.next||'9999')).slice(0,5), met=all.reduce((a,x)=>a+(x.log||[]).filter(l=>String(l.d).startsWith(yr)).length,0), t=wkTodos(cats);
@@ -1551,7 +1768,7 @@ function pplSave(){
 function pplDel(){ if(!pmId||!confirm('이 사람을 장부에서 지울까요?')) return; state.people=state.people.filter(p=>p.id!==pmId); closeM('pplModal'); pplPut(); }
 
 // ── RENDER ─────────────────────────────────────────────────────
-function render(){ applyLock(); qCatDraw(); renderWeek(); renderToday(); renderPpl(); renderCul(); renderCal(); renderNotesList(); renderGym(); renderYear(); renderDiet(); renderReport(); renderBody(); renderCh(); renderWeekRev(); }
+function render(){ applyLock(); qCatDraw(); renderWeek(); renderToday(); renderPpl(); renderCul(); renderCal(); renderNotesList(); renderGym(); renderYear(); renderDiet(); renderReport(); renderBody(); renderCh(); renderEd(); renderWeekRev(); ntdSync(); }
 
 function rowTodo(t){
   const d=dueInfo(t);
@@ -1685,7 +1902,7 @@ function renderToday(){
   renderRoles(); renderClose(); renderBrief(); renderSide();
 }
 // 오늘의 본문: 역할 4개로 묶은 목록 하나. 줄 = 큰 돌 → 오늘 → 날짜 없음 → 이번 주 남은 것(요일). 밀린 일·컨펌은 머리줄 숫자로만(누르면 열림)
-const ROLE_GO = {편집:"goCh(PD_CH.includes(state.chSel)?state.chSel:PD_CH[0])", 문화부장:"goPpl('문화부')", 전도:"goPpl('전도')", 개인:"goCh('개인')"};
+const ROLE_GO = {편집:"goPage('ed')", 문화부장:"goPpl('문화부')", 전도:"goPpl('전도')", 개인:"goCh('개인')"};
 function renderRoles(){ const td=today(), ws=weekStart(), we=addDays(ws,6), d=new Date(); let left=0;
   const row=t=>`<div class="t" draggable="true" ondragstart="tdDrag(event,'${t.id}')" ondragend="tdDragEnd(event)"><input type="checkbox" class="cb" onchange="toggleTodo('${t.id}',this.checked)"><span onclick="openItem(null,'${t.id}')">${+t.priority?'★ ':''}${esc(t.title)}</span>${t.due&&!onIt(t,td)?`<em>${WD[new Date(t.due+'T00:00:00').getDay()]}</em>`:t.time?`<em>${esc(t.time)}</em>`:''}</div>`;
   const html=PILLARS.map(([n,cats])=>{ const mine=state.todo.filter(t=>!isDone(t)&&cats.includes(cat(t)));
@@ -1707,32 +1924,73 @@ function renderSide(){
   const eds=edItems(), wip=eds.filter(x=>edOf(x)==='wip'), cfm=eds.filter(x=>edOf(x)==='confirm'), wait=eds.filter(x=>edOf(x)==='todo').sort((a,b)=>a.date.localeCompare(b.date));
   const mo=new Date(td.slice(0,7)+'-01T00:00:00'); mo.setMonth(mo.getMonth()-edMon); const ym=iso(mo).slice(0,7), pend=edPend();
   const fin=Object.entries(state.edDone||{}).filter(([,v])=>String(v[0]).startsWith(ym)).sort((a,b)=>b[1][0].localeCompare(a[1][0])), by={}; fin.forEach(([,v])=>{ by[v[1]]=(by[v[1]]||0)+1; });
-  setHtml('edHead', `<h4>편집<em><button class="ed-nav" title="지난달" onclick="edMon++;renderSide()">‹</button>${edMon?+ym.slice(5)+'월':'이번 달'} 완료 ${fin.length}편${edMon?`<button class="ed-nav" title="다음 달" onclick="edMon--;renderSide()">›</button>`:''}<button class="btn sm" onclick="edNewAsk()">＋ 새 편</button></em></h4><div class="edsum"><b>${wip.length}</b><span>편집 · 컨펌 ${cfm.length} · 촬영 ${wait.length}</span><div class="pb"><i style="width:${wip.length+wait.length?wip.length/(wip.length+wait.length)*100:0}%"></i></div></div>`);
+  setHtml('edHead', `<h4>편집<em><button class="ed-nav" title="지난달" onclick="edMon++;renderSide()">‹</button>${edMon?+ym.slice(5)+'월':'이번 달'} 완료 ${fin.length}편${edMon?`<button class="ed-nav" title="다음 달" onclick="edMon--;renderSide()">›</button>`:''}<button class="btn sm" onclick="edNewGo()">＋ 새 편</button></em></h4><div class="edsum"><b>${wip.length}</b><span>편집 · 컨펌 ${cfm.length} · 촬영 ${wait.length}</span><div class="pb"><i style="width:${wip.length+wait.length?wip.length/(wip.length+wait.length)*100:0}%"></i></div></div>`);
   setHtml('edList', `${Object.keys(by).length>1?`<div class="ed-by">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<span><i class="cdot" style="background:var(--c-${esc(c)},var(--muted))"></i>${esc(c)||'기타'} ${n}</span>`).join('')}</div>`:''}
-    ${pend.slice(0,8).map(x=>`<div class="r"><span>${esc(edChOf(x))} · ${esc(x.title)}</span><button class="ed-st ${edOf(x)}" onclick="edCycle('${esc(x.id)}')" title="누르면 다음 칸">${ED_ST[edOf(x)]} ›</button><button class="ed-ok" onclick="edSet('${esc(x.id)}','done')">완료 ✓</button></div>`).join('')||'<div class="emp">남은 편집 없음</div>'}${pend.length?`<div class="r" onclick="goPage('ch')"><small>${pend.length>8?`${pend.length-8}편 더 · `:''}채널에서 전체 보기 ›</small></div>`:''}`);   // 끝낸 편은 숫자로만(목록에서 숨김)
+    ${pend.slice(0,8).map(x=>`<div class="r"><span onclick="edOpen('${esc(x.id)}')">${esc(edChOf(x))} · ${esc(x.title)}</span>${edActs(x,1)}</div>`).join('')||'<div class="emp">남은 편집 없음</div>'}<div class="r" onclick="goPage('ed')"><small>${pend.length>8?`${pend.length-8}편 더 · `:''}전체 보기 ›</small></div>`);   // 끝낸 편은 숫자로만(목록에서 숨김) — 제목은 편집 화면의 완료 기록에
   const edh=$('scEdit').offsetHeight; if(edh) $('t2').style.setProperty('--edh', edh+'px');   // 화면이 안 보일 땐 0 — 그땐 이전 값을 둔다
   const locked=vaultOn()&&!vaultKey, key=`- ${new Date().getMonth()+1}/${new Date().getDate()} `, lines=[];
-  state.notes.filter(n=>String(n.id).startsWith('memo:')).forEach(n=>String(n.body||'').split('\n').forEach(l=>{ if(l.startsWith(key)) lines.push([n.folder, l.slice(key.length)]); }));
-  $('memoIn').disabled=locked; $('memoIn').placeholder=locked?'노트가 잠겨 있어요':'적고 엔터';
-  setHtml('memoList', locked ? `<div class="emp">🔒 <a onclick="goPage('notes')">노트 잠금을 풀면</a> 메모할 수 있어요</div>` : lines.map(([f,t])=>`<div class="r" onclick="goPage('notes');openNote('memo:${esc(f)}')"><span>${esc(t)}</span>${f!=='메모'?pill(f):''}</div>`).join('')||'<div class="emp">오늘 적은 메모 없음</div>');
+  liveNotes().filter(n=>String(n.id).startsWith('memo:')).forEach(n=>String(n.body||'').split('\n').forEach(l=>{ if(l.startsWith(key)) lines.push([n.folder, l.slice(key.length)]); }));
+  const can=locked&&mqCan(), mqN=(state.mq&&state.mq.q.length)||0;   // 잠겨 있어도 이 기기에서 한 번 풀었으면 적을 수 있다(잠가 뒀다가 풀 때 넣음)
+  $('memoIn').disabled=locked&&!can; $('memoIn').placeholder=!locked?'적고 엔터':can?'적고 엔터 — 잠가 둡니다':'노트가 잠겨 있어요';
+  setHtml('memoList', locked ? `<div class="emp">🔒 ${can?(mqN?`잠가 둔 메모 ${mqN}건`:'잠긴 채로 적어도 됩니다')+` · <a onclick="goPage('notes')">잠금을 풀면</a> 메모 노트에 들어가요`:`<a onclick="goPage('notes')">노트 잠금을 풀면</a> 메모할 수 있어요`}</div>` : lines.map(([f,t])=>`<div class="r" onclick="goPage('notes');openNote('memo:${esc(f)}')"><span>${esc(t)}</span>${f!=='메모'?pill(f):''}</div>`).join('')||'<div class="emp">오늘 적은 메모 없음</div>');
 }
 // 메모: 채널(또는 '메모') 폴더마다 '메모' 노트 하나에 날짜 붙여 위로 쌓는다. id 가 정해져 있어 기기가 달라도 같은 노트
+function memoPut(text, ch, d=new Date()){                          // d = 적은 때(잠가 둔 메모는 그때 날짜로)
+  const folder=ch||'메모', id='memo:'+folder, now=new Date().toISOString(), line=`- ${d.getMonth()+1}/${d.getDate()} ${text.replace(/\n/g,' ')}`;
+  if(curNote===id && noteTimer){ clearTimeout(noteTimer); saveNote(); }             // 그 노트를 쓰던 중이면 먼저 저장
+  let n=state.notes.find(x=>x.id===id); const isNew=!n;
+  if(isNew){ n={id,title:'메모',body:'',tags:[],pinned:false,folder,created_at:now,updated_at:now}; state.notes.unshift(n); }
+  if(inTrash(n)) n.folder=folder;                                                    // 휴지통에 있던 메모 노트면 되살린다
+  n.body=line+(n.body?'\n'+n.body:''); n.updated_at=now; persist(); syncNote(n, isNew);
+  if(curNote===id) selectNote(id);                                                   // 열려 있으면 편집기에도 바로
+}
 function memoAdd(text, ch){
   const locked = () => vaultOn() && !vaultKey;
-  if(locked()){ alert('노트가 잠겨 있어요. 노트 탭에서 잠금을 풀고 적어 주세요'); return false; }   // ponytail: 잠긴 채로는 메모 못 넣음 — 자주 불편하면 '잠금 풀릴 때 넣기' 보관함을 만든다
-  const go = () => {
-    if(locked()){ alert('그사이 노트가 잠겨 메모를 못 넣었어요:\n'+text); return; }
-    const folder=ch||'메모', id='memo:'+folder, d=new Date(), now=d.toISOString(), line=`- ${d.getMonth()+1}/${d.getDate()} ${text.replace(/\n/g,' ')}`;
-    if(curNote===id && noteTimer){ clearTimeout(noteTimer); saveNote(); }             // 그 노트를 쓰던 중이면 먼저 저장
-    let n=state.notes.find(x=>x.id===id); const isNew=!n;
-    if(isNew){ n={id,title:'메모',body:'',tags:[],pinned:false,folder,created_at:now,updated_at:now}; state.notes.unshift(n); }
-    n.body=line+(n.body?'\n'+n.body:''); n.updated_at=now; persist(); syncNote(n, isNew);
-    if(curNote===id) selectNote(id);                                                   // 열려 있으면 편집기에도 바로
-    render();
-  };
+  if(locked()){                                                                      // 잠겨 있으면 잠가서 이 기기에 두었다가, 풀 때 넣는다(mqDrain)
+    if(!mqCan()){ alert('이 기기에서 노트 잠금을 한 번 풀어 주세요. 그 뒤로는 잠긴 채로도 메모할 수 있어요'); return false; }
+    mqSeal({t:text, ch:ch||''}).then(it=>{ state.mq.q.push({...it, at:new Date().toISOString()}); persist(); render(); if(vaultKey) mqDrain(); }, ()=>alert('메모를 잠가 두지 못했어요:\n'+text));
+    return true;
+  }
+  const go = () => { if(locked()) return memoAdd(text, ch); memoPut(text, ch); render(); };   // 받는 사이 잠겼으면 잠가 둔다
   // 먼저 최신을 받고 그 위에 붙인다 — 메모 노트는 통째로 저장되므로, 다른 기기에서 방금 적은 줄을 낡은 내용으로 덮지 않게. 오프라인이면 바로 붙인다
   if(state.apiUrl && navigator.onLine) sync().then(go); else go();
   return true;
+}
+// ── 잠긴 채 메모: 잠겨 있을 땐 금고 키가 없다 → 풀려 있을 때 이 기기 전용 열쇠 한 쌍(ECDH P-256)을 만들어 둔다.
+// 공개키로는 잠그기만 된다. 푸는 개인키는 금고 키로 잠가 두므로 비밀번호 없이는 다시 못 읽는다 — 평문은 기기 어디에도 안 남는다
+const MQ_EC = {name:'ECDH', namedCurve:'P-256'};
+function mqCan(){ return !!(state.mq && state.vault && state.mq.salt===state.vault.salt); }   // 비밀번호가 바뀌면(salt) 그 열쇠로 잠근 건 못 푼다 → 새로 만들 때까지 안 받는다
+async function mqKey(priv, pub){                                    // 두 열쇠 → 한 번 쓰는 AES 키
+  const hk = await crypto.subtle.importKey('raw', await crypto.subtle.deriveBits({name:'ECDH', public:pub}, priv, 256), 'HKDF', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'HKDF', hash:'SHA-256', salt:new Uint8Array(0), info:new TextEncoder().encode('myos-mq-v1')}, hk, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+async function mqSeal(o){                                           // 메모마다 일회용 열쇠 한 쌍 → 그 공개키(e)와 암호문(c)만 남긴다
+  const eph = await crypto.subtle.generateKey(MQ_EC, false, ['deriveBits']), pub = await crypto.subtle.importKey('jwk', state.mq.pub, MQ_EC, false, []);
+  return {e: await crypto.subtle.exportKey('jwk', eph.publicKey), c: await encStr(JSON.stringify(o), 'mq', await mqKey(eph.privateKey, pub))};
+}
+async function mqKeys(key){
+  const kp = await crypto.subtle.generateKey(MQ_EC, true, ['deriveBits']);
+  const mq = {pub: await crypto.subtle.exportKey('jwk', kp.publicKey), priv: await encStr(JSON.stringify(await crypto.subtle.exportKey('jwk', kp.privateKey)), 'mq', key), salt: state.vault.salt, q: []};
+  if(vaultKey===key){ state.mq = mq; persist(); }
+}
+let mqP = Promise.resolve();
+function mqDrain(){ return mqP = mqP.then(mqDrain1).catch(()=>{}); }   // 풀렸을 때: 잠가 둔 메모를 풀어 메모 노트에 넣고, 열쇠가 없으면 만든다. 한 번에 하나만
+async function mqDrain1(){
+  const key = vaultKey, m = state.mq; if(!key) return;
+  if(m && m.q.length){
+    let priv = null; try{ if(m.salt===state.vault.salt) priv = await crypto.subtle.importKey('jwk', JSON.parse(await decStr(m.priv, 'mq', key)), MQ_EC, false, ['deriveBits']); }catch(e){}
+    const bad = [];
+    for(const it of m.q.slice()){
+      let o = null; try{ if(priv) o = JSON.parse(await decStr(it.c, 'mq', await mqKey(priv, await crypto.subtle.importKey('jwk', it.e, MQ_EC, false, [])))); }catch(e){}
+      if(vaultKey!==key) return;                                    // 푸는 사이 다시 잠겼다 → 남은 건 다음에
+      if(o) memoPut(o.t, o.ch, new Date(it.at)); else bad.push(it);
+      m.q = m.q.filter(x=>x!==it); persist();                       // 노트에 넣은 다음에 뺀다(중간에 꺼져도 잃지 않는다)
+    }
+    if(bad.length){ state.mqOld = [...(state.mqOld||[]), {priv:m.priv, salt:m.salt, q:bad}]; persist();   // ponytail: 못 푼 메모는 지우지 않고 이 기기에 둔다. 예전 비밀번호로 푸는 화면은 없음 — 실제로 생기면 만든다
+      alert(`잠가 둔 메모 ${bad.length}건은 풀지 못했어요(비밀번호를 바꾸기 전에 적은 메모). 지우지 않고 이 기기에 보관해 둡니다.`); }
+    render();
+  }
+  if(!mqCan()) await mqKeys(key);
 }
 // ── 주간 정리: 이번 주 결과 · 밀린 것 하나씩 · 다음 주
 let wkOff=0;
@@ -1960,7 +2218,7 @@ function capAdd(v0, defDue){                                          // 저장 
 }
 function qSum(v0){
   const c=capKind(v0);
-  if(c.k==='memo') return `<b>메모</b> · <b>${esc(c.text)}</b> · ${c.ch?pill(c.ch):'메모 폴더'}${vaultOn()&&!vaultKey?' · 🔒 노트를 풀어야 저장':''}`;
+  if(c.k==='memo') return `<b>메모</b> · <b>${esc(c.text)}</b> · ${c.ch?pill(c.ch):'메모 폴더'}${vaultOn()&&!vaultKey?(mqCan()?' · 🔒 잠가 뒀다가 풀 때 넣음':' · 🔒 노트를 풀어야 저장'):''}`;
   if(c.k==='body') return c.wt&&c.smm&&c.pbf ? `<b>인바디</b> · 체중 <b>${c.wt}</b> · 골격근 <b>${c.smm}</b> · 체지방 <b>${c.pbf}%</b>` : '<b>인바디</b> · 셋 다 적어야 저장 — 체중 72.4 골격근 34.1 체지방 18.2';
   const [dur,v1]=durParse(v0), [rep,v]=repOf(v1), p=qParse(v);
   return [p.date?`<b>${esc(fmtDate(p.date))}</b>`:rep?'오늘부터':'받은함', p.time?`<b>${esc(trng(p))}</b>`:'', `<b>${esc(p.title)}</b>`, pill(p.category), p.priority?'★':'', dur?`<b>⏱ ${fmtDur(dur)}</b>`:'', rep?`<b>↻ ${REP_KO[rep]}</b>`:''].filter(Boolean).join(' · ');
@@ -1973,7 +2231,7 @@ function cmdRender(){
   if(v){
     state.todo.filter(t=>has(t.title)).sort((a,b)=>isDone(a)-isDone(b)||(b.due||'').localeCompare(a.due||'')).slice(0,6)
       .forEach(t=>R.push({g:'일정', ic:isDone(t)?'✓':'☐', h:esc(t.title), sub:[fmtDate(t.due), t.time].filter(Boolean).join(' '), run:()=>openItem(null,t.id)}));
-    state.notes.filter(n=>has(n.title)||has(n.body)).slice(0,6)
+    liveNotes().filter(n=>has(n.title)||has(n.body)).slice(0,6)
       .forEach(n=>R.push({g:'노트', ic:'✎', h:esc(n.title)||'제목 없음', sub:n.folder?fname(n.folder):'', run:()=>{ goPage('notes'); openNote(n.id); }}));
   }
   [...PAGES.map(([id,n])=>[n,()=>goPage(id)]), ...CHS.map(c=>['채널 · '+c,()=>goCh(c)]), ['주간 정리',()=>{ closeM('cmdModal'); weekOpen(); return true; }], ['새 노트',()=>{ goPage('notes'); newNote(); }], ['지금 동기화',()=>{ sync(); }], ['설정 · 연결',openSettings]]
@@ -2020,13 +2278,15 @@ function renderCal(){
   const wk=Math.ceil((first.getDay()+new Date(calY,calM+1,0).getDate())/7);   // 이 달에 필요한 주만(보통 5주)
   const td=today(); let h=DOW.map(d=>`<div class="cal-dow">${d}</div>`).join('');
   const cs=calCat&&(PILLARS.find(x=>x[0]===calCat)||[])[1], f=x=>!cs||cs.includes(cat(x));
+  const edBy={}; if(!cs||calCat==='편집') Object.entries(state.edDone||{}).forEach(([id,v])=>{ (edBy[v[0]]=edBy[v[0]]||[]).push([id,v]); });   // 끝낸 편집 = 끝낸 날에 ✓ (전체·편집 칩)
   for(let i=0;i<wk*7;i++){
     const d=new Date(start); d.setDate(start.getDate()+i); const ds=iso(d);
     const tds=onDay(ds).filter(f), sp=t=>endD(t)!==t.due, show=[...tds.filter(t=>sp(t)&&!isDone(t)).sort((a,b)=>a.due.localeCompare(b.due)||a.id.localeCompare(b.id)), ...tds.filter(t=>!sp(t)&&!isDone(t)), ...tds.filter(isDone)];   // 여러 날 막대 먼저(칸마다 같은 줄에 오게) → 남은 일 → 끝낸 건 뒤로(흐리게)
     // 여러 날 일정은 칸마다 이어 붙인 막대: 시작(s)·끝(e) 칸만 둥글게, 이어지는 칸(c)은 글자 흐리게. 끝 칸 오른쪽 손잡이를 끌면 끝나는 날이 바뀐다
     const items=show.map(t=>{ const m=sp(t), s=m&&(ds===t.due||d.getDay()===0), e=m&&(ds===endD(t)||d.getDay()===6);
       return `<div class="cal-it${t.time?'':' todo'}${isDone(t)?' done':''}${m?' sp'+(s?' s':'')+(e?' e':'')+(ds!==t.due?' c':''):''}" draggable="${!isPhone()}" ondragstart="calDrag(event,'${t.id}','${ds}')" ondragend="this.classList.remove('dragging')" onclick="event.stopPropagation();calOpen('${t.id}')" style="--cc:var(--c-${esc(cat(t))})" title="${esc((t.time?trng(t)+' ':'')+t.title+(m?` · ${fmtDate(t.due)}~${fmtDate(endD(t))}`:''))}">${t.time&&!(m&&ds!==t.due)?`<span class="tm">${esc(t.time)}</span>`:t.time||isDone(t)?'':'☐ '}${esc(t.title)}${m&&ds===t.due?` · ${dGap(t.due,endD(t))+1}일`:''}${!isDone(t)&&ds===endD(t)?`<i class="sph" onpointerdown="spRz(event,'${t.id}')" title="끌어서 끝나는 날 바꾸기"></i>`:''}</div>`; });
-    const dots=tds.map(x=>`<i style="background:var(--c-${esc(cat(x))})"></i>`).join(''), hr=onDay(ds).filter(x=>x.time).reduce((a,x)=>a+durOf(x),0)/60;
+    const eds=edBy[ds]||[]; eds.forEach(([id,v])=>items.push(`<div class="cal-it done edd" onclick="event.stopPropagation();edOpen('${esc(id)}')" style="--cc:var(--c-${esc(v[1])},var(--muted))" title="편집 완료 · ${esc(v[1])} ${esc(v[2])}">${v[1]?esc(v[1])+' · ':''}${esc(v[2])}</div>`));
+    const dots=[...tds.map(x=>cat(x)),...eds.map(([,v])=>v[1])].map(c=>`<i style="background:var(--c-${esc(c)},var(--muted))"></i>`).join(''), hr=onDay(ds).filter(x=>x.time).reduce((a,x)=>a+durOf(x),0)/60;
     h+=`<div class="cal-cell${d.getMonth()!==calM?' other':ds<td?' past':''}${ds===td?' today':''}${d.getDay()===0?' sun':d.getDay()===6?' sat':''}${ds===dpDay?' sel':''}${hr>8?' h4':hr>=5?' h3':hr>=2?' h2':hr>0?' h1':''}" data-ds="${ds}" onclick="calPick('${ds}')" ondragover="calOver(event,this)" ondragleave="this.classList.remove('dropin')" ondrop="calDrop(event,this,'${ds}')"><div class="cal-d"><em>${DOW[d.getDay()]}</em><span>${d.getDate()}</span></div>${items.join('')}<div class="cal-more" hidden></div><div class="cal-dots">${dots}</div></div>`;
   }
   setHtml('calGrid',h); $('calGrid').onpointerdown=calDown; $('calGrid').style.setProperty('--wk',wk); $('calGrid').parentNode.classList.toggle('wk',list); calFit(); renderDayPanel();   // 목록 표시를 먼저 붙여야 calFit 이 실제 높이로 잰다
@@ -2088,8 +2348,8 @@ function renderDayPanel(){
   if(!dpDay) return;
   $('dpTitle').innerHTML=fmtDate(dpDay)+(dpUntil?' ~ '+fmtDate(dpUntil):diffDays(dpDay)===0?'<em>오늘</em>':'');
   const fa=document.activeElement, fk=fa&&fa.dataset&&fa.dataset.f, fv=fk&&fa.value, fs=fk&&fa.selectionStart;   // 다시 그려도 쓰던 칸·글자·커서는 그대로
-  const ts=onDay(dpDay);
-  setHtml('dpList', ts.length ? ts.map(t=>{ const c=cat(t), on=dpEdit===t.id, id=t.id;
+  const ts=onDay(dpDay), es=edOn(dpDay);
+  setHtml('dpList', ts.map(t=>{ const c=cat(t), on=dpEdit===t.id, id=t.id;
     return `<div class="dp-it${isDone(t)?' done':''}${on?' on':''}" style="--cc:var(--c-${esc(c)})" draggable="true" ondragstart="calDrag(event,'${id}','${dpDay}')" onclick="dpEdit=dpEdit==='${id}'?null:'${id}';renderDayPanel()"><input type="checkbox" class="cb" ${isDone(t)?'checked':''} onclick="event.stopPropagation()" onchange="toggleTodo('${id}',this.checked)"><span class="tm">${t.time?esc(trng(t)):'시간 없음'}</span><span class="tt">${+t.priority?'⭐ ':''}${esc(t.title)}</span>${endD(t)!==t.due?`<span class="dpsp">${+t.due.slice(5,7)}/${+t.due.slice(8)}~${+endD(t).slice(5,7)}/${+endD(t).slice(8)}</span>`:''}</div>`
     + (on ? `<div class="dp-ed">
       <input data-f="${id}:title" value="${esc(t.title)}" onchange="dpSet('${id}','title',this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing)this.blur()">
@@ -2098,7 +2358,7 @@ function renderDayPanel(){
       <div class="chips">${CATS.map(k=>`<button class="chip${k===c?' active':''}" onclick="dpSet('${id}','category','${k}')">${k}</button>`).join('')}<button class="chip${+t.priority?' active':''}" onclick="dpSet('${id}','priority',${+t.priority?0:1})">⭐ 중요</button></div>
       <label>자세히 기록<textarea data-f="${id}:memo" placeholder="장소 · 주제 · 준비물 · 연락처 · 끝나고 할 일 …" onchange="dpSet('${id}','memo',this.value)">${esc(t.memo||'')}</textarea></label>
       <div class="ft"><button class="btn sm danger" onclick="if(confirm('삭제할까요?'))deleteItem('todo','${id}')">삭제</button><span>달력 칸으로 끌면 날짜 이동</span></div></div>` : '');
-  }).join('') : '<div class="dp-empty">일정 없음 — 위에 한 줄로 적고 엔터</div>');
+  }).join('') + es.map(([id,v])=>`<div class="dp-it edd" style="--cc:var(--c-${esc(v[1])},var(--muted))" onclick="edOpen('${esc(id)}')"><span class="tm">편집 완료</span><span class="tt">✓ ${v[1]?esc(v[1])+' · ':''}${esc(v[2])}</span></div>`).join('') || '<div class="dp-empty">일정 없음 — 위에 한 줄로 적고 엔터</div>');
   if(fk){ const el=$('dpList').querySelector(`[data-f="${fk}"]`); if(el){ el.value=fv; el.focus(); try{ el.setSelectionRange(fs,fs); }catch(_){} } }
 }
 function dpSet(id,k,v){
@@ -2133,19 +2393,75 @@ const mdStrip = t => String(t||'').replace(/^\s*(- \[[ xX]\] |[-•] |\d+\. |#{1
 const ckCount = b => { const a=String(b||'').match(/^\s*- \[[ xX]\]/gm)||[]; return [a.filter(x=>/x/i.test(x)).length, a.length]; };
 const fmtStamp = iso => { if(!iso) return ''; const d=new Date(iso); return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 
+// 첫 화면 = 최근 노트(고정 → 최근에 고친 순). '폴더' 탭은 예전 그대로. 검색·휴지통은 늘 한 줄 목록
+let noteTrash=false;
+function inTrash(n){ return String(n.folder||'').split('/')[0]===TRASH; }
+function liveNotes(){ return state.notes.filter(n=>!inTrash(n)); }
+function noteTab(){ return state.noteTab==='folders' ? 'folders' : 'recent'; }
+function noteTabSet(t){ state.noteTab=t; noteTrash=false; if(t==='recent') noteFold=''; persist(); renderNotesList(); }
+function noteTrashSet(v){ noteTrash=v; renderNotesList(); }
+function recentTop(){ return liveNotes().sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||(b.updated_at||'').localeCompare(a.updated_at||''))[0]; }
+function trashRow(){ const n=state.notes.filter(inTrash).length; return n&&!noteTrash&&!noteQ ? `<div class="ntr" onclick="noteTrashSet(true)">🗑 휴지통<span>${n}</span></div>` : ''; }
 function renderNotesList(){
-  renderFolders();
+  const flat=noteTrash||!!noteQ||noteTab()==='recent';
+  $('noteQx').hidden=!noteQ; $('noteSeg').hidden=noteTrash||!!noteQ; $('noteCnt').hidden=!noteTrash&&!noteQ;
+  $('noteSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.t===noteTab()));
+  $('noteFolders').classList.toggle('flat', flat);
+  if(flat) renderFlat(); else renderFolders();
   $('noteEd').classList.toggle('none', !curNote);
   if($('page-notes').dataset.v==='list') nmHead();
+}
+function noteHay(n){ return [n.title, String(n.body||'').replace(NODE_RE,''), ...(n.tags||[])].join('\n').toLowerCase(); }   // 검색 대상 글: 줄 끝 연결 표시({n:…})는 뺀다
+function markQ(t,q){ const i=t.toLowerCase().indexOf(q); return i<0 ? esc(t) : esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length)); }
+function noteHit(n,q){                                             // 검색: 찾은 글줄(낱말 앞뒤로) — 본문에 없으면(제목·태그에서 찾음) 첫 글줄
+  for(const ln of String(n.body||'').split('\n')){ const t=noteLine(ln), i=t.toLowerCase().indexOf(q); if(i>=0){ const a=Math.max(0,i-14); return (a?'…':'')+markQ(t.slice(a,a+80),q); } }
+  return esc(noteSnip(n));
+}
+function renderFlat(){
+  const q=noteQ.toLowerCase(), td=today(), ym=td.slice(0,7);
+  const ns=state.notes.filter(n=>inTrash(n)===noteTrash && (!q || noteHay(n).includes(q)))
+    .sort((a,b)=>(noteTrash?0:(b.pinned?1:0)-(a.pinned?1:0))||(b.updated_at||'').localeCompare(a.updated_at||''));
+  const gap = n => n.updated_at ? dGap(iso(new Date(n.updated_at)), td) : 999;
+  const grp = n => { const g=gap(n); return n.pinned?'고정':g<=0?'오늘':g<7?'이번 주':(n.updated_at&&iso(new Date(n.updated_at)).slice(0,7)===ym)?'이번 달':'이전'; };
+  const when = n => { if(!n.updated_at) return ''; const g=gap(n), d=new Date(n.updated_at);
+    return noteTrash ? `${Math.max(0,30-g)}일 남음` : g<=0 ? `${pad(d.getHours())}:${pad(d.getMinutes())}` : g<7&&!n.pinned ? DOW[d.getDay()] : `${d.getMonth()+1}/${pad(d.getDate())}`; };   // 오늘 = 시각 · 엿새 안 = 요일 · 그 밖과 고정 = 날짜
+  const row = n => { const f=noteTrash?n.folder.split('/').slice(1).join('/'):(n.folder||''), top=f.split('/')[0], ch=ALIAS[top]||top, sn=q?noteHit(n,q):esc(noteSnip(n));
+    return `<div class="nr${n.id===curNote?' on':''}" onclick="openNote('${esc(n.id)}')"><div class="l1"><b>${n.pinned&&!noteTrash?'📌 ':''}${q?markQ(n.title||'제목 없음',q):esc(n.title)||'제목 없음'}</b><time>${when(n)}</time></div><div class="l2"><i style="background:${CHS.includes(ch)?`var(--c-${ch})`:'#8992a4'}"></i><u>${esc(f?fname(f):'미분류')}</u>${sn?' · '+sn:''}</div></div>`; };
+  let h='', last='';
+  ns.forEach(n=>{ const g=grp(n); if(!q&&!noteTrash&&g!==last){ h+=`<h6>${g}</h6>`; last=g; } h+=row(n); });
+  if(!h) h=`<div class="empty">${q?'맞는 노트 없음':noteTrash?'휴지통이 비었어요':lastSync?'노트 없음':'시트에서 불러오는 중…'}</div>`;
+  $('noteCnt').innerHTML=(noteTrash?`<a onclick="noteTrashSet(false)">‹ 노트</a>휴지통 · 30일 뒤 자동으로 지워져요`:'')+(q?`${noteTrash?' · ':''}${ns.length}개 찾음`:'');
+  setHtml('noteFolders', h+trashRow());
+}
+// 삭제 = 휴지통으로(폴더 앞에 🗑/ 를 붙인다 → 되살리면 원래 폴더로). 넣은 지 30일이 지나면 노트 화면에 들어올 때 지운다
+function trashNote(){
+  const n=state.notes.find(x=>x.id===curNote); if(!n) return;
+  if(!$('noteTitle').value.trim() && !$('noteBody').value.trim()) return deleteNote(false);   // 빈 노트는 바로 지운다
+  micStop(); n.folder=TRASH+(n.folder?'/'+n.folder:''); clearTimeout(noteTimer); saveNote();
+  curNote=null; renderNotesList(); if(isPhone()) history.back();
+}
+function restoreNote(){ const n=state.notes.find(x=>x.id===curNote); if(!n||!inTrash(n)) return; n.folder=n.folder.split('/').slice(1).join('/'); clearTimeout(noteTimer); saveNote(); renderFolderSelect(n); }
+function trashPurge(){ const lim=Date.now()-30*864e5; state.notes.filter(n=>inTrash(n)&&n.id!==curNote&&new Date(n.updated_at)<lim).forEach(n=>noteDrop(n.id)); }   // 날짜를 모르는 노트는 안 지운다
+function noteDrop(id){                                              // 노트 완전 삭제. 잠금이 켜져 있으면 저장이 암호화를 거쳐 늦게 나가므로, 삭제도 같은 줄(vaultChain)에 세워야 방금 고친 노트가 되살아나지 않는다
+  state.notes=state.notes.filter(x=>x.id!==id); delete state.vaultRows[id]; persist(); render();
+  vaultJob(()=>{ delete state.vaultRows[id]; persist(); enqueue({action:'delete',sheet:'notes',id}); });
+}
+function noteFresh(){                                              // 받아 온 노트가 지금 열어 둔 것과 다르면 편집기에 다시 싣는다. 쓰는 중(noteTimer)·암호화 중이면 내 것이 최신이라 그대로
+  if(!curNote || noteDirtyIds().includes(curNote)) return;
+  const n=state.notes.find(x=>x.id===curNote);
+  if(!n){ if(!(vaultOn()&&!vaultKey)){ curNote=null; renderNotesList(); } return; }                // 다른 기기에서 지운 노트
+  if((n.body||'')===$('noteBody').value && (n.title||'')===$('noteTitle').value) return;
+  const had=document.activeElement===ED(); selectNote(curNote); if(had) ED().focus();
 }
 function selectNote(id){
   micStop();
   if(noteTimer){ clearTimeout(noteTimer); saveNote(); }                // 입력 중에 다른 노트로 넘어가도 쓰던 건 저장
   curNote=id; const n=state.notes.find(x=>x.id===id); if(!n){curNote=null;renderNotesList();return;}
-  $('noteTitle').value=n.title||''; $('noteBody').value=n.body||''; $('noteSaved').textContent=''; renderFolderSelect(n);
+  $('noteTitle').value=n.title||''; $('noteBody').value=n.body||''; $('noteSaved').textContent=''; renderFolderSelect(n); notePlace();
   edLoad(n.body||''); histReset(n.body||''); placeHandle(null); renderNoteTags(n); renderNoteMeta(n); renderNotesList(); nodesRender();
 }
-function renderNoteMeta(n){ $('noteMeta').textContent = `글자 ${(n.body||'').length.toLocaleString()} · ${fmtStamp(n.updated_at)} 수정`; $('notePin').classList.toggle('on',!!n.pinned); }
+function renderNoteMeta(n){ $('noteMeta').textContent = `글자 ${(n.body||'').length.toLocaleString()} · ${fmtStamp(n.updated_at)} 수정`; $('notePin').classList.toggle('on',!!n.pinned);
+  setHtml('noteDel', inTrash(n) ? `<button class="btn sm" onclick="restoreNote()">되살리기</button><button class="btn sm danger" onclick="deleteNote()">완전 삭제</button>` : `<button class="btn sm" onclick="trashNote()">🗑 휴지통으로</button>`); }
 function renderNoteTags(n){
   setHtml('noteTags', allNoteTags().map(t=>`<button class="chip${(n.tags||[]).includes(t)?' active':''}" onclick="toggleTag('${esc(t)}')">${esc(t)}</button>`).join('')
     + `<button class="chip" onclick="addNoteTag()">+ 태그</button>`);
@@ -2171,13 +2487,16 @@ function newNote(){
   noteQ=''; noteFilter=''; if($('noteQ')) $('noteQ').value='';
   const n={id:uuid(),title:'',body:'',tags:[],pinned:false,folder:(noteFold&&noteFold!=='__none')?noteFold:'',created_at:new Date().toISOString(),updated_at:new Date().toISOString()};   // 폴더 보고 있으면 거기에 생긴다
   state.notes.unshift(n); if(n.folder) (state.foldOpen=state.foldOpen||{})[n.folder]=true; persist(); syncNote(n, true);   // 새 노트가 보이게 그 폴더를 펼친다
-  const fold=noteFold; goPage('notes'); noteFold=fold; renderNotesList(); selectNote(n.id); nmGo('edit'); setTimeout(()=>$('noteTitle').focus(),50);
+  const fold=noteFold; goPage('notes'); noteFold=noteTab()==='recent'?'':fold; renderNotesList(); selectNote(n.id); nmGo('edit'); setTimeout(()=>$('noteTitle').focus(),50);   // 최근 탭에선 다음 새 노트가 그 폴더로 따라가지 않게
 }
 
 
 // ── 폴더: 애플 메모식 트리. 경로는 '상위/하위' 문자열. 노트 하나 = 폴더 하나(없어도 됨). 목록은 settings 시트 'folders'
 const FICO='<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
-const foldersAll = () => { const set=new Set(); [...(state.folders||[]), ...state.notes.map(n=>n.folder).filter(Boolean)].forEach(p=>{ const a=p.split('/'); for(let i=1;i<=a.length;i++) set.add(a.slice(0,i).join('/')); }); return [...set].sort((x,y)=>x.localeCompare(y,'ko')); };
+const FORD=[...PD_CH,'문화부','전도','개인','메모'];               // 폴더 순서 = 역할 순서(편집 세 곳 → 문화부장 → 전도 → 개인 → 메모), 그 밖은 가나다
+const frank = p => { const t=p.split('/')[0], i=FORD.indexOf(ALIAS[t]||t); return i<0 ? FORD.length : i; };
+const fcmp = (x,y) => { const a=x.split('/'), b=y.split('/'); let c=frank(x)-frank(y); for(let i=0; !c && i<Math.min(a.length,b.length); i++) c=a[i].localeCompare(b[i],'ko'); return c || a.length-b.length; };   // 칸마다 견줘서 하위 폴더가 늘 제 부모 바로 아래
+const foldersAll = () => { const set=new Set(); [...(state.folders||[]), ...state.notes.map(n=>n.folder)].filter(p=>p && p.split('/')[0]!==TRASH).forEach(p=>{ const a=p.split('/'); for(let i=1;i<=a.length;i++) set.add(a.slice(0,i).join('/')); }); return [...set].sort(fcmp); };
 const fname = p => p.split('/').pop();
 const fdepth = p => p.split('/').length-1;
 const fparent = p => p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '';
@@ -2186,9 +2505,11 @@ const cntOf = p => state.notes.filter(n=>n.folder===p).length;
 function saveFolders(){ state.folders=foldersAll(); persist(); putSetting('folders', state.folders); }
 // ── 폰 노트 화면 이동: 폴더(folders) → 메모 목록(list) → 메모(edit). 뒤로가기는 브라우저 기록(스와이프도 됨)
 const isPhone = () => matchMedia('(max-width:820px)').matches;
+function notePlace(){ const h=$('noteEd').querySelector(isPhone()?'.nm-edhead':'.note-bar'); if($('noteFolder').parentNode!==h) h.append($('noteFolder'), $('notePin')); }   // 폰: 폴더·고정은 맨 윗줄(‹ 노트 옆), PC: 도구 줄 끝
+matchMedia('(max-width:820px)').addEventListener('change', notePlace);
 function nmSet(v){ $('page-notes').dataset.v=v; if(v==='list') nmHead(); if(v==='edit') $('nmEdBack').textContent='‹ 노트'; window.scrollTo(0,0); const m=$('app').querySelector('.main'); if(m) m.scrollTop=0; }
 function nmGo(v){ if(!isPhone()) return; history.pushState({nm:v},''); nmSet(v); }
-window.addEventListener('popstate', e=>{ if(page==='notes') nmSet((e.state&&e.state.nm)||'folders'); });
+window.addEventListener('popstate', ()=>{ if(page==='notes') nmSet('folders'); });   // 뒤로 = 늘 목록. 기록에 '편집'이 겹쳐 남아 있어도(다른 화면에 다녀온 뒤 · 새로고침 뒤) 한 번에 돌아간다
 const nmFoldName = () => noteFold==='__none' ? '미분류' : noteFold ? fname(noteFold) : '모든 메모';
 function nmHead(){
   $('nmTitle').textContent=nmFoldName();
@@ -2212,7 +2533,7 @@ function openNote(id){ selectNote(id); nmGo('edit'); }
 
 function renderFolders(){                                         // 폴더 밑에 그 폴더의 노트 제목. 검색 중엔 맞는 것만, 전부 펼쳐서
   const fs=foldersAll(), open=state.foldOpen||{}, q=noteQ.toLowerCase();
-  const hit = n => !q || [n.title, n.body, ...(n.tags||[])].join('\n').toLowerCase().includes(q);
+  const hit = n => !q || noteHay(n).includes(q);
   const notesIn = p => state.notes.filter(n=>(p==='__none' ? !n.folder : n.folder===p) && hit(n)).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||(b.updated_at||'').localeCompare(a.updated_at||''));
   const isOpen = p => !!q || open[p]===true;   // 기본은 닫힘
   const d0=new Date(); d0.setDate(d0.getDate()-((d0.getDay()+6)%7)); const ws=iso(d0), ms=today().slice(0,8)+'01';
@@ -2233,13 +2554,14 @@ function renderFolders(){                                         // 폴더 밑�
   if(none){ h+=row('__none','미분류',none,0,isOpen('__none')?'▾':'▸',''); if(isOpen('__none')) h+=titles('__none',1); }
   if(!h) h=`<div class="empty">${q?'맞는 노트 없음':lastSync?'노트 없음':'시트에서 불러오는 중…'}</div>`;
   if(!q) h+=`<div class="fr add" onclick="addFolder('')"><span class="chev"></span>＋ 새 폴더</div>`;
-  setHtml('noteFolders', h);
+  setHtml('noteFolders', h+trashRow());
 }
 // 제목 속 [..] <..> (..) 는 목록에서 꼬리표로만 보여 준다(저장된 제목은 그대로). 둘째 줄 = 본문 첫 글줄
 function noteTitle(t){ const tags=[], s=String(t||'').replace(/\[([^\]]+)\]|<([^>]+)>|\(([^)]+)\)/g,(m,a,b,c)=>{ tags.push(a||b||c); return ' '; }).replace(/\s+/g,' ').trim(); return s?[s,tags.slice(0,2)]:[String(t||''),[]]; }
-function noteSnip(n){ for(const ln of String(n.body||'').split('\n')){ const t=ln.replace(NODE_RE,'').replace(/^\s*(#{1,3} |[-•] (\[[ xX]\] ?)?|\d+\. |> ?)/,'').replace(/[*_`~=]|<[^>]+>/g,'').trim(); if(t && !/^-+$/.test(t) && t!==n.title) return t.slice(0,80); } return ''; }
+function noteLine(ln){ return ln.replace(NODE_RE,'').replace(/^\s*(#{1,3} |[-•] (\[[ xX]\] ?)?|\d+\. |> ?)/,'').replace(/[*_`~=]|<[^>]+>/g,'').trim(); }   // 글줄에서 서식 기호를 뗀 글
+function noteSnip(n){ for(const ln of String(n.body||'').split('\n')){ const t=noteLine(ln); if(t && !/^-+$/.test(t) && t!==n.title) return t.slice(0,80); } return ''; }
 function foldToggle(p){ state.foldOpen=state.foldOpen||{}; state.foldOpen[p]=!state.foldOpen[p]; persist(); renderFolders(); }
-function askFolder(cur){ return (prompt('폴더 이름', cur||'')||'').trim().replace(/[\/'"<>]/g,''); }
+function askFolder(cur){ return (prompt('폴더 이름', cur||'')||'').trim().replace(/[\/'"<>]|🗑/gu,''); }   // 🗑 = 휴지통 자리
 function addFolder(parent){
   const t=askFolder(); if(!t) return; const p=parent?parent+'/'+t:t;
   if(!foldersAll().includes(p)) state.folders=[...foldersAll(), p];
@@ -2263,7 +2585,7 @@ function deleteFolder(){
 function renderFolderSelect(n){
   const sel=$('noteFolder'); if(!sel||!n) return;
   sel.innerHTML=`<option value="">폴더 없음</option>`+foldersAll().map(p=>`<option value="${esc(p)}"${p===n.folder?' selected':''}>${'  '.repeat(fdepth(p))}📁 ${esc(fname(p))}</option>`).join('')+`<option value="__new">+ 새 폴더…</option>`;
-  sel.value=n.folder||'';
+  sel.value=n.folder||''; sel.disabled=inTrash(n);
 }
 function setNoteFolder(v){
   const n=state.notes.find(x=>x.id===curNote); if(!n) return;
@@ -2299,7 +2621,8 @@ const nodesOf = b => { try{ return JSON.parse(b.dataset.n||'[]'); }catch(_){ ret
 const setNodes = (b,arr) => { if(arr.length) b.dataset.n=JSON.stringify(arr); else delete b.dataset.n; };
 const nodeMd = o => ' {n:'+encodeURIComponent(JSON.stringify(o))+'}';
 function lineToBlock(ln){ const nn=[]; ln=ln.replace(NODE_RE,(m,j)=>{ try{ nn.push(JSON.parse(decodeURIComponent(j))); }catch(_){ } return ''; });
-  const b=lineToBlock0(ln); if(nn.length && b.dataset.t!=='hr') setNodes(b,nn); return b; }
+  const b=lineToBlock0(ln), td=nn.find(o=>o.t==='td'), rest=nn.filter(o=>o.t!=='td');   // t:'td' = 이 줄에서 나온 할 일(id) → data-td
+  if(td && b.dataset.t==='ck') b.dataset.td=td.id; if(rest.length && b.dataset.t!=='hr') setNodes(b,rest); return b; }
 function lineToBlock0(ln){ let m;
   if(/^-{3,}$/.test(ln.trim()))                 return mkBlock('hr');
   if((m=ln.match(/^\s*- \[([ xX])\] ?(.*)$/))) return mkBlock('ck', inlineHtml(m[2]), m[1]!==' ');
@@ -2330,7 +2653,7 @@ function inlineMd(el, ctx={}){                                        // <b> →
 function blockMd(b, i, arr){
   const t=b.dataset.t, txt=inlineMd(b);
   const ind = '  '.repeat(depthOf(b));
-  const nm=nodesOf(b).map(nodeMd).join('');
+  const nm=nodesOf(b).map(nodeMd).join('')+(b.dataset.td?nodeMd({id:b.dataset.td,t:'td'}):'');
   if(t==='ck') return `${ind}- [${b.dataset.x==='1'?'x':' '}] ${txt}${nm}`;
   if(t==='ol'){ let n=1; for(let j=i-1;j>=0&&arr[j].dataset.t==='ol'&&depthOf(arr[j])===depthOf(b);j--) n++; return `${ind}${n}. ${txt}${nm}`; }
   return ind+(PFX[t]||'')+txt+(t==='hr'?'':nodesOf(b).map(nodeMd).join(''));
@@ -2341,7 +2664,7 @@ function setDepth(b,d){ d=Math.max(0,d); b.dataset.d=d; b.style.setProperty('--d
 const mkEl = c => { const d=document.createElement('div'); d.className=c; return d; };
 const boxes = () => [ED(), ...ED().querySelectorAll('.col')];        // 블록이 들어 있는 상자들(본문 + 각 단)
 function edLoad(md){
-  const ed=ED(); ed.innerHTML=''; let box=ed, cols=null, prev=null;
+  ntdHide(); const ed=ED(); ed.innerHTML=''; let box=ed, cols=null, prev=null;
   (md?md.split('\n'):['']).forEach(ln=>{
     const k=ln.trim();
     if(k==='{cols}'){ cols=mkEl('cols'); ed.appendChild(cols); box=null; prev=null; return; }
@@ -2355,10 +2678,11 @@ function edLoad(md){
     box.appendChild(b); prev=b;
   });
   colsTidy(); if(!ed.querySelector('.b')) ed.appendChild(mkBlock('p',''));
-  ed.classList.toggle('is-empty',!md); reflow();
+  ed.classList.toggle('is-empty',!md); reflow(); ntdSync();          // 줄을 새로 실으면 「할 일」 꼬리표·건수도 다시 맞춘다(되돌리기 포함)
 }
 function edMd(){
   const seen=new Set(); ED().querySelectorAll('.b[data-n]').forEach(b=>setNodes(b, nodesOf(b).filter(o=>!seen.has(o.id)&&seen.add(o.id))));   // 줄을 복사해 노드가 두 번 붙는 것 막기
+  const tds=new Set(); ED().querySelectorAll('.b[data-td]').forEach(b=>{ if(tds.has(b.dataset.td)) delete b.dataset.td; else tds.add(b.dataset.td); });   // 할 일 연결도 마찬가지(한글 입력 중 엔터 = 줄이 통째로 복제된다) → 윗줄에만 남긴다
   const out=[], top=[...ED().children];
   top.forEach((n,i)=>{
     if(n.classList.contains('cols')){ out.push('{cols}'); n.querySelectorAll(':scope>.col').forEach(c=>{ out.push(c.dataset.w?`{col:${c.dataset.w}}`:'{col}'); const bs=[...c.children]; bs.forEach((b,j)=>out.push(blockMd(b,j,bs))); }); out.push('{/cols}'); }
@@ -2421,11 +2745,57 @@ function nodesPlace(){
 }
 new ResizeObserver(()=>{ if(!curNote) return; if(noteWide()!==nodeWideWas) nodesRender(); else { document.querySelectorAll('.nc textarea').forEach(nodeFit); nodesPlace(); } }).observe(ED().parentNode);   // 폰에서 노트가 보일 때 카드 높이도 다시 맞춘다
 
+// ── 체크 줄 → 할 일(12-23h): 안 끝난 체크 줄을 누르면 바로 아래에 [→ 할 일로][오늘][내일][날짜…]. 연결 = 블록의 data-td(할 일 id), 글에는 줄 끝 {n:{id,t:'td'}}
+// 끝냄 여부는 할 일이 기준: 할 일에서 끝내면 노트 체크가 켜지고(ntdSync), 노트에서 체크칸을 누르면 그 할 일이 끝난다(체크칸 click)
+var ntdB=null;                                                        // 버튼 줄이 붙은 줄. var: 잠금·그리기가 이 줄보다 먼저 불려도 되게
+function noteCat(n){ const t=String(n&&n.folder||'').split('/')[0], c=ALIAS[t]||t; return CHS.includes(c)?c:'개인'; }   // 할 일 분류 = 노트 폴더의 역할(해당 없으면 개인)
+function ntdOf(b){ return b&&b.dataset.td ? state.todo.find(t=>t.id===b.dataset.td) : null; }
+function ntdOk(b){ return !!b && b.isConnected && b.dataset.t==='ck' && b.dataset.x!=='1' && !ntdOf(b) && !!b.textContent.replace(/\u200b/g,'').trim(); }   // 보낼 수 있는 줄: 안 끝났고 · 아직 안 보냈고 · 글이 있다
+function ntdLab(t){ const g=t.due?dGap(today(),t.due):null; return '할 일'+(g==null?'':' · '+(g===0?'오늘':g>0&&g<7?DOW[new Date(t.due+'T00:00:00').getDay()]:fmtDate(t.due).split('(')[0])); }   // 오늘 · 엿새 안은 요일 · 그 밖은 날짜
+function ntdHide(){ $('ntdBar').hidden=true; $('noteEdit').querySelectorAll('.ntdsel').forEach(b=>b.classList.remove('ntdsel')); }
+function ntdShow(b){
+  ntdHide(); const n=state.notes.find(x=>x.id===curNote); if(!n||inTrash(n)||!ntdOk(b)) return;
+  ntdB=b; b.classList.add('ntdsel'); $('ntdBar').hidden=false; ntdReveal();
+}
+function ntdPlace(){
+  const bar=$('ntdBar'); if(bar.hidden) return; if(!ntdOk(ntdB)) return ntdHide();
+  const w=bar.parentNode.getBoundingClientRect(), r=ntdB.getBoundingClientRect(), x=r.left-w.left, y=r.bottom-w.top-43;   // 줄 아래 여백(52px) 안에 놓는다
+  bar.style.left=Math.max(0,Math.min(x,w.width-bar.offsetWidth-8))+'px'; bar.style.top=y+'px';
+  bar.style.visibility = x<-1||x>w.width-40||y<0||y+bar.offsetHeight>w.height ? 'hidden' : '';   // 줄이 편집 칸 밖으로 넘어가면 버튼 줄도 감춘다
+}
+function ntdReveal(){                                                 // 버튼 줄까지 보이게. 폰: 키보드가 가리면 그만큼 더 올린다
+  if($('ntdBar').hidden||!ntdB) return; ntdB.scrollIntoView({block:'nearest'}); ntdPlace();
+  const vv=window.visualViewport, over=vv ? $('ntdBar').getBoundingClientRect().bottom+8-(vv.offsetTop+vv.height) : 0;
+  if(over>0){ ED().scrollTop+=over; ntdPlace(); }
+}
+function ntdSend(due){
+  const b=ntdB, n=state.notes.find(x=>x.id===curNote), title=b&&b.isConnected&&b.dataset.t==='ck' ? b.textContent.replace(/\u200b/g,'').trim() : '';
+  if(!n||!title) return ntdHide();
+  const t=ntdOf(b);
+  if(t) updateItem('todo',t.id,{due});                               // 날짜 창이 값을 두 번 줄 때(아이폰): 새로 만들지 않고 날짜만 바꾼다
+  else { const row={title,category:noteCat(n),due,time:'',end:'',priority:0,memo:'노트: '+($('noteTitle').value.trim()||'제목 없음'),done:false,dur:''}; addItem('todo',row); b.dataset.td=row.id; }
+  ntdHide(); edChanged(); clearTimeout(noteTimer); saveNote();
+}
+function ntdSync(){                                                   // 할 일 → 노트: 끝냄 여부 · 꼬리표 · 아래 건수
+  const n=state.notes.find(x=>x.id===curNote); let tot=0, fin=0, dirty=false;
+  ED().querySelectorAll('.b[data-tdl]:not([data-td])').forEach(b=>delete b.dataset.tdl);
+  ED().querySelectorAll('.b[data-td]').forEach(b=>{ const t=ntdOf(b), d=!!t&&isDone(t), lab=t&&!d?ntdLab(t):'';
+    if(t){ tot++; if(d) fin++; if((b.dataset.x==='1')!==d){ b.dataset.x=d?'1':'0'; dirty=true; } }   // 할 일을 지웠으면 꼬리표만 뺀다(줄·연결은 그대로 → 다시 보낼 수 있다)
+    if(!lab) delete b.dataset.tdl; else if(b.dataset.tdl!==lab) b.dataset.tdl=lab; });
+  $('ntdFoot').hidden=!tot; if(tot) setHtml('ntdCnt', `이 노트에서 나온 할 일 <b>${tot}</b> · 끝남 <b>${fin}</b>`);
+  if(dirty && n && !inTrash(n)){ $('noteBody').value=edMd(); clearTimeout(noteTimer); saveNote(); }
+  ntdPlace();
+}
+function ntdGo(){ const c=noteCat(state.notes.find(x=>x.id===curNote)); c==='문화부'||c==='전도' ? goPpl(c) : goCh(c); }   // 그 역할의 할 일 목록이 있는 화면으로
+['keydown','beforeinput'].forEach(ev=>ED().addEventListener(ev,()=>{ if(!$('ntdBar').hidden) ntdHide(); }));   // 치기 시작하면 버튼 줄은 접는다(줄이 복제되기 전에)
+document.addEventListener('pointerdown', e=>{ if(!$('ntdBar').hidden && !e.target.closest('.edw')) ntdHide(); });
+window.addEventListener('resize', ntdPlace); if(window.visualViewport) visualViewport.addEventListener('resize', ntdReveal);
+
 // ── ③ 다시 떠올리기: 깨달음·실천을 적은 지 1일·1주·1달 뒤 일정 탭에 한 번씩. 했다=다음 단계, 아직=내일 다시
 const REV=[1,7,30];
 function reviewDue(){
   const td=today(); let best=null;
-  state.notes.forEach(n=>{ if(isEnc(n)) return; for(const m of String(n.body||'').matchAll(NODE_RE)){ let o; try{ o=JSON.parse(decodeURIComponent(m[1])); }catch(_){ continue; }
+  state.notes.forEach(n=>{ if(isEnc(n)||inTrash(n)) return; for(const m of String(n.body||'').matchAll(NODE_RE)){ let o; try{ o=JSON.parse(decodeURIComponent(m[1])); }catch(_){ continue; }
     if(o.t==='q' || !String(o.x||'').trim() || (o.r||0)>=REV.length) continue; const due=addDays(o.d, REV[o.r||0]);
     if(due<=td && (!o.s||o.s<=td) && (!best||due<best.due)) best={n,o,due}; } });
   return best;
@@ -2457,21 +2827,23 @@ function histPush(md){
 function histGo(d){
   const i=hist.pos+d; if(i<0 || i>=hist.stack.length) return;
   const sel = d<0 ? hist.stack[hist.pos].sel : hist.stack[i].sel;      // 되돌리면 방금 고친 자리로 커서
-  hist.pos=i; hist.t=0; hist.busy=true; const md=hist.stack[i].md; edLoad(md); $('noteBody').value=md; hist.busy=false;
+  hist.pos=i; hist.t=0; hist.busy=true; const md=hist.stack[i].md; $('noteBody').value=md; edLoad(md); hist.busy=false;
   const bs=[...ED().querySelectorAll('.b')]; ED().focus();
   if(sel && bs.length){ const b=bs[Math.min(sel.bi, bs.length-1)]; setCaret(b, Math.min(sel.off, b.textContent.length)); }
   noteDirty();
 }
-function edChanged(){ const md=edMd(); $('noteBody').value=md; histPush(md); ED().classList.toggle('is-empty',!md.trim()); noteDirty(); nodesSync(); }
+function edChanged(){ const md=edMd(); $('noteBody').value=md; histPush(md); ED().classList.toggle('is-empty',!md.trim()); noteDirty(); nodesSync(); ntdSync(); }
 
 // 커서 도우미
 function curBlock(){ const s=getSelection(); if(!s.rangeCount) return null; let n=s.anchorNode; if(!n) return null; if(n.nodeType===3) n=n.parentNode; return n.closest ? n.closest('#noteEdit .b') : null; }
 function caretOff(b){ const s=getSelection(), r=document.createRange(); r.setStart(b,0); r.setEnd(s.anchorNode,s.anchorOffset); return r.toString().length; }
+const isLead = n => !!(n && n.classList && (n.classList.contains('ckb')||n.classList.contains('tga')));   // 줄 맨 앞 표시(체크칸·토글 세모)
+function leadFirst(b){ const k=b && b.querySelector(':scope>.ckb,:scope>.tga'); if(k && b.firstChild!==k) b.prepend(k); }   // 표시는 항상 줄의 첫 자식
 function setCaret(b,off){
   b.scrollIntoView({block:'nearest'});                              // 엔터·붙여넣기로 만든 줄이 화면 밖이면 따라 내려간다
   const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT); let n,acc=0, r=document.createRange();
   while((n=w.nextNode())){ if(acc+n.length>=off){ r.setStart(n,off-acc); r.collapse(true); const s=getSelection(); s.removeAllRanges(); s.addRange(r); return; } acc+=n.length; }
-  r.setStart(b, off===0 ? 0 : b.childNodes.length); r.collapse(true); const s=getSelection(); s.removeAllRanges(); s.addRange(r);   // 글자가 없는 블록: 0이면 <br> 앞, 아니면 끝
+  r.setStart(b, off===0 ? (isLead(b.firstChild)?1:0) : b.childNodes.length); r.collapse(true); const s=getSelection(); s.removeAllRanges(); s.addRange(r);   // 글자가 없는 블록: 0이면 <br> 앞(체크·토글 표시가 있으면 그 뒤 — 앞에 두면 친 글자가 표시 앞에 들어가 다음 엔터 때 표시가 떨어져 나간다), 아니면 끝
 }
 function normalizeEd(){                                               // 브라우저가 블록 밖에 글자를 만들면 p 로 감싼다(본문·각 단 안에서)
   const ed=ED(), wrap=(box,n)=>{ if(n.nodeType===3&&!n.nodeValue.trim()){ n.remove(); return; } const b=mkBlock('p',''); b.innerHTML=''; box.insertBefore(b,n); b.appendChild(n); };
@@ -2507,7 +2879,7 @@ function indent(b, dir){                                              // 앞 줄
 
 ED().addEventListener('input', e=>{
   normalizeEd();
-  const b=curBlock(); if(b && !e.isComposing){
+  const b=curBlock(); leadFirst(b); if(b && !e.isComposing){
     const txt=inlineMd(b), off=caretOff(b); let m;
     // 줄 앞머리 기호 → 블록 타입 (노션 단축). 커서는 기호를 뺀 자리로
     if(b.dataset.t!=='ck' && (m=txt.match(/^(- \[[ xX]\] |\[\] |\[x\] )/i))){ const nb=setType(b,'ck',/x/i.test(m[1])); nb.innerHTML='<span class="ckb" contenteditable="false"></span>'+(inlineHtml(txt.slice(m[1].length))||'<br>'); setCaret(nb,Math.max(0,off-m[1].length)); }
@@ -2557,12 +2929,14 @@ ED().addEventListener('keydown', e=>{
     const t=b.dataset.t, off=caretOff(b), len=inlineMd(b).length;
     if((t==='li'||t==='ol'||t==='ck') && len===0){ setType(b,'p'); edChanged(); return; }          // 빈 항목에서 엔터 = 목록 끝
     if(t==='p' && len===0 && depthOf(b)>0){ setDepth(b, depthOf(b)-1); edChanged(); return; }   // 토글 안 빈 줄에서 엔터 = 한 단계 밖으로
-    const r=document.createRange(); const s=getSelection(); r.setStart(s.anchorNode,s.anchorOffset); r.setEndAfter(b.lastChild); const rest=r.extractContents();
+    leadFirst(b); const r=document.createRange(); const s=getSelection(); r.setStart(s.anchorNode,s.anchorOffset); if(s.anchorNode===b && s.anchorOffset===0 && isLead(b.firstChild)) r.setStartAfter(b.firstChild);   // 커서가 표시 앞이어도 표시는 이 줄에 남긴다
+    r.setEndAfter(b.lastChild); const rest=r.extractContents();
     const nt = (t==='h1'||t==='h2'||t==='h3'||t==='co'||t==='tg') ? 'p' : t;
     const nb=mkBlock(nt,'',false); if(off<len && t!=='tg'){ nb.innerHTML=t==='ck'?'<span class="ckb" contenteditable="false"></span>':''; nb.appendChild(rest); } else if(t==='tg') b.appendChild(rest);
     setDepth(nb, depthOf(b)+(t==='tg'?1:0));                                                       // 토글 제목에서 엔터 = 그 안에 새 줄
     if(t==='tg') tgSet(b,true);
     if(!b.textContent.trim() && !b.querySelector('br')) b.appendChild(document.createElement('br'));
+    if(off===0 && len>0 && b.dataset.td){ nb.dataset.td=b.dataset.td; nb.dataset.x=b.dataset.x; delete b.dataset.td; b.dataset.x='0'; }   // 줄 맨 앞 엔터: 할 일 연결·체크도 글을 따라 아랫줄로
     b.after(nb); setCaret(nb,0); edChanged();
   }
   else if(e.key==='Backspace' && caretOff(b)===0 && getSelection().isCollapsed && b.dataset.t!=='p'){ e.preventDefault(); setType(b,'p'); edChanged(); }   // 줄 앞에서 백스페이스 = 서식 해제
@@ -2576,7 +2950,9 @@ ED().addEventListener('keydown', e=>{
   else if(e.key==='Delete' && getSelection().isCollapsed && b.parentNode.classList.contains('col') && !b.nextElementSibling && caretOff(b)===inlineMd(b).length) e.preventDefault();   // 단 맨 끝에서 Delete 로 옆 단을 끌어오지 않는다
 });
 ED().addEventListener('click', e=>{ const a=e.target.closest('.tga'); if(a){ const t=a.parentNode; tgSet(t, t.dataset.open!=='1'); return; }
-  const c=e.target.closest('.ckb'); if(!c) return; const b=c.parentNode; b.dataset.x=b.dataset.x==='1'?'0':'1'; edChanged(); clearTimeout(noteTimer); saveNote(); });
+  const c=e.target.closest('.ckb'); if(!c){ ntdShow(getSelection().isCollapsed ? e.target.closest('.b') : null); return; }   // 안 끝난 체크 줄을 누르면 「→ 할 일로」
+  const b=c.parentNode, t=ntdOf(b); b.dataset.x=b.dataset.x==='1'?'0':'1'; if(t) toggleTodo(t.id, b.dataset.x==='1');   // 보낸 줄이면 그 할 일도 같이 끝낸다·되살린다
+  ntdHide(); edChanged(); clearTimeout(noteTimer); saveNote(); });
 // ── 블록 옮기기: Cmd/Ctrl+Shift+↑↓, 왼쪽 ⋮⋮ 손잡이 드래그. 토글은 자식(더 깊은 줄들)까지 한 덩어리
 function unitOf(b){ const u=[b]; let n=b.nextElementSibling; while(n && depthOf(n)>depthOf(b)){ u.push(n); n=n.nextElementSibling; } return u; }
 function normalizeDepths(){ boxes().forEach(box=>{ let prev=null; [...box.children].forEach(b=>{ if(!b.classList.contains('b')){ prev=null; return; } const max=prev?depthOf(prev)+1:0; if(depthOf(b)>max) setDepth(b,max); prev=b; }); }); }
@@ -2609,7 +2985,7 @@ function placeHandle(b){
   h.style.left=Math.max(0, r.left-w.left-19)+'px'; h.style.top=(r.top-w.top+1)+'px'; h.style.display='flex'; handleFor=b;
 }
 ED().addEventListener('mousemove', e=>{ if(dragUnit) return; const b=e.target.closest && e.target.closest('.b'); if(b && b!==handleFor) placeHandle(b); });
-ED().addEventListener('scroll', ()=>{ placeHandle(handleFor); if(!rzDrag) $('colRz').style.display='none'; nodesPlace(); });
+ED().addEventListener('scroll', ()=>{ placeHandle(handleFor); if(!rzDrag) $('colRz').style.display='none'; nodesPlace(); ntdPlace(); });
 var edWheelT=0;   // 두 쪽일 땐 휠 한 번 = 한 쪽씩 옆으로 넘기기(쪽이 반만 걸치지 않게 쪽 단위로 맞춘다)
 ED().addEventListener('wheel', e=>{ const ed=ED(), cs=getComputedStyle(ed); if(cs.columnCount!=='2' || ed.scrollWidth<=ed.clientWidth+1 || Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
   e.preventDefault(); if(Date.now()-edWheelT<350 || Math.abs(e.deltaY)<4) return; edWheelT=Date.now();
@@ -2832,7 +3208,7 @@ function edHome(){ const ed=ED(); if(!ed.querySelector('.b')) normalizeEd(); if(
 ED().addEventListener('focus', edHome);
 ED().addEventListener('click', edHome);
 
-function deleteNote(){ if(!curNote||!confirm('이 노트를 삭제할까요?')) return; const id=curNote; curNote=null; delete state.vaultRows[id]; deleteItem('notes',id); if(isPhone()) history.back(); }
+function deleteNote(ask=true){ if(!curNote||(ask&&!confirm('이 노트를 완전히 지울까요? 되돌릴 수 없어요'))) return; const id=curNote; curNote=null; noteDrop(id); if(isPhone()) history.back(); }
 
 // BIZ (신부장/최고집은 별도 HTML → 주소만 넣으면 iframe으로 표시)
 function setBiz(k){
