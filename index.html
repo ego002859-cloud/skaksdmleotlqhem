@@ -517,7 +517,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 .snav{display:flex;gap:6px;align-items:center}.snav b{min-width:92px;text-align:center;font-size:14px}
 .qtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:12px;align-items:start;margin-bottom:12px}.qtop .qadd{margin:0}.qtop .nextc{margin:0}.qtop:has(.nextc[hidden]){grid-template-columns:minmax(0,1fr)}
 .sday .psum{margin:0 2px 6px}
-.tadd{width:100%;background:transparent;border:0;border-bottom:1px dashed #242a36;padding:9px 4px;font-size:13px;outline:none;color:inherit}.tadd::placeholder{color:#5f6775}.tadd:focus{border-bottom:1px solid var(--blue)}.tdg .lacts{display:flex;gap:6px;flex-wrap:wrap;padding:6px 4px}.scal .cal-head #calLabel{color:var(--muted);font-weight:500}.scal.wk #calLabel{display:none}
+.tadd{width:100%;background:transparent;border:0;border-bottom:1px dashed #242a36;padding:9px 4px;font-size:13px;outline:none;color:inherit}.tadd::placeholder{color:#5f6775}.tadd:focus{border-bottom:1px solid var(--blue)}.tdg .lacts{display:flex;gap:6px;flex-wrap:wrap;padding:6px 4px}
 .ais{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:8px;margin-bottom:10px}.ais .late{margin-top:0}.ais:empty{display:none}
 .late.red{border-color:#5c1f29;background:#2a1015;color:#ffb3ba}.late.red .btn{border-color:#5c1f29;color:#ffb3ba}
 /* 오늘 한 장: 위에 달력(접으면 고른 주 한 줄) · 아래 3단 = 하루 타임라인 | 할 일·받은함 | 운동·편집·메모 */
@@ -530,7 +530,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 .sc .r{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:5px 0;min-width:0;cursor:pointer}.sc .r>span:first-child,.sc .r>b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sc .r small{color:var(--muted);font-size:11px;flex-shrink:0}
 .sc .emp{color:#5f6775;font-size:12px;padding:8px 0 2px}.sc .emp a{color:var(--blue);cursor:pointer}.sc .wkbars{border-top:0;margin-top:6px;padding-top:0}#memoList{margin-top:6px}.sc[hidden]{display:none}
 .tbtns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-@media(min-width:821px){.scal.wk #calGrid{height:auto;grid-template-rows:auto auto}.scal.wk .cal-cell{min-height:84px;max-height:262px}.scal:not(.wk) #calGrid{height:clamp(380px,58dvh,640px)}}
+@media(min-width:821px){.scal:not(.wk) #calGrid{height:max(520px,calc(100dvh - 142px))}}   /* 달력 화면: 한 달이 화면을 꽉 채운다 */
 @media(max-width:1180px){.one{grid-template-columns:repeat(2,minmax(0,1fr))}.side3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* 12-09 B안 카드형: 인사(달성률 링) + 다음 카운트다운 / 시간표 크게 + 작은 카드 / 달력은 아래(폰은 위) */
 .hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
@@ -563,7 +563,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 @media(max-width:900px){.one{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"day day" "gym todo" "week ed" "memo memo" "cal cal"}.side3{display:contents}.one>.sday.big{height:auto}.one>.tdc{max-height:340px}
   .hero2{grid-template-columns:minmax(0,1fr)}.hello{gap:14px;padding:16px}.hring{width:72px;height:72px}.hring b{width:56px;height:56px;font-size:16px}.hello h2{font-size:19px}.nextc .clk{font-size:36px}
   .one>.card.sc,.one .sc{padding:12px}.tdc .tadd::placeholder{font-size:12px}}
-.scal .cal-head{margin-bottom:8px;flex-wrap:wrap}.scal .cal-head b{min-width:96px;font-size:14px}.scal .chips{margin-left:auto;flex-wrap:nowrap;overflow-x:auto;max-width:100%}.scal .chips .chip{white-space:nowrap;flex-shrink:0}.scal .chips{scrollbar-width:none}.scal .chips::-webkit-scrollbar{display:none}.cal-fold{display:inline-flex;margin-left:auto}.cal-fold[hidden]{display:none}.scal.wk .cal-cell.ow,.scal.wk .chips,.scal.wk .heat,.scal.wk .cal-mv{display:none}.scal.wk .cal-head{margin-bottom:6px}
+.scal .cal-head{margin-bottom:8px;flex-wrap:wrap}.scal .cal-head b{min-width:96px;font-size:14px}.scal .chips{margin-left:auto;flex-wrap:nowrap;overflow-x:auto;max-width:100%}.scal .chips .chip{white-space:nowrap;flex-shrink:0}.scal .chips{scrollbar-width:none}.scal .chips::-webkit-scrollbar{display:none}.scal.wk .heat{display:none}
 @media(max-width:900px){.scal .chips{flex-basis:100%;margin-left:0}}
 .scal #calGrid{height:auto;gap:4px;grid-template-rows:auto repeat(var(--wk),minmax(0,1fr))}
 .scal .cal-cell{min-height:0;overflow:hidden;padding:4px 5px}
@@ -587,12 +587,12 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 @media(max-width:900px){.one>.card{height:auto}.sday .dscroll{overflow:visible}.qtop{grid-template-columns:minmax(0,1fr)}}
 .dpanel{position:fixed;top:0;right:0;bottom:0;width:380px;max-width:100vw;background:#0f131b;border-left:1px solid var(--line);z-index:45;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;gap:8px;padding:calc(16px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));box-shadow:-14px 0 34px rgba(0,0,0,.4)}
 .dpanel.open{transform:none}
-@media(min-width:821px){#page-today.dp-open .wrap{margin-right:380px}}   /* PC: 달력이 옆으로 비켜 준다 */
+@media(min-width:821px){#page-cal.dp-open .wrap{margin-right:380px}}   /* PC: 달력이 옆으로 비켜 준다 */
 .dp-h{display:flex;align-items:center;gap:8px}.dp-h b{font-size:17px;flex:1;text-align:center}.dp-h em{font-style:normal;font-size:11px;color:var(--blue);margin-left:6px}
 .dp-x{border:0;background:transparent;color:var(--muted);font-size:16px;cursor:pointer;padding:4px 6px;border-radius:6px}.dp-x:hover{background:#1a1f2a;color:#fff}
 .dp-in{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;outline:none}.dp-in:focus{border-color:var(--blue)}
 .dp-prev{font-size:11px;color:var(--muted);min-height:15px;padding-left:2px}
-.dp-cats .chip{font-size:11px;padding:3px 9px}.dp-cats .chip.active{border-color:var(--cc);color:#fff;background:color-mix(in srgb,var(--cc) 22%,transparent)}
+.dpanel .qcats{margin:0}
 .dp-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:8px;min-height:0}
 .dp-it{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;border-left:3px solid var(--cc);cursor:pointer;font-size:13px;background:#141924}
 .dp-it:hover{background:#1a2030}.dp-it.on{background:#1b2336}.dp-it .tm{color:#8f99ab;font-size:12px;min-width:84px;font-variant-numeric:tabular-nums}.dp-it .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -706,7 +706,6 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
 .t2m{grid-area:m}.t2>#scEdit{grid-area:ed}.t2s{grid-area:tl}.t2>.tmore{grid-area:more}
 .t2m,.t2s{min-width:0}.t2s{display:flex;flex-direction:column;gap:12px}
 .t2s>.card{display:flex;flex-direction:column;min-height:0;padding:12px;min-width:0}.t2s>.sday{height:clamp(360px,calc(var(--H) - var(--edh,300px) - 12px),900px)}   /* 편집 카드 높이(--edh, renderSide 가 잰다)만큼 줄여 둘이 한 화면에 */
-.t2:not(.calon) .scal{display:none}
 .t2s .sday .dscroll{display:block}.t2s .sday .psum,.t2s #flowList,.t2s #flowBtn{display:none}.t2s .snav2{margin-left:auto}
 .nowl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
 .nowl[hidden]{display:none}.nowl>div{min-width:0}.nowl small{font-size:11.5px;color:var(--muted);display:block}.nowl b{font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -727,6 +726,35 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
 .t2>#scEdit .r{font-size:15.5px;padding:9px 0;cursor:default}.t2>#scEdit .r>span:first-child{flex:1}.t2>#scEdit .emp{font-size:13px}
 .ph-only{display:none}.nav-btn .cdot{margin:0 5px}
 @media(max-width:900px){.t2{grid-template-columns:minmax(0,1fr);grid-template-areas:none;grid-template-rows:none;gap:0}.t2m,.t2>#scEdit,.t2s,.t2>.tmore{grid-area:auto}.t2>#scEdit{margin:18px 0 0}.t2s{display:none;margin-bottom:14px}.t2.tlon .t2s{display:flex;order:-1}.t2s>.sday{height:auto}.ph-only{display:inline-flex}}
+/* 12-23d 주간 목록: 달력 '주 한 줄'을 칸 7개 대신 하루 한 줄(요일·날짜 | 시간+제목)로. 칸 너비 70px 로는 '09:0…' 밖에 안 보였다. 칸(.cal-cell)·누르기·끌어 옮기기는 그대로, 폰도 점 대신 글자 */
+.cal-d em{display:none;font-style:normal;font-weight:500;opacity:.7}
+.scal.wk #calGrid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto;gap:3px}
+.scal.wk .cal-dow,.scal.wk .cal-dots,.scal.wk .cal-more{display:none}
+.scal.wk #calGrid .cal-cell{position:relative;display:flex;flex-wrap:wrap;align-content:center;gap:4px 5px;min-height:36px;max-height:none;padding:6px 8px 6px 64px;font-size:13px;background:var(--panel)}
+.scal.wk #calGrid .cal-cell.other{display:none}
+.scal.wk #calGrid .cal-cell.today{background:#121a2b}.scal.wk #calGrid .cal-cell.dropin{background:#15203a}
+.scal.wk .cal-d{position:absolute;left:10px;top:7px;margin:0;gap:5px;font-size:13.5px}.scal.wk .cal-d em{display:inline}
+.scal.wk .cal-it:not([hidden]){display:block;min-width:0;max-width:100%;margin:0}
+.scal.wk .cal-it.sp{margin:0;padding:2px 6px;border-radius:5px;border-left-color:var(--cc)}.scal.wk .cal-it.sp.e{padding-right:14px}.scal.wk .cal-it.sp.c{color:var(--muted)}.scal.wk .sph{cursor:ns-resize}
+@media(max-width:820px){.scal.wk .sph{display:none}.scal.wk .cal-it.sp.e{padding-right:6px}}   /* 폰: 끝나는 날 손잡이는 마우스 전용 → 편집 창의 '끝나는 날' */
+.scal:not(.wk) #calGrid.narrow .cal-it{padding:2px 4px}.scal:not(.wk) #calGrid.narrow .cal-it .tm{display:none}   /* 칸이 좁을 때만(calFit 이 잰다) 시간을 빼고 제목만 */
+/* 12-23e 달력 전용 화면: 오늘 화면에서 떼어 화면 가득. 머리줄 = 달 이름 · ‹ › · 이번 달 · 한 달|목록 · 역할 칩. 목록 = 이 달을 하루 한 줄로(월말보고서 쓸 때) */
+#page-cal .wrap{max-width:none;padding-top:20px;padding-bottom:14px;transition:margin-right .25s ease}
+#page-cal .cal-head{gap:6px;margin-bottom:12px}
+#calLabel{font-size:24px;letter-spacing:-.8px;font-weight:700;min-width:158px;margin-right:4px}
+.cal-tools{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+#calView{margin-left:8px;gap:0;flex:0 0 auto}#calView .chip{border-radius:0;padding:5px 12px}#calView .chip:first-child{border-radius:99px 0 0 99px;border-right:0}#calView .chip:last-child{border-radius:0 99px 99px 0}
+#calChips .chip{display:inline-flex;align-items:center;gap:6px}
+.scal.wk #calGrid .cal-cell.past{opacity:1}.scal.wk #calGrid .cal-cell.sun{margin-top:9px}.scal.wk #calGrid .cal-cell:not(:has(.cal-it)){min-height:26px;padding-top:3px;padding-bottom:3px;background:transparent}.scal.wk .cal-cell:not(:has(.cal-it)) .cal-d{top:3px;opacity:.55}   /* 빈 날은 낮고 흐리게(누르면 그날 적기는 그대로) */
+.scal .cal-it.done{opacity:.62;text-decoration:none}.scal .cal-it.done::before{content:'✓ ';color:var(--muted)}.scal .cal-it.done .tm{display:none}   /* 달력은 지난 일을 읽는 곳(월말보고서) → 끝낸 일도 줄 긋지 않고 '✓ 제목'으로 읽히게 */
+.scal:not(.wk) .cal-it.sp.c:not(.s).done::before{content:none}.scal #calGrid .cal-cell.past{opacity:.88}
+#calChips .cdot{width:8px;height:8px;border-radius:50%;flex:none;padding:0;border:0}
+@media(max-width:900px){.cal-tools{flex-basis:100%}#calView{margin-left:0}#page-cal #calChips{flex:1 1 auto;min-width:0}}
+@media(max-width:820px){
+  #page-cal .wrap{padding-bottom:4px}#calLabel{font-size:21px;min-width:0;flex:1}#page-cal .heat{display:none}
+  #page-cal .dpanel{position:static;transform:none;width:auto;max-width:none;box-shadow:none;border-left:0;background:transparent;z-index:auto;padding:6px 14px 26px}   /* 폰: 그날 목록이 달력 아래에 늘 붙어 있다 */
+  #page-cal .dp-x,#page-cal.list .dpanel{display:none}
+}
 </style>
 </head>
 <body>
@@ -744,7 +772,7 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
 <section class="page" id="page-today"><div class="wrap">
   <div class="topline">
     <div class="page-title"><h1>오늘</h1><p id="todayDate"></p></div>
-    <div class="tbtns"><span id="mStatus" style="font-size:11px;color:var(--muted)"></span><button class="btn sm ph-only" onclick="tlShow()">시간표</button><button class="btn sm ph-only" onclick="openM('moreModal')" aria-label="더 보기">⋯</button></div>
+    <div class="tbtns"><span id="mStatus" style="font-size:11px;color:var(--muted)"></span><button class="btn sm ph-only" onclick="goPage('cal')">달력</button><button class="btn sm ph-only" onclick="tlShow()">시간표</button><button class="btn sm ph-only" onclick="openM('moreModal')" aria-label="더 보기">⋯</button></div>
   </div>
   <div class="t2" id="t2">
     <div class="t2m">
@@ -777,13 +805,8 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
         </div>
       </details>
     <div class="t2s">
-      <div class="card scal">
-        <div class="cal-head"><div class="snav"><button class="btn sm" onclick="selMove(-1)" aria-label="전날">‹</button><b id="selLbl"></b><button class="btn sm" onclick="selMove(1)" aria-label="다음날">›</button><button class="btn sm" onclick="selGo(today())">오늘</button></div><button class="btn sm cal-mv" onclick="moveMonth(-1)">‹</button><b id="calLabel"></b><button class="btn sm cal-mv" onclick="moveMonth(1)">›</button><button class="btn sm cal-fold" id="calFold" onclick="calFold()"></button><div class="chips" id="calChips"></div></div>
-        <div class="cal-grid" id="calGrid"></div>
-        <div class="heat"><span>바쁜 정도</span><i class="h1"></i>~2h<i class="h2"></i>~5h<i class="h3"></i>~8h<i class="h4"></i>8h 넘음</div>
-      </div>
       <div class="card sday" id="flowCard">
-        <div class="sday-h"><b id="dayTitle"></b><span class="cnt" id="dayCnt"></span><button class="lnk" id="flowBtn" onclick="flowToggle()"></button><span class="snav2"><button class="btn sm" onclick="calShow()" id="calBtn">달력</button><button class="btn sm" onclick="selMove(-1)" aria-label="전날">‹</button><button class="btn sm" onclick="selGo(today())">오늘</button><button class="btn sm" onclick="selMove(1)" aria-label="다음날">›</button></span></div>
+        <div class="sday-h"><b id="dayTitle"></b><span class="cnt" id="dayCnt"></span><button class="lnk" id="flowBtn" onclick="flowToggle()"></button><span class="snav2"><button class="btn sm" onclick="goPage('cal')">달력 ›</button><button class="btn sm" onclick="selMove(-1)" aria-label="전날">‹</button><button class="btn sm" onclick="selGo(today())">오늘</button><button class="btn sm" onclick="selMove(1)" aria-label="다음날">›</button></span></div>
         <div class="psum" id="planSum"></div>
         <div id="flowList"></div>
         <div class="dscroll" id="dayScroll"><div id="dayBoard"></div></div>
@@ -791,11 +814,21 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
     </div>
   </div>
 </div>
+</section>
+
+<!-- 달력(12-23e): 오늘 화면에서 떼어 낸 전용 화면. 한 달을 화면 가득 · 날을 누르면 오른쪽(폰은 아래)에서 그날을 적고 고친다 -->
+<section class="page" id="page-cal"><div class="wrap">
+  <div class="scal">
+    <div class="cal-head"><h1 id="calLabel"></h1><button class="btn sm" onclick="moveMonth(-1)" aria-label="지난달">‹</button><button class="btn sm" onclick="moveMonth(1)" aria-label="다음 달">›</button><button class="btn sm" onclick="calNow()">이번 달</button><div class="cal-tools"><div class="chips" id="calView"><button class="chip" onclick="calView(false)">한 달</button><button class="chip" onclick="calView(true)">목록</button></div><div class="chips" id="calChips"></div></div></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="heat"><span>바쁜 정도</span><i class="h1"></i>~2h<i class="h2"></i>~5h<i class="h3"></i>~8h<i class="h4"></i>8h 넘음</div>
+  </div>
+</div>
 <aside class="dpanel" id="dayPanel">
   <div class="dp-h"><button class="btn sm" onclick="dpMove(-1)" aria-label="전날">‹</button><b id="dpTitle"></b><button class="btn sm" onclick="dpMove(1)" aria-label="다음날">›</button><button class="dp-x" onclick="dpClose()" aria-label="닫기">✕</button></div>
   <input id="dpIn" class="dp-in" placeholder="15:00~16:30 영상과 미팅" autocomplete="off" enterkeyhint="done" oninput="dpPrev()" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();dpAdd();}">
   <div class="dp-prev" id="dpPrev"></div>
-  <div class="chips dp-cats" id="dpCats"></div>
+  <div class="qcats"></div>
   <div class="dp-list" id="dpList"></div>
 </aside></section>
 
@@ -1028,11 +1061,12 @@ const PST = {문화부:['후보','연락함','면담','합류'], 전도:['대상
 const EDU_MAX = 12;
 const ALIAS = {문화부장:'문화부', 상상:'상상스퀘어', 사업:'개인', 신차장:'개인', 신부장:'개인', 가온파:'개인', 육아:'개인'};   // 예전 분류(신부장·가온파·육아)는 개인으로 보인다 · 시트 값은 그대로
 const CHS = CATS.filter(c=>c!=='운동');   // 채널 = 할 일 분류 · 편집 채널 · 노트 맨 위 폴더가 같이 쓰는 축
-const APP_VER = '12-23c 오늘정리';   // 올릴 때마다 바꾼다. 설정 창에 보임 · 올리기.command 가 이 줄로 본체인지 확인
+const APP_VER = '12-23e 달력화면';   // 올릴 때마다 바꾼다. 설정 창에 보임 · 올리기.command 가 이 줄로 본체인지 확인
 const BIZ_URL = { shin:'', choe:'', roof:'' };   // 주소를 넣으면 사업 탭이 생긴다
 const PAGES = [
   ['week','이번 주','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'],
   ['today','오늘','<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 9h16"/></svg>'],
+  ['cal','달력','<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9.3 10v10M14.7 10v10M4 15h16"/></svg>'],
   ['ch','편집','<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>'],
   ['ppl','사람','<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.6.8 2.7 2.5 3 5.2"/></svg>'],
   ['notes','노트','<svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'],
@@ -1306,7 +1340,8 @@ function goPage(p){
   if(p==='biz') setBiz($('bizShin').classList.contains('active')?'shin':$('bizChoe').classList.contains('active')?'choe':'roof');
   if(p==='notes'&&!curNote&&state.notes.length) selectNote(state.notes[0].id);
   if(p==='notes') nmSet('folders');
-  if(p!=='today' && dpDay) dpClose();
+  if(p!=='cal' && dpDay) dpClose();
+  if(p==='cal'){ if(isPhone() && !dpDay) openDay(today()); else renderCal(); }   // 숨어 있던 동안엔 칸 높이를 못 쟀다 → 들어올 때 다시. 폰은 달력 아래에 그날 목록이 늘 보인다
   document.body.classList.toggle('gym', p==='gym');
   if(p==='gym'){ gymDay=today(); gymRoutine=null; renderGym(); }
   if(p==='week') renderWeek();
@@ -1366,11 +1401,12 @@ function renderCh(){
   const c=CHS.includes(state.chSel)?state.chSel:CHS[0], all=edItems(), opn=k=>state.todo.filter(t=>!isDone(t)&&cat(t)===k), edLeft=k=>all.filter(x=>edChOf(x)===k&&edOf(x)!=='done').length;
   const P=Object.fromEntries(PAGES.map(p=>[p[0],p])), sub=k=>{ const n=opn(k).length+edLeft(k); return `<button class="nav-btn sub${page==='ch'&&k===c?' active':''}" onclick="goCh('${k}')" title="${k}"><i class="cdot" style="background:var(--c-${k})"></i><span>${k}<em>${n||''}</em></span></button>`; },
     top=(id,n,on,go)=>`<button class="nav-btn${on?' active':''}" onclick="${go}">${P[id][2]}<span>${n}</span></button>`, lab=t=>`<div class="nav-label">${t}</div>`, pn=k=>state.people.filter(x=>x.grp===k&&x.stage!==PST[k][3]).length;
-  const inEd=page==='ch'&&PD_CH.includes(c), inMe=(page==='ch'&&c==='개인')||page==='gym'||page==='notes', role=(k,n,on,go)=>`<button class="nav-btn${on?' active':''}" onclick="${go}"><i class="cdot" style="background:${PCOL[k]}"></i><span>${n}</span></button>`;
-  setHtml('sideCh', top('today','오늘',page==='today',"goPage('today')")+top('week','이번 주',page==='week',"goPage('week')")+lab('역할')
+  const inEd=page==='ch'&&PD_CH.includes(c), inMe=page==='ch'&&c==='개인', role=(k,n,on,go)=>`<button class="nav-btn${on?' active':''}" onclick="${go}"><i class="cdot" style="background:${PCOL[k]}"></i><span>${n}</span></button>`;
+  setHtml('sideCh', top('today','오늘',page==='today',"goPage('today')")+top('week','이번 주',page==='week',"goPage('week')")+top('cal','달력',page==='cal',"goPage('cal')")+lab('역할')
     +role('편집','편집',inEd,`goCh('${PD_CH.includes(c)?c:PD_CH[0]}')`)+(inEd?PD_CH.map(sub).join(''):'')
     +role('문화부장',`문화부장<em class="nn">${pn('문화부')||''}</em>`,page==='ppl'&&state.pplSel==='문화부',"goPpl('문화부')")+role('전도',`전도<em class="nn">${pn('전도')||''}</em>`,page==='ppl'&&state.pplSel==='전도',"goPpl('전도')")
-    +role('개인','개인',inMe,"goCh('개인')")+(inMe?sub('개인')+top('gym','운동',page==='gym',"goPage('gym')")+top('notes','노트',page==='notes',"goPage('notes')"):''));
+    +role('개인','개인',inMe,"goCh('개인')")+(inMe?sub('개인'):'')
+    +lab('기록')+top('gym','운동',page==='gym',"goPage('gym')")+top('notes','노트',page==='notes',"goPage('notes')"));   // 12-23d: 운동·노트는 '개인' 안에 접혀 있어 못 찾았다 → 항상 보이게
   document.querySelectorAll('#tabbar [data-pp]').forEach(b=>b.classList.toggle('active',page==='ppl')); document.querySelectorAll('#tabbar [data-more]').forEach(b=>b.classList.toggle('active',['ch','gym','notes'].includes(page)));
   setHtml('chChips', CHS.map(k=>{ const n=opn(k).length+edLeft(k); return `<button class="chip${k===c?' active':''}" style="--cc:var(--c-${k})" onclick="goCh('${k}')">${k}${n?`<small>${n}</small>`:''}</button>`; }).join(''));
   const eds=all.filter(x=>edChOf(x)===c), grp=(st,asc)=>eds.filter(x=>edOf(x)===st).sort((a,b)=>asc?a.date.localeCompare(b.date):b.date.localeCompare(a.date)), wip=grp('wip',true), cf=eds.filter(x=>edOf(x)==='confirm').sort((a,b)=>(a.sent||'').localeCompare(b.sent||'')), wait=grp('todo',true), fin=grp('done',false);
@@ -1546,9 +1582,9 @@ const gymEst = plan => Math.max(30, Math.round(plan.ex.reduce((a,e)=>a+e[1],0)*(
 // ── 일정 탭(오늘+캘린더 합침): 고른 날(selDay) 하루 타임라인 + 왼쪽 달력 + 아래 시간 없는 할 일
 var selDay=null, dayScrolled='';                        // var: 첫 render() 가 이 줄보다 먼저 돌 수 있다
 const sday = () => selDay || today();
-function selGo(ds){ selDay=ds; const d=new Date(ds+'T00:00:00'); calY=d.getFullYear(); calM=d.getMonth(); renderToday(); renderCal(); }
+function selGo(ds){ selDay=ds; renderToday(); }
 function selMove(n){ selGo(addDays(sday(), n)); }
-function calPick(ds){ if(tdMove && tdMove!=='gym') tdSetDay(tdMove, ds); else { selGo(ds); if(!isPhone()) openDay(ds); } }   // 옮기는 중이면 그 날로, 아니면 그 날 보기 + (PC) 오른쪽 창에서 바로 적기   // 옮기는 중이면 그 날로, 아니면 그 날 보기
+function calPick(ds){ if(tdMove && tdMove!=='gym') tdSetDay(tdMove, ds); else if(isPhone() && state.calList) openItem({due:ds}); else openDay(ds); }   // 옮기는 중이면 그 날로, 아니면 그날 창(PC 오른쪽 · 폰 달력 아래). 폰 목록은 창이 안 보여 입력 창으로
 // 그날 시간 일정(+운동) 블록. 겹치면 열을 나눠 나란히
 function dayEvents(sd){
   const td=today(), nowM=new Date().getHours()*60+new Date().getMinutes();
@@ -1584,9 +1620,8 @@ function repNo(){ const a=repSuggest(); if(!a) return; state.repNo={...(state.re
 function renderToday(){
   repTopUp();
   const td=today(), sd=sday(), d=new Date(), now=nowHM(), nowM=d.getHours()*60+d.getMinutes(), isT=sd===td;
-  $('selLbl').textContent = fmtDate(sd)+(isT?' · 오늘':'');
   $('dayTitle').innerHTML = isT?'시간표':esc(fmtDate(sd))+' 시간표';
-  $('flowCard').classList.toggle('big',flowBigOn); $('flowBtn').textContent = flowBigOn?'‹ 요약':'시간표 크게 ›'; document.querySelector('.one').classList.toggle('calon',calOnS); $('t2').classList.toggle('calon',calOnS); $('calBtn').textContent=calOnS?'달력 닫기':'달력';
+  $('flowCard').classList.toggle('big',flowBigOn); $('flowBtn').textContent = flowBigOn?'‹ 요약':'시간표 크게 ›';
   const {evs, plan, gym, gymDone} = dayEvents(sd), timed=evs.filter(e=>!e.gym).map(e=>e.t), fr=freesOf(sd, evs);
   // 시간 없는 할 일: 밀림 / 마감 있음 / 언젠가 + 오늘 끝낸 것
   const pri=(a,b)=>(+b.priority||0)-(+a.priority||0);
@@ -1957,14 +1992,13 @@ document.addEventListener('keydown', e=>{ if((e.metaKey||e.ctrlKey) && e.code===
 // 시간만 말하고 날짜를 안 말하면 지금 보고 있는 날로(오늘 보고 있으면 오늘)
 function qParse(v){ const p=quickParse(v, today()); if(p.time && p.date===today() && !/오늘/.test(v) && sday()!==today()) p.date=sday(); return p; }
 const qCat = () => (typeof state!=='undefined' && CATS.includes(state.qCat)) ? state.qCat : '문화부';   // 기본 = 문화부장(대부분의 일)
-function qCatSet(c){ state.qCat=c; persist(); qCatDraw(); if($('qIn').value.trim()) qPreview(); }
+function qCatSet(c){ state.qCat=c; persist(); qCatDraw(); if($('qIn').value.trim()) qPreview(); dpPrev(); }
 function qCatDraw(){ const cur=qCat(); document.querySelectorAll('.qcats').forEach(el=>el.innerHTML=`<small>편집</small>`+QCATS.map(([c,n],i)=>(i===3?'<i class="qsep"></i>':'')+`<button class="qc${c===cur?' on':''}" style="--cc:var(--c-${c})" onmousedown="event.preventDefault()" onclick="qCatSet('${c}')">${n}</button>`).join('')); }
 function qAdd(){ const v0=$('qIn').value.trim(); if(!v0) return; if(capAdd(v0)!==false) $('qIn').value=''; qPreview(); }
 setInterval(()=>{ if(page==='today') renderToday(); }, 60*1000);
 // 오늘 흐름: 요약 ↔ 시간표 크게 · 달력: 접어 둠 ↔ 펼침 (기기에 기억)
-let flowBigOn=localStorage.getItem('flowBig')==='1', calOnS=localStorage.getItem('calOn')==='1';
+let flowBigOn=localStorage.getItem('flowBig')==='1';
 function flowToggle(){ flowBigOn=!flowBigOn; localStorage.setItem('flowBig',flowBigOn?'1':''); dayScrolled=null; renderToday(); }
-function calShow(){ calOnS=!calOnS; localStorage.setItem('calOn',calOnS?'1':''); renderToday(); renderSide(); if(calOnS) document.querySelector('.scal').scrollIntoView({behavior:'smooth',block:'start'}); }
 // 다음 일정 카운트다운(초 단위) — 그 숫자 하나만 갈아 끼운다
 let nxAt='';
 function nxTick(){ if(!nxAt) return; const [h,m]=nxAt.split(':').map(Number), n=new Date(), s=Math.max(0,(h*60+m)*60-(n.getHours()*3600+n.getMinutes()*60+n.getSeconds())); const tx=`${Math.floor(s/3600)}:${pad(Math.floor(s/60)%60)}:${pad(s%60)}`; ['nxClk','nxClk2'].forEach(k=>{ const el=$(k); if(el) el.textContent=tx; }); }
@@ -1974,37 +2008,38 @@ function nxLater(id){ const t=state.todo.find(x=>x.id===id); if(!t||!t.time) ret
 
 // CALENDAR
 let calY=new Date().getFullYear(), calM=new Date().getMonth(), calCat='';
-setHtml('calChips', `<button class="chip active" onclick="calCat='';renderCal()">전체</button>`+CATS.map(c=>`<button class="chip" onclick="calCat='${c}';renderCal()">${c}</button>`).join(''));
-function calFold(){ state.calOpen=!state.calOpen; persist(); renderCal(); }   // 달력을 고른 주 한 줄 ↔ 한 달
+setHtml('calChips', `<button class="chip active" onclick="calCat='';renderCal()">전체</button>`+PILLARS.map(([k])=>`<button class="chip" onclick="calCat='${k}';renderCal()"><i class="cdot" style="background:${PCOL[k]}"></i>${k}</button>`).join(''));   // 역할로 거른다(월말보고서: 문화부장만 + 목록)
+function calView(list){ state.calList=!!list; persist(); renderCal(); }   // 한 달 칸 ↔ 이 달 목록(하루 한 줄)
+function calNow(){ const d=new Date(); calY=d.getFullYear(); calM=d.getMonth(); if(dpDay){ dpDay=today(); dpEdit=null; dpUntil=''; } renderCal(); }
 function moveMonth(n){ calM+=n; if(calM<0){calM=11;calY--;} if(calM>11){calM=0;calY++;} renderCal(); }
 function renderCal(){
   $('calLabel').textContent=`${calY}년 ${calM+1}월`;
-  document.querySelectorAll('#calChips .chip').forEach((b,i)=>b.classList.toggle('active',i===0?!calCat:CATS[i-1]===calCat));
+  document.querySelectorAll('#calChips .chip').forEach((b,i)=>b.classList.toggle('active',i===0?!calCat:PILLARS[i-1][0]===calCat));
+  const list=!!state.calList; document.querySelectorAll('#calView .chip').forEach((b,i)=>b.classList.toggle('active',!!i===list)); $('page-cal').classList.toggle('list',list);
   const first=new Date(calY,calM,1), start=new Date(first); start.setDate(1-first.getDay());
   const wk=Math.ceil((first.getDay()+new Date(calY,calM+1,0).getDate())/7);   // 이 달에 필요한 주만(보통 5주)
   const td=today(); let h=DOW.map(d=>`<div class="cal-dow">${d}</div>`).join('');
-  const f=x=>!calCat||cat(x)===calCat;
-  const si=Math.round((new Date(sday()+'T00:00:00')-start)/864e5), selRow=si>=0&&si<wk*7?Math.floor(si/7):-1, wkOnly=selRow>=0&&!state.calOpen;   // 고른 날이 든 주(이 달에 없으면 -1)
+  const cs=calCat&&(PILLARS.find(x=>x[0]===calCat)||[])[1], f=x=>!cs||cs.includes(cat(x));
   for(let i=0;i<wk*7;i++){
     const d=new Date(start); d.setDate(start.getDate()+i); const ds=iso(d);
     const tds=onDay(ds).filter(f), sp=t=>endD(t)!==t.due, show=[...tds.filter(t=>sp(t)&&!isDone(t)).sort((a,b)=>a.due.localeCompare(b.due)||a.id.localeCompare(b.id)), ...tds.filter(t=>!sp(t)&&!isDone(t)), ...tds.filter(isDone)];   // 여러 날 막대 먼저(칸마다 같은 줄에 오게) → 남은 일 → 끝낸 건 뒤로(흐리게)
     // 여러 날 일정은 칸마다 이어 붙인 막대: 시작(s)·끝(e) 칸만 둥글게, 이어지는 칸(c)은 글자 흐리게. 끝 칸 오른쪽 손잡이를 끌면 끝나는 날이 바뀐다
     const items=show.map(t=>{ const m=sp(t), s=m&&(ds===t.due||d.getDay()===0), e=m&&(ds===endD(t)||d.getDay()===6);
-      return `<div class="cal-it${t.time?'':' todo'}${isDone(t)?' done':''}${m?' sp'+(s?' s':'')+(e?' e':'')+(ds!==t.due?' c':''):''}" draggable="true" ondragstart="calDrag(event,'${t.id}','${ds}')" ondragend="this.classList.remove('dragging')" onclick="event.stopPropagation();calOpen('${t.id}')" style="--cc:var(--c-${esc(cat(t))})" title="${esc((t.time?trng(t)+' ':'')+t.title+(m?` · ${fmtDate(t.due)}~${fmtDate(endD(t))}`:''))}">${t.time&&!(m&&ds!==t.due)?`<span class="tm">${esc(t.time)}</span>`:t.time?'':'☐ '}${esc(t.title)}${m&&ds===t.due?` · ${dGap(t.due,endD(t))+1}일`:''}${!isDone(t)&&ds===endD(t)?`<i class="sph" onpointerdown="spRz(event,'${t.id}')" title="끌어서 끝나는 날 바꾸기"></i>`:''}</div>`; });
+      return `<div class="cal-it${t.time?'':' todo'}${isDone(t)?' done':''}${m?' sp'+(s?' s':'')+(e?' e':'')+(ds!==t.due?' c':''):''}" draggable="${!isPhone()}" ondragstart="calDrag(event,'${t.id}','${ds}')" ondragend="this.classList.remove('dragging')" onclick="event.stopPropagation();calOpen('${t.id}')" style="--cc:var(--c-${esc(cat(t))})" title="${esc((t.time?trng(t)+' ':'')+t.title+(m?` · ${fmtDate(t.due)}~${fmtDate(endD(t))}`:''))}">${t.time&&!(m&&ds!==t.due)?`<span class="tm">${esc(t.time)}</span>`:t.time||isDone(t)?'':'☐ '}${esc(t.title)}${m&&ds===t.due?` · ${dGap(t.due,endD(t))+1}일`:''}${!isDone(t)&&ds===endD(t)?`<i class="sph" onpointerdown="spRz(event,'${t.id}')" title="끌어서 끝나는 날 바꾸기"></i>`:''}</div>`; });
     const dots=tds.map(x=>`<i style="background:var(--c-${esc(cat(x))})"></i>`).join(''), hr=onDay(ds).filter(x=>x.time).reduce((a,x)=>a+durOf(x),0)/60;
-    h+=`<div class="cal-cell${d.getMonth()!==calM?' other':ds<td?' past':''}${ds===td?' today':''}${d.getDay()===0?' sun':d.getDay()===6?' sat':''}${ds===sday()?' sel':''}${selRow>=0&&Math.floor(i/7)!==selRow?' ow':''}${hr>8?' h4':hr>=5?' h3':hr>=2?' h2':hr>0?' h1':''}" data-ds="${ds}" onclick="calPick('${ds}')" ondragover="calOver(event,this)" ondragleave="this.classList.remove('dropin')" ondrop="calDrop(event,this,'${ds}')"><div class="cal-d"><span>${d.getDate()}</span></div>${items.join('')}<div class="cal-more" hidden></div><div class="cal-dots">${dots}</div></div>`;
+    h+=`<div class="cal-cell${d.getMonth()!==calM?' other':ds<td?' past':''}${ds===td?' today':''}${d.getDay()===0?' sun':d.getDay()===6?' sat':''}${ds===dpDay?' sel':''}${hr>8?' h4':hr>=5?' h3':hr>=2?' h2':hr>0?' h1':''}" data-ds="${ds}" onclick="calPick('${ds}')" ondragover="calOver(event,this)" ondragleave="this.classList.remove('dropin')" ondrop="calDrop(event,this,'${ds}')"><div class="cal-d"><em>${DOW[d.getDay()]}</em><span>${d.getDate()}</span></div>${items.join('')}<div class="cal-more" hidden></div><div class="cal-dots">${dots}</div></div>`;
   }
-  setHtml('calGrid',h); $('calGrid').onpointerdown=calDown; $('calGrid').style.setProperty('--wk',wkOnly?1:wk); $('calGrid').parentNode.classList.toggle('wk',wkOnly); calFit(); renderDayPanel();   // 접힘 표시를 먼저 붙여야 calFit 이 실제 높이로 잰다
-  $('calFold').hidden=selRow<0; $('calFold').textContent=wkOnly?'한 달 ▾':'접기 ▴';
+  setHtml('calGrid',h); $('calGrid').onpointerdown=calDown; $('calGrid').style.setProperty('--wk',wk); $('calGrid').parentNode.classList.toggle('wk',list); calFit(); renderDayPanel();   // 목록 표시를 먼저 붙여야 calFit 이 실제 높이로 잰다
 }
 function calFit(){                                                    // 칸에 안 들어가는 일정은 숨기고 '+N개 더'(PC). 폰은 점만 보여서 할 일 없음
   if(isPhone() || !$('calGrid').offsetHeight) return;
+  $('calGrid').classList.toggle('narrow', $('calGrid').clientWidth/7 < 132);   // 칸이 좁으면(하루 창이 열렸거나 창이 작으면) 시간은 빼고 제목만
   $('calGrid').querySelectorAll('.cal-cell').forEach(c=>{
     const its=[...c.querySelectorAll('.cal-it')], more=c.querySelector('.cal-more'); let n=0;
     while(c.scrollHeight>c.clientHeight+1 && n<its.length){ its[its.length-1-n].hidden=true; n++; more.hidden=false; more.textContent=`+${n}개 더`; }
   });
 }
-let calRT=0; addEventListener('resize', ()=>{ clearTimeout(calRT); calRT=setTimeout(()=>{ if(page==='today') renderCal(); },150); });
+let calRT=0; addEventListener('resize', ()=>{ clearTimeout(calRT); calRT=setTimeout(()=>{ if(page==='cal') renderCal(); },150); });
 // 일정을 끌어 다른 날에 놓으면 날짜가 바뀐다(시간은 그대로)
 let calGrab=0;
 function calDrag(e,id,ds){ const t=state.todo.find(x=>x.id===id); calGrab = t&&ds&&t.due ? dGap(t.due,ds) : 0; e.dataTransfer.setData('text/plain',id); e.dataTransfer.effectAllowed='move'; e.target.classList.add('dragging'); }
@@ -2030,7 +2065,7 @@ function calDown(e){
   const mv=ev=>{ const c=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('#calGrid .cal-cell'); if(c&&c.dataset.ds&&c.dataset.ds!==b){ b=c.dataset.ds; mark(); } };
   const up=()=>{ document.removeEventListener('pointermove',mv); document.removeEventListener('pointerup',up); if(b===a) return;   // 안 끌었으면 평소 클릭(calPick)
     spEat=true; setTimeout(()=>{ spEat=false; },0); document.querySelectorAll('#calGrid .dropin').forEach(c=>c.classList.remove('dropin'));
-    const s=lo(), t=hi(); selGo(s); openDay(s); dpUntil=t; renderDayPanel(); dpPrev(); };
+    const s=lo(), t=hi(); openDay(s); dpUntil=t; renderDayPanel(); dpPrev(); };
   document.addEventListener('pointermove',mv); document.addEventListener('pointerup',up);
 }
 function calOver(e,c){ e.preventDefault(); e.dataTransfer.dropEffect='move'; c.classList.add('dropin'); }
@@ -2043,17 +2078,15 @@ function calDrop(e,c,ds){
 var dpDay=null, dpEdit=null;                                           // var: 첫 render() 가 이 줄보다 먼저 돌 수 있다
 function calOpen(id){ const t=state.todo.find(x=>x.id===id); if(!t||!t.due||isPhone()) return openItem(null,id); openDay(t.due); dpEdit=id; renderDayPanel(); }   // 일정을 누르면 오른쪽 패널에서 그 일정이 바로 펼쳐진다(폰은 기존 팝업)
 function openDay(ds){
-  const was=!!dpDay; dpDay=ds; dpEdit=null; dpUntil=''; $('dayPanel').classList.add('open'); $('page-today').classList.add('dp-open'); renderCal();
+  const was=!!dpDay; dpDay=ds; dpEdit=null; dpUntil=''; $('dayPanel').classList.add('open'); $('page-cal').classList.add('dp-open'); renderCal();
   if(!was) setTimeout(()=>{ renderCal(); if(!isPhone() && !dpEdit) $('dpIn').focus(); }, 270);   // 달력 폭이 바뀐 뒤 칸 다시 맞추기
   else setTimeout(()=>{ if(!isPhone() && !dpEdit) $('dpIn').focus(); }, 0);                     // 열린 채 다른 날을 눌러도 바로 적게
 }
-function dpClose(){ if(!dpDay) return; dpDay=null; dpEdit=null; dpUntil=''; $('dayPanel').classList.remove('open'); $('page-today').classList.remove('dp-open'); renderCal(); setTimeout(renderCal, 270); }
+function dpClose(){ if(!dpDay) return; dpDay=null; dpEdit=null; dpUntil=''; $('dayPanel').classList.remove('open'); $('page-cal').classList.remove('dp-open'); renderCal(); setTimeout(renderCal, 270); }
 function dpMove(n){ const d=new Date(dpDay+'T00:00:00'); d.setDate(d.getDate()+n); dpDay=iso(d); dpEdit=null; dpUntil=''; calY=d.getFullYear(); calM=d.getMonth(); renderCal(); }
 function renderDayPanel(){
   if(!dpDay) return;
   $('dpTitle').innerHTML=fmtDate(dpDay)+(dpUntil?' ~ '+fmtDate(dpUntil):diffDays(dpDay)===0?'<em>오늘</em>':'');
-  const dc=state.dpCat||'개인';
-  setHtml('dpCats', CATS.map(c=>`<button class="chip${c===dc?' active':''}" style="--cc:var(--c-${c})" onclick="state.dpCat='${c}';persist();renderDayPanel();dpPrev()">${c}</button>`).join(''));
   const fa=document.activeElement, fk=fa&&fa.dataset&&fa.dataset.f, fv=fk&&fa.value, fs=fk&&fa.selectionStart;   // 다시 그려도 쓰던 칸·글자·커서는 그대로
   const ts=onDay(dpDay);
   setHtml('dpList', ts.length ? ts.map(t=>{ const c=cat(t), on=dpEdit===t.id, id=t.id;
@@ -2082,13 +2115,13 @@ function dpSet(id,k,v){
 }
 function dpAdd(){
   const v=$('dpIn').value.trim(); if(!v || !dpDay) return;
-  const p=quickParse(v, dpDay), c=p.category!=='개인' ? p.category : (state.dpCat||'개인');   // 글에 분류 단어가 없으면 고른 칩
+  const p=quickParse(v, dpDay), c=p.category;   // 분류 = 편집 3곳 이름이 글에 있으면 그것, 아니면 누른 버튼(오늘 한 줄 입력과 같은 버튼)
   const due=p.date||dpDay; addItem('todo', {title:p.title||v, category:c, due, until:dpUntil>due?dpUntil:'', time:p.time, end:p.end||'', priority:p.priority, memo:'', done:false});
   $('dpIn').value=''; if(dpUntil){ dpUntil=''; renderDayPanel(); } dpPrev();
 }
 function dpPrev(){
   const v=$('dpIn').value.trim(); if(!v || !dpDay){ $('dpPrev').textContent=''; return; }
-  const p=quickParse(v, dpDay), c=p.category!=='개인' ? p.category : (state.dpCat||'개인');
+  const p=quickParse(v, dpDay), c=p.category;
   $('dpPrev').textContent=[p.date&&p.date!==dpDay?'→ '+fmtDate(p.date):dpUntil?`${fmtDate(dpDay)}~${fmtDate(dpUntil)} · ${dGap(dpDay,dpUntil)+1}일`:'', p.time?(p.end?p.time+'~'+p.end:p.time):'시간 없음', c, p.priority?'⭐ 중요':''].filter(Boolean).join(' · ');
 }
 
