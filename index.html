@@ -697,7 +697,7 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
 .pbar{height:5px;border-radius:5px;background:#232a36;overflow:hidden;margin:2px 0 4px}.pbar i{display:block;height:100%;background:var(--c)}
 .psub{font-size:11px;color:var(--muted);font-weight:700;margin:10px 0 2px}
 .funnel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;text-align:center}.funnel button{background:var(--panel2);border:1px solid transparent;border-radius:9px;padding:7px 2px;color:inherit;font:inherit;cursor:pointer}.funnel button.on{border-color:var(--c-문화부)}
-.funnel.ed4 button:last-child{background:#1d2a12}.funnel.ed4 button:last-child b{color:var(--lime)}.funnel.ed4 button:nth-child(3) b{color:var(--blue)}.funnel b{display:block;font-size:18px}.funnel small{font-size:10.5px;color:var(--muted)}.funnel button:last-child{background:#21183a}.funnel button:last-child b{color:var(--c-문화부)}
+.funnel.ed5{grid-template-columns:repeat(5,minmax(0,1fr))}.funnel.ed5 small,#chSub{word-break:keep-all}.funnel.ed5 small{display:block;line-height:1.3}.funnel.ed5 button:last-child{background:#1d2a12}.funnel.ed5 button:last-child b{color:var(--lime)}.funnel.ed5 button:nth-child(4) b{color:var(--blue)}.funnel b{display:block;font-size:18px}.funnel small{font-size:10.5px;color:var(--muted)}.funnel button:last-child{background:#21183a}.funnel button:last-child b{color:var(--c-문화부)}
 .teams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;align-items:end;height:78px}.teams div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%;font-size:10.5px;color:var(--muted);text-align:center;line-height:1.2}
 .teams i{width:100%;max-width:24px;border-radius:5px;background:var(--c-문화부);min-height:3px}.teams i.low{background:#5a3a8a;outline:1px dashed #ff6b76}
 .who{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #1a1f29;cursor:pointer}.who:last-child{border-bottom:0}
@@ -791,15 +791,15 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
   #page-cal .dpanel{position:static;transform:none;width:auto;max-width:none;box-shadow:none;border-left:0;background:transparent;z-index:auto;padding:6px 14px 26px}   /* 폰: 그날 목록이 달력 아래에 늘 붙어 있다 */
   #page-cal .dp-x,#page-cal.list .dpanel{display:none}
 }
-/* 12-23g 편집 장부: '편집' = 세 업체 한 화면(PC 세 칸 · 폰은 편집→컨펌→촬영 순 목록) · 줄마다 버튼 하나 = 다음 단계 · 줄을 누르면 편 하나 창 · 완료 기록 */
-#page-ed .wrap{max-width:1200px}
+/* 12-23g 편집 장부(12-26 편집완료 칸): '편집' = 세 업체 한 화면(PC 네 칸 · 폰은 편집→편집완료→컨펌→촬영 순 목록) · 줄마다 버튼 하나 = 다음 단계 · 줄을 누르면 편 하나 창 · 완료 기록 */
+#page-ed .wrap{max-width:1580px}
 .ed-lnk{color:var(--yellow);font-size:13.5px;font-weight:700;white-space:nowrap;cursor:pointer;align-self:center}
 .ed-add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px;margin-bottom:12px}
 .ed-add input{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:13.5px;min-width:0;width:100%;outline:none}.ed-add input:focus{border-color:#34405a}
 .ed-chs{display:flex;gap:6px}
 .ed-ch{border:1px solid var(--line);background:transparent;border-radius:99px;padding:7px 12px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}
 .ed-ch.on{background:#1a2130;color:#fff;border-color:#2e3a52}
-.ed-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ed-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .ed-col{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .ed-col h5{font-size:13.5px;display:flex;align-items:baseline;gap:7px}.ed-col h5 span{color:var(--muted);font-weight:600}.ed-col h5 small{margin-left:auto;font-weight:400;font-size:11px;color:#5f6775}.ed-col h5 i{font-style:normal}
 .ed-cd{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;cursor:pointer}
@@ -807,6 +807,8 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
 .ed-cd .t{display:flex;align-items:center;gap:7px;min-width:0}.ed-cd .t b{font-size:14px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ed-cd .m{grid-column:1;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ed-cd .m em{font-style:normal;color:var(--red);font-weight:700}
 .ed-cd .a{grid-column:2;grid-row:1/span 2;display:flex;gap:6px}
+.ed-col,.kan>div{container-type:inline-size}
+@container (max-width:330px){.ed-cd:has(.back){grid-template-columns:minmax(0,1fr)}.ed-cd:has(.back) .a{grid-column:1;grid-row:auto;margin-top:4px}.ed-cd:has(.back) .ed-go{flex:1}}   /* 좁은 칸: 컨펌은 버튼이 둘이라 제목이 잘린다 → 버튼을 아랫줄로 */
 .ed-go{border:1px solid #2e3a52;background:#1a2130;color:#dce6f7;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
 .ed-go.ok{background:#12301f;border-color:#1f5a3a;color:#7ee8b8}.ed-go.back{background:transparent;border-color:var(--line);color:var(--muted);font-weight:600}
 .ed-none{font-size:12px;color:#5f6775;padding:6px 2px}.ed-empty{display:none}
@@ -832,7 +834,7 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
 .eds .hd{width:38px;height:4px;border-radius:9px;background:#3a4152;justify-self:center}
 .eds .ti{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:13px 14px;font-size:18px !important;font-weight:700;outline:none;width:100%;min-width:0}
 .eds .efl{display:grid;gap:7px}.eds .efl>label{font-size:11.5px;color:#5f6775;font-weight:700}
-.eds .pick{display:grid;gap:6px}.eds .pick.c3g{grid-template-columns:repeat(3,minmax(0,1fr))}.eds .pick.c4g{grid-template-columns:repeat(4,minmax(0,1fr))}
+.eds .pick{display:grid;gap:6px}.eds .pick.c3g{grid-template-columns:repeat(3,minmax(0,1fr))}.eds .pick.c5g{grid-template-columns:repeat(5,minmax(0,1fr))}
 .eds .pick button{border:1px solid var(--line);background:transparent;border-radius:11px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;color:var(--muted);cursor:pointer;min-width:0;padding:0 4px}
 .eds .pick button.on{background:#1a2130;color:#fff;border-color:#4b6396;font-weight:700}
 .eds .hint{font-size:12px;color:var(--muted)}
@@ -844,14 +846,16 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
 .eds .foot{display:flex;justify-content:space-between;align-items:center}.eds .del{border:0;background:transparent;color:var(--red);font-size:14px;font-weight:600;cursor:pointer;padding:10px 4px}.eds .foot .btn{padding:11px 22px;font-size:14px}
 .dp-it.edd{cursor:pointer}.dp-it.edd .tm{color:#7ee8b8}
 @media(min-width:821px){.ed-board{min-height:calc(100dvh - 318px)}.eds .hd{display:none}}
+@media(min-width:821px) and (max-width:1180px){.ed-board{grid-template-columns:repeat(2,minmax(0,1fr))}}   /* 좁은 창: 네 칸을 두 줄로 */
 @media(max-width:820px){
   .ed-add{grid-template-columns:minmax(0,1fr)}.ed-add input{padding:12px 13px}
   .ed-chs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ed-ch{justify-content:center;padding:10px 4px;font-size:13.5px}
   .ed-board{grid-template-columns:minmax(0,1fr);gap:10px}
-  .ed-col{background:transparent;border:0;border-radius:0;padding:0}.ed-col.wip{order:1}.ed-col.confirm{order:2}.ed-col.todo{order:3}.ed-col.none{display:none}
+  .ed-col{background:transparent;border:0;border-radius:0;padding:0}.ed-col.wip{order:1}.ed-col.ready{order:2}.ed-col.confirm{order:3}.ed-col.todo{order:4}.ed-col.none{display:none}
   .ed-col h5{color:#c3cad8;padding:4px 2px 0}.ed-col h5 span{color:#c3cad8;font-weight:700}.ed-col h5 small{font-size:11.5px}
   .ed-cd{padding:12px}.ed-cd .t b{font-size:15.5px}.ed-cd .m{font-size:12.5px}
   #page-ed .ed-go{padding:11px 12px;font-size:13.5px;min-height:44px;display:grid;place-items:center}
+  .eds .dates{gap:5px}.eds .dates label{padding:8px 7px;letter-spacing:-.03em;white-space:nowrap}   /* 완료된 편은 날짜 칸이 다섯 개 */
   .ed-donebar{display:none}.ed-empty{display:block;font-size:13px;color:#5f6775;padding:14px 2px}
 }
 
@@ -1168,7 +1172,7 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
   <div class="hd"></div>
   <input class="ti" id="edmTitle" placeholder="편 제목" onchange="edmSet('title',this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing)this.blur()">
   <div class="efl"><label>업체</label><div class="pick c3g" id="edmCh"></div></div>
-  <div class="efl"><label>단계 — 눌러서 바로 옮김</label><div class="pick c4g" id="edmSt"></div><div class="hint">수정 요청이 오면 '편집', 잘못 끝냈으면 완료 기록에서 열어 되돌립니다.</div></div>
+  <div class="efl"><label>단계 — 눌러서 바로 옮김</label><div class="pick c5g" id="edmSt"></div><div class="hint">수정 요청이 오면 '편집', 잘못 끝냈으면 완료 기록에서 열어 되돌립니다.</div></div>
   <div class="efl"><label>날짜 — 저절로 적힘 · 눌러서 고침</label><div class="dates" id="edmDates"></div></div>
   <div class="efl"><label>메모</label><textarea class="memo" id="edmMemo" placeholder="수정 요청 내용 등" onchange="edmSet('memo',this.value)"></textarea></div>
   <div class="foot"><button class="del" onclick="edmDel()">지우기</button><button class="btn primary" onclick="closeM('edModal')">닫기</button></div>
@@ -1254,7 +1258,7 @@ const EDU_MAX = 12;
 const ALIAS = {문화부장:'문화부', 상상:'상상스퀘어', 사업:'개인', 신차장:'개인', 신부장:'개인', 가온파:'개인', 육아:'개인'};   // 예전 분류(신부장·가온파·육아)는 개인으로 보인다 · 시트 값은 그대로
 const TRASH = '🗑';                                                    // 휴지통 = 맨 위 폴더 '🗑' (지운 노트의 폴더 앞에 붙인다 · 옛 버전에서는 그냥 '🗑' 폴더로 보인다)
 const CHS = CATS.filter(c=>c!=='운동');   // 채널 = 할 일 분류 · 편집 채널 · 노트 맨 위 폴더가 같이 쓰는 축
-const APP_VER = '12-26 운동 탭·시간표';   // 올릴 때마다 바꾼다. 설정 창에 보임 · 올리기.command 가 이 줄로 본체인지 확인
+const APP_VER = '12-26b 편집완료 칸';   // 올릴 때마다 바꾼다. 설정 창에 보임 · 올리기.command 가 이 줄로 본체인지 확인
 const BIZ_URL = { shin:'', choe:'', roof:'' };   // 주소를 넣으면 사업 탭이 생긴다
 const PAGES = [
   ['week','이번 주','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'],
@@ -1574,10 +1578,11 @@ function navBtn([id,n,ic]){ return `<button class="nav-btn" data-page="${id}" on
 
 // ── 채널: 한 채널의 편집·할 일·노트를 한 화면에. 편집 = 내가 손으로 적는 장부(settings 'edits') ──
 // 폴더 자동 기록(edit_scan → editScan)은 12-22 대표님 요청으로 끊음 — 촬영·편집 폴더 정리 뒤 다시. 예전 앱은 지금도 폴더 것을 읽는다
-// 상태 4칸: 촬영(date = 적은 날) → 편집(start = 들어온 날 · rev = 수정 횟수) → 컨펌(sent = 보낸 날) → 완료(done = 끝낸 날). 칸은 내가 눌러서만 넘어가고, 날짜는 그때 저절로 적힌다
-const ED_ST = {todo:'촬영', wip:'편집', confirm:'컨펌', done:'완료'}, ED_NEXT = {todo:'wip', wip:'confirm', confirm:'done', done:'todo'};
+// 상태 5칸: 촬영(date = 적은 날) → 편집(start = 들어온 날 · rev = 수정 횟수) → 편집완료(ready = 편집 끝낸 날 · 컨펌 보내기 전) → 컨펌(sent = 보낸 날) → 완료(done = 끝낸 날). 칸은 내가 눌러서만 넘어가고, 날짜는 그때 저절로 적힌다
+// 편집완료(12-26)는 st 'wip' + ready 날짜로 저장한다 — 이 칸이 없던 예전 화면으로 되돌려도 '편집' 칸에 그대로 보이게
+const ED_ST = {todo:'촬영', wip:'편집', ready:'편집완료', confirm:'컨펌', done:'완료'}, ED_NEXT = {todo:'wip', wip:'ready', ready:'confirm', confirm:'done', done:'todo'};
 const edAgo = x => x.sent ? Math.round((new Date(today()) - new Date(x.sent)) / 864e5) : null;   // 컨펌 보낸 지 며칠
-const edOf = x => x.st || 'todo';
+const edOf = x => x.st==='wip'&&x.ready ? 'ready' : x.st||'todo';
 const edChOf = x => x.ch;
 const edItems = () => state.edits.filter(x=>PD_CH.includes(x.ch));
 // ponytail: 장부는 settings 한 칸(5만 자 ≈ 350편). 끝낸 지 반년 넘은 편은 장부에서 빼고 완료 기록(edDone ≈ 1,000편)에만 둔다 — 그것도 차면 해마다 칸을 나눈다
@@ -1592,11 +1597,12 @@ function edSave(x){ const m={...(state.edDone||{})};                            
   if(edOf(x)==='done') m[x.id]=[x.done,x.ch,x.title,edDays(x)]; else delete m[x.id];
   state.edDone=m; putSetting('edDone', m); editsPut(); }
 function edSet(id,st,d){ const x=edGet(id); if(!x||!ED_ST[st]) return; const was=edOf(x), td=today();
-  if(st==='wip'&&was!=='wip'){ if(was==='confirm') x.rev=(+x.rev||0)+1; if(was!=='done'||!x.start) x.start=td; }   // 편집 칸에 들어온 날 · 컨펌에서 돌아오면(수정) 횟수 +1 · 완료를 되돌릴 땐 날짜 그대로
+  if(st==='wip'&&was!=='wip'){ if(was==='confirm') x.rev=(+x.rev||0)+1; if(was!=='done'&&was!=='ready'||!x.start) x.start=td; }   // 편집 칸에 들어온 날 · 컨펌에서 돌아오면(수정) 횟수 +1 · 완료나 편집완료를 되돌릴 땐 날짜 그대로
   if(st==='todo') x.start='';
+  x.ready = st==='ready' ? (x.ready||td) : st==='wip'||st==='todo' ? '' : (x.ready||'');
   x.sent = st==='confirm' ? (x.sent||td) : st==='done' ? (x.sent||'') : '';
   x.done = st==='done' ? (d||(was==='done'&&x.done)||td) : '';
-  x.st=st; edSave(x); }
+  x.st = st==='ready' ? 'wip' : st; edSave(x); }
 function edNew(ch,title){ title=String(title||'').trim(); if(!title||!PD_CH.includes(ch)) return false;
   state.edits=[...state.edits,{id:'e:'+uuid(),ch,title,st:'todo',date:today(),sent:'',done:''}]; editsPut(); return true; }
 // 새 편: 편집 화면 맨 위 한 줄 — 제목 적고 엔터(고른 업체로) 또는 업체 버튼(그 업체로). 입력칸은 다시 그리지 않는다
@@ -1608,11 +1614,12 @@ function edNewAdd(){ const el=$('edNewIn'); if(edNew(edCh(), el.value)) el.value
 function edNewGo(c){ if(PD_CH.includes(c)){ state.edCh=c; persist(); } goPage('ed'); $('edNewIn').focus(); }
 // 줄 하나: 제목 · 저절로 적힌 날짜로 센 '며칠째' · 버튼 하나(= 다음 단계). 컨펌만 둘(‹ 수정 = 편집으로 되돌림 · 완료 ✓)
 function edNth(n){ return n>0 ? n+'일째' : '오늘'; }
-function edMeta(x){ const s=edOf(x), g=a=>a?Math.max(0,dGap(a,today())):0, a=edAgo(x)||0;
-  return s==='todo' ? `${md(x.date)} 촬영 · ${edNth(g(x.date))}` : s==='wip' ? (g(x.start||x.date)?`편집 ${g(x.start||x.date)}일째`:'오늘 편집 시작')+(+x.rev?` · 수정 ${+x.rev}회`:'')
+function edMeta(x){ const s=edOf(x), g=a=>a?Math.max(0,dGap(a,today())):0, a=edAgo(x)||0, rv=+x.rev?` · 수정 ${+x.rev}회`:'';
+  return s==='todo' ? `${md(x.date)} 촬영 · ${edNth(g(x.date))}` : s==='wip' ? (g(x.start||x.date)?`편집 ${g(x.start||x.date)}일째`:'오늘 편집 시작')+rv
+    : s==='ready' ? (g(x.ready)?`끝낸 지 ${g(x.ready)}일`:'오늘 끝냄')+rv
     : s==='confirm' ? (a>=3?`<em>보낸 지 ${a}일</em>`:a?`보낸 지 ${a}일`:'오늘 보냄') : `${md(x.done)} 완료`; }
 function edActs(x,sm){ const s=edOf(x), id=esc(x.id), b=(c,to,l)=>`<button class="${sm?c[1]:'ed-go'+c[0]}" onclick="event.stopPropagation();edSet('${id}','${to}')">${l}</button>`;
-  return s==='todo' ? b(['','ed-st todo'],'wip','편집 시작 ›') : s==='wip' ? b(['','ed-st wip'],'confirm','컨펌 보냄 ›') : s==='confirm' ? b([' back','ed-st'],'wip','‹ 수정')+b([' ok','ed-ok'],'done','완료 ✓') : ''; }
+  return s==='todo' ? b(['','ed-st todo'],'wip','편집 시작 ›') : s==='wip' ? b(['','ed-st wip'],'ready','편집 완료 ›') : s==='ready' ? b(['','ed-st'],'confirm','컨펌 보냄 ›') : s==='confirm' ? b([' back','ed-st'],'wip','‹ 수정')+b([' ok','ed-ok'],'done','완료 ✓') : ''; }
 function edCd(x,noCh){ return `<div class="ed-cd" onclick="edOpen('${esc(x.id)}')"><div class="t">${edDot(x.ch)}<b>${esc(x.title)}</b></div><div class="m">${noCh?'':esc(x.ch)+' · '}${edMeta(x)}</div><div class="a">${edActs(x)}</div></div>`; }
 // 편 하나 창: 제목 · 업체 · 단계(눌러서 바로 옮김 — 되돌리기 포함) · 날짜(눌러서 고침) · 메모 · 지우기
 let edmId=null;
@@ -1621,13 +1628,13 @@ function edmDraw(){ const x=edGet(edmId); if(!x) return closeM('edModal'); const
   setHtml('edmCh', PD_CH.map(c=>`<button class="${c===x.ch?'on':''}" onclick="edmSet('ch','${c}')">${edDot(c)}${c}</button>`).join(''));
   setHtml('edmSt', Object.keys(ED_ST).map(k=>`<button class="${k===s?'on':''}" onclick="edmStage('${k}')">${ED_ST[k]}</button>`).join(''));
   const box=(k,l,note)=>`<label class="${x[k]?'':'no'}">${l}<b>${x[k]?md(x[k]):'—'}</b>${note||''}${x[k]?`<input type="date" value="${esc(x[k])}" max="${td}" aria-label="${l} 날짜" onclick="try{this.showPicker()}catch(e){}" onchange="edmSet('${k}',this.value)">`:''}</label>`;
-  setHtml('edmDates', box('date','촬영')+box('start','편집 시작')+box('sent','컨펌 보냄', s==='confirm'&&edAgo(x)?`<em>${edAgo(x)}일째</em>`:'')+(s==='done'?box('done','완료', edDays(x)!=null?`<em class="g">${edDays(x)}일 걸림</em>`:''):'')); }
+  setHtml('edmDates', box('date','촬영')+box('start','편집 시작')+box('ready','편집완료')+box('sent','컨펌 보냄', s==='confirm'&&edAgo(x)?`<em>${edAgo(x)}일째</em>`:'')+(s==='done'?box('done','완료', edDays(x)!=null?`<em class="g">${edDays(x)}일 걸림</em>`:''):'')); }
 function edmStage(k){ const x=edGet(edmId); if(!x) return; if(k!=='done'&&!PD_CH.includes(x.ch)) return alert('업체를 먼저 골라 주세요'); edSet(edmId,k); edmDraw(); }
 function edmSet(k,v){ const x=edGet(edmId); if(!x) return; v=String(v||'').trim();
   if(!v&&k!=='memo'){ $('edmTitle').value=x.title||''; return edmDraw(); }      // 제목·날짜는 못 비운다
   x[k]=v; edSave(x); edmDraw(); }
 function edmDel(){ const x=edGet(edmId); if(!x||!confirm('이 편을 지울까요?')) return; state.edits=state.edits.filter(y=>y!==x); const m={...(state.edDone||{})}; delete m[x.id]; state.edDone=m; putSetting('edDone', m); closeM('edModal'); editsPut(); }
-// 편집 화면: 남은 편 세 칸(촬영 · 편집 · 컨펌) ↔ 완료 기록(달별 · 업체별). 끝낸 편은 여기와 달력에만 남는다
+// 편집 화면: 남은 편 네 칸(촬영 · 편집 · 편집완료 · 컨펌) ↔ 완료 기록(달별 · 업체별). 끝낸 편은 여기와 달력에만 남는다
 let edLog=false, edLogMon=0;                          // 완료 기록 보는 중 · 몇 달 전
 function edOn(ds){ return Object.entries(state.edDone||{}).filter(([,v])=>v[0]===ds); }   // 그날 끝낸 편(달력 ✓)
 function edView(log){ edLog=!!log; edLogMon=0; renderEd(); window.scrollTo(0,0); $('app').querySelector('.main').scrollTop=0; }
@@ -1642,18 +1649,18 @@ function renderEd(){ if(page!=='ed') return; $('edV').hidden=edLog; $('edLogV').
       <div class="ed-dl">${grp.filter(([,xs])=>xs.length).map(([c,xs])=>`<div><h6>${c?edDot(c):''}${c||'기타'} ${xs.length}</h6>${xs.map(([id,v])=>`<div class="r" onclick="edOpen('${esc(id)}')"><span>${esc(v[2])}</span><small>${+v[0].slice(5,7)}/${v[0].slice(8,10)}${v[3]!=null?` · ${v[3]}일`:''}</small></div>`).join('')}</div>`).join('')||'<div class="ed-none">이 달에 끝낸 편이 없어요</div>'}</div>
       <div class="ed-note">끝낸 날은 달력에도 ✓ 로 남습니다 · 줄을 누르면 되돌리거나 날짜를 고칩니다</div>`);
     return; }
-  const todo=k('todo').sort((a,b)=>a.date.localeCompare(b.date)), wip=k('wip').sort((a,b)=>(a.start||a.date).localeCompare(b.start||b.date)), cf=k('confirm').sort((a,b)=>(a.sent||'').localeCompare(b.sent||''));
-  const F=fin(td.slice(0,7)), tot=`${+td.slice(5,7)}월 완료 ${F.length}편`, left=todo.length+wip.length+cf.length;
+  const todo=k('todo').sort((a,b)=>a.date.localeCompare(b.date)), wip=k('wip').sort((a,b)=>(a.start||a.date).localeCompare(b.start||b.date)), rd=k('ready').sort((a,b)=>a.ready.localeCompare(b.ready)), cf=k('confirm').sort((a,b)=>(a.sent||'').localeCompare(b.sent||''));
+  const F=fin(td.slice(0,7)), tot=`${+td.slice(5,7)}월 완료 ${F.length}편`, left=todo.length+wip.length+rd.length+cf.length;
   $('edSub').textContent=`남은 편 ${left} · 컨펌 답 기다림 ${cf.length} · ${tot}`; $('edLnk').textContent=tot+' ›';
   $('edNewIn').placeholder=isPhone()?'＋ 새 편 제목':'＋ 새 편 제목 적고 엔터 — 촬영 칸에 들어갑니다'; edChDraw();
   const col=(st,l,note,xs)=>`<div class="ed-col ${st}${xs.length?'':' none'}"><h5>${l} <span>${xs.length}</span><small>${note}</small></h5>${xs.map(x=>edCd(x)).join('')||'<div class="ed-none">없음</div>'}</div>`;
-  setHtml('edBoard', col('todo','촬영','편집 기다림<i class="pc-only"> · 오래된 순</i>',todo)+col('wip','편집','지금 만드는 것',wip)+col('confirm','컨펌','답 기다림',cf)+(left?'':'<div class="ed-empty">남은 편이 없어요 · 위에 제목을 적고 업체를 누르면 촬영 칸에 들어갑니다</div>'));
+  setHtml('edBoard', col('todo','촬영','편집 기다림<i class="pc-only"> · 오래된 순</i>',todo)+col('wip','편집','지금 만드는 것',wip)+col('ready','편집완료','컨펌 보낼 차례',rd)+col('confirm','컨펌','답 기다림',cf)+(left?'':'<div class="ed-empty">남은 편이 없어요 · 위에 제목을 적고 업체를 누르면 촬영 칸에 들어갑니다</div>'));
   setHtml('edFoot', `<div class="ed-donebar"><b>✓ ${tot}</b>${PD_CH.map(c=>`<span>${edDot(c)}${c} ${F.filter(([,v])=>v[1]===c).length}</span>`).join('')}<i class="sp"></i><a onclick="edView(true)">완료 기록 보기 ›</a></div><div class="ed-links ph-only">업체별 할 일·노트 ›${PD_CH.map(c=>`<a onclick="goCh('${c}')">${c}</a>`).join('')}</div>`);
 }
 // 오늘 화면 편집 카드: 한 줄 = [어제|그제|M/D] [채널] 제목. 폴더에 있는 편집과 맞으면 그걸 완료로(두 번 세지 않게), 없으면 손으로 적은 줄(id m:…)
 // 할 일용 quickParse 는 제목 낱말을 건드려서 안 쓴다
 let edMon=0;                                         // 몇 달 전을 보는 중인지 · 남은 편집 펼침
-const edPend = () => edItems().filter(x=>edOf(x)!=='done').sort((a,b)=>((edOf(b)==='wip')-(edOf(a)==='wip'))||((edOf(b)==='confirm')-(edOf(a)==='confirm'))||a.date.localeCompare(b.date));   // 편집 → 컨펌 → 촬영(오래된 순)
+const ED_ORD = ['wip','ready','confirm','todo'], edPend = () => edItems().filter(x=>edOf(x)!=='done').sort((a,b)=>ED_ORD.indexOf(edOf(a))-ED_ORD.indexOf(edOf(b))||a.date.localeCompare(b.date));   // 편집 → 편집완료 → 컨펌 → 촬영(오래된 순)
 function edParse(v){ let d=today(), m=v.match(/^(어제|그제|그저께)\s+/);
   if(m) d=addDays(d, m[1]==='어제'?-1:-2);
   else if((m=v.match(/^(\d{1,2})[\/.](\d{1,2})\s+/)) && +m[1]>=1&&+m[1]<=12&&+m[2]>=1&&+m[2]<=31){ const x=`${d.slice(0,4)}-${pad(m[1])}-${pad(m[2])}`; d = x>d ? `${d.slice(0,4)-1}${x.slice(4)}` : x; }   // 앞날이면 작년
@@ -1682,11 +1689,11 @@ function renderCh(){
     +lab('기록')+top('gym','운동',page==='gym',"goPage('gym')")+top('notes','노트',page==='notes',"goPage('notes')"));   // 12-23d: 운동·노트는 '개인' 안에 접혀 있어 못 찾았다 → 항상 보이게
   tabSync();
   setHtml('chChips', CHS.map(k=>{ const n=opn(k).length+edLeft(k); return `<button class="chip${k===c?' active':''}" style="--cc:var(--c-${k})" onclick="goCh('${k}')">${k}${n?`<small>${n}</small>`:''}</button>`; }).join(''));
-  const eds=all.filter(x=>edChOf(x)===c), grp=(st,asc)=>eds.filter(x=>edOf(x)===st).sort((a,b)=>asc?a.date.localeCompare(b.date):b.date.localeCompare(a.date)), wip=grp('wip',true), cf=eds.filter(x=>edOf(x)==='confirm').sort((a,b)=>(a.sent||'').localeCompare(b.sent||'')), wait=grp('todo',true), fin=grp('done',false);
+  const eds=all.filter(x=>edChOf(x)===c), grp=(st,asc)=>eds.filter(x=>edOf(x)===st).sort((a,b)=>asc?a.date.localeCompare(b.date):b.date.localeCompare(a.date)), wip=grp('wip',true), rd=grp('ready',true), cf=eds.filter(x=>edOf(x)==='confirm').sort((a,b)=>(a.sent||'').localeCompare(b.sent||'')), wait=grp('todo',true), fin=grp('done',false);
   const todos=opn(c).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||(a.time||'99').localeCompare(b.time||'99')), mon=today().slice(0,7), finM=state.todo.filter(t=>isDone(t)&&cat(t)===c&&String(t.done_at||'').slice(0,7)===mon).length;
-  $('chSub').textContent=[eds.length?`편집 ${wip.length} · 컨펌 ${cf.length} · 촬영 ${wait.length}`:'', `할 일 ${todos.length}`, `이번 달 끝낸 일 ${finM}`].filter(Boolean).join(' · ');
+  $('chSub').textContent=[eds.length?`편집 ${wip.length} · 편집완료 ${rd.length} · 컨펌 ${cf.length} · 촬영 ${wait.length}`:'', `할 일 ${todos.length}`, `이번 달 끝낸 일 ${finM}`].filter(Boolean).join(' · ');
   const erow=x=>edCd(x,true);
-  const edCard = PD_CH.includes(c) ? `<div class="card sc"><h4>편집<em><button class="btn sm" onclick="edNewGo('${c}')">＋ 새 편</button></em></h4>${eds.some(x=>edOf(x)!=='done')?`<div class="kan"><div><h5>촬영 · 오래된 순<span>${wait.length}</span></h5>${wait.map(erow).join('')||'<div class="emp">없음</div>'}</div><div><h5>편집<span>${wip.length}</span></h5>${wip.map(erow).join('')||'<div class="emp">없음</div>'}</div><div><h5>컨펌 · 답 기다림<span>${cf.length}</span></h5>${cf.map(erow).join('')||'<div class="emp">없음</div>'}</div></div>`:'<div class="emp">진행 중인 편이 없어요 · ＋ 새 편으로 적으면 촬영 칸에 들어가요</div>'}</div>` : '';
+  const edCard = PD_CH.includes(c) ? `<div class="card sc"><h4>편집<em><button class="btn sm" onclick="edNewGo('${c}')">＋ 새 편</button></em></h4>${eds.some(x=>edOf(x)!=='done')?`<div class="kan"><div><h5>촬영 · 오래된 순<span>${wait.length}</span></h5>${wait.map(erow).join('')||'<div class="emp">없음</div>'}</div><div><h5>편집<span>${wip.length}</span></h5>${wip.map(erow).join('')||'<div class="emp">없음</div>'}</div><div><h5>편집완료 · 컨펌 보낼 차례<span>${rd.length}</span></h5>${rd.map(erow).join('')||'<div class="emp">없음</div>'}</div><div><h5>컨펌 · 답 기다림<span>${cf.length}</span></h5>${cf.map(erow).join('')||'<div class="emp">없음</div>'}</div></div>`:'<div class="emp">진행 중인 편이 없어요 · ＋ 새 편으로 적으면 촬영 칸에 들어가요</div>'}</div>` : '';
   const locked=vaultOn()&&!vaultKey, notes=state.notes.filter(n=>{ const t=String(n.folder||'').split('/')[0]; return (ALIAS[t]||t)===c; }).sort((a,b)=>String(b.updated_at||'').localeCompare(String(a.updated_at||'')));
   const noteCard = `<div class="card sc"><h4>노트<em>${locked?'잠김':notes.length}</em></h4>${locked?`<div class="emp">🔒 노트가 잠겨 있어요 · <a onclick="goPage('notes')">풀기</a></div>`:notes.slice(0,8).map(n=>`<div class="r" onclick="goPage('notes');openNote('${esc(n.id)}')"><span>${esc(n.title)||'제목 없음'}</span><small>${esc(fmtStamp(n.updated_at).split(' ')[0])}</small></div>`).join('')||`<div class="emp">'${c}' 폴더의 노트가 여기 모인다</div>`}${locked?'':`<div style="margin-top:8px"><button class="btn sm" onclick="noteFold='${c}';newNote()">＋ 노트</button></div>`}</div>`;
   const trow=t=>{ const d=dueInfo(t); return `<div class="dg${isDone(t)?' done':''}"><input type="checkbox" class="cb" ${isDone(t)?'checked':''} onchange="toggleTodo('${t.id}',this.checked)"><span class="t" onclick="openItem(null,'${t.id}')">${+t.priority?'<span class="star">★</span>':''}${esc(t.title)}${t.rep?'<span class="rp">↻</span>':''}</span><span class="du${d.cls==='over'?' over':''}">${esc(d.txt||'받은함')}</span></div>`; };
@@ -1751,9 +1758,9 @@ function renderWeek(){
       + (rk.length ? '' : `<button class="big ghost" onclick="rockAdd('${n}')">＋ 이번 주 큰 돌 정하기</button>`);
     let body='', sub='', add=`<input class="add" placeholder="＋ ${n} 할 일 (엔터)" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();colAdd(this,'${n}');}">`;
     if(n==='편집'){ const e=edItems(), k=st=>e.filter(x=>edOf(x)===st), cf=k('confirm').sort((a,b)=>(a.sent||'').localeCompare(b.sent||'')), fin=Object.values(state.edDone||{}).filter(v=>v[0]>=ws&&v[0]<=we).length, t=wkTodos(cats);
-      const flow=`<div class="funnel ed4">${[['todo','촬영',k('todo').length],['wip','편집',k('wip').length],['confirm','컨펌',cf.length],['done','이번 주 완료',fin]].map(([,l,v])=>`<button onclick="goPage('ed')"><b>${v}</b><small>${l}</small></button>`).join('')}</div>`;
+      const flow=`<div class="funnel ed5">${[['todo','촬영',k('todo').length],['wip','편집',k('wip').length],['ready','편집완료',k('ready').length],['confirm','컨펌',cf.length],['done','이번 주 완료',fin]].map(([,l,v])=>`<button onclick="goPage('ed')"><b>${v}</b><small>${l}</small></button>`).join('')}</div>`;
       const crow=x=>`<div class="it"><span onclick="edOpen('${esc(x.id)}')">${esc(edChOf(x))} · ${esc(x.title)}</span>${edAgo(x)!=null?`<em class="${edAgo(x)>=3?'ov':''}">${edAgo(x)}일째</em>`:''}<button class="ed-ok" onclick="edSet('${esc(x.id)}','done')">완료 ✓</button></div>`;
-      sub=`편집 ${k('wip').length} · 3곳`; body=sec('촬영 → 편집 → 컨펌 → 완료', flow)+(cf.length?sec('컨펌 · 답 기다림', cf.map(crow).join('')):'')+sec('이번 주 할 일', t.map(it).join('')||'<div class="emp">이번 주 할 일 없음</div>')+lateRow(cats); add+=`<button class="add" onclick="edNewGo()">＋ 새 편</button>`; }
+      sub=`편집 ${k('wip').length} · 3곳`; body=sec('촬영 → 편집 → 편집완료 → 컨펌 → 완료', flow)+(cf.length?sec('컨펌 · 답 기다림', cf.map(crow).join('')):'')+sec('이번 주 할 일', t.map(it).join('')||'<div class="emp">이번 주 할 일 없음</div>')+lateRow(cats); add+=`<button class="add" onclick="edNewGo()">＋ 새 편</button>`; }
     if(n==='문화부장'){ const P=ppl('문화부').filter(x=>x.stage!==PST.문화부[3]&&x.next&&x.next<=we).sort((a,b)=>a.next.localeCompare(b.next)); const t=wkTodos(cats);
       body=sec('연락할 사람', P.map(mini).join('')||'<div class="emp">이번 주 연락할 사람 없음</div>')+sec('이번 주 할 일', t.map(it).join('')||'<div class="emp">이번 주 할 일 없음</div>')+lateRow(cats); add+=`<button class="add" onclick="pplOpen(null,'문화부')">＋ 후보</button>`; }
     if(n==='전도'){ const yr=td.slice(0,4), all=ppl('전도'), P=all.filter(x=>x.stage!=='수료').sort((a,b)=>(a.next||'9999').localeCompare(b.next||'9999')).slice(0,5), met=all.reduce((a,x)=>a+(x.log||[]).filter(l=>String(l.d).startsWith(yr)).length,0), t=wkTodos(cats);
@@ -1977,11 +1984,11 @@ function tlShow(){ const on=$('t2').classList.toggle('tlon'); if(on){ dayScrolle
 // 오늘 화면 카드: 편집 현황(데스크탑 = 시간표 아래 · 폰 = 입력칸 아래) · 오늘 메모('더 보기' 안). 운동·이번 주 카드는 뺐다 — 운동은 개인 화면, 한 주는 '이번 주' 화면
 function renderSide(){
   const td=today();
-  const eds=edItems(), wip=eds.filter(x=>edOf(x)==='wip'), cfm=eds.filter(x=>edOf(x)==='confirm'), wait=eds.filter(x=>edOf(x)==='todo').sort((a,b)=>a.date.localeCompare(b.date));
+  const eds=edItems(), wip=eds.filter(x=>edOf(x)==='wip'), rd=eds.filter(x=>edOf(x)==='ready').length, cfm=eds.filter(x=>edOf(x)==='confirm'), wait=eds.filter(x=>edOf(x)==='todo').sort((a,b)=>a.date.localeCompare(b.date));
   const mo=new Date(td.slice(0,7)+'-01T00:00:00'); mo.setMonth(mo.getMonth()-edMon); const ym=iso(mo).slice(0,7), pend=edPend();
   const fin=Object.entries(state.edDone||{}).filter(([,v])=>String(v[0]).startsWith(ym)).sort((a,b)=>b[1][0].localeCompare(a[1][0])), by={}; fin.forEach(([,v])=>{ by[v[1]]=(by[v[1]]||0)+1; });
-  setHtml('edLine', `<b>편집</b><span>만드는 중 ${wip.length} · 컨펌 ${cfm.length} · 촬영 ${wait.length}</span><u>›</u>`);   // 폰: 카드 대신 이 한 줄
-  setHtml('edHead', `<h4>편집<em><button class="ed-nav" title="지난달" onclick="edMon++;renderSide()">‹</button>${edMon?+ym.slice(5)+'월':'이번 달'} 완료 ${fin.length}편${edMon?`<button class="ed-nav" title="다음 달" onclick="edMon--;renderSide()">›</button>`:''}<button class="btn sm" onclick="edNewGo()">＋ 새 편</button></em></h4><div class="edsum"><b>${wip.length}</b><span>편집 · 컨펌 ${cfm.length} · 촬영 ${wait.length}</span><div class="pb"><i style="width:${wip.length+wait.length?wip.length/(wip.length+wait.length)*100:0}%"></i></div></div>`);
+  setHtml('edLine', `<b>편집</b><span>만드는 중 ${wip.length} · 편집완료 ${rd} · 컨펌 ${cfm.length} · 촬영 ${wait.length}</span><u>›</u>`);   // 폰: 카드 대신 이 한 줄
+  setHtml('edHead', `<h4>편집<em><button class="ed-nav" title="지난달" onclick="edMon++;renderSide()">‹</button>${edMon?+ym.slice(5)+'월':'이번 달'} 완료 ${fin.length}편${edMon?`<button class="ed-nav" title="다음 달" onclick="edMon--;renderSide()">›</button>`:''}<button class="btn sm" onclick="edNewGo()">＋ 새 편</button></em></h4><div class="edsum"><b>${wip.length}</b><span>편집 · 편집완료 ${rd} · 컨펌 ${cfm.length} · 촬영 ${wait.length}</span><div class="pb"><i style="width:${wip.length+wait.length?wip.length/(wip.length+wait.length)*100:0}%"></i></div></div>`);
   setHtml('edList', `${Object.keys(by).length>1?`<div class="ed-by">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<span><i class="cdot" style="background:var(--c-${esc(c)},var(--muted))"></i>${esc(c)||'기타'} ${n}</span>`).join('')}</div>`:''}
     ${pend.slice(0,8).map(x=>`<div class="r"><span onclick="edOpen('${esc(x.id)}')">${esc(edChOf(x))} · ${esc(x.title)}</span>${edActs(x,1)}</div>`).join('')||'<div class="emp">남은 편집 없음</div>'}<div class="r" onclick="goPage('ed')"><small>${pend.length>8?`${pend.length-8}편 더 · `:''}전체 보기 ›</small></div>`);   // 끝낸 편은 숫자로만(목록에서 숨김) — 제목은 편집 화면의 완료 기록에
   const locked=vaultOn()&&!vaultKey, key=`- ${new Date().getMonth()+1}/${new Date().getDate()} `, lines=[];
