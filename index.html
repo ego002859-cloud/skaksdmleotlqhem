@@ -1284,7 +1284,7 @@ const EDU_MAX = 12;
 const ALIAS = {문화부장:'문화부', 상상:'상상스퀘어', 사업:'개인', 신차장:'개인', 신부장:'개인', 가온파:'개인', 육아:'개인'};   // 예전 분류(신부장·가온파·육아)는 개인으로 보인다 · 시트 값은 그대로
 const TRASH = '🗑';                                                    // 휴지통 = 맨 위 폴더 '🗑' (지운 노트의 폴더 앞에 붙인다 · 옛 버전에서는 그냥 '🗑' 폴더로 보인다)
 const CHS = CATS.filter(c=>c!=='운동');   // 채널 = 할 일 분류 · 편집 채널 · 노트 맨 위 폴더가 같이 쓰는 축
-const APP_VER = '12-27e 로그인';   // 올릴 때마다 바꾼다. 설정 창에 보임 · 올리기.command 가 이 줄로 본체인지 확인
+const APP_VER = '12-27f 스스로 새로받기';   // 올릴 때마다 바꾼다. 설정 창에 보임 · 올리기.command 가 이 줄로 본체인지 확인
 const BIZ_URL = { shin:'', choe:'', roof:'' };   // 주소를 넣으면 사업 탭이 생긴다
 const PAGES = [
   ['week','이번 주','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'],
@@ -1347,13 +1347,13 @@ let syncP=null, syncAgain=false, syncT=0, syncMsg='', syncLost='', syncState='';
 const opId = o => (o.row&&o.row.id) || o.id;
 const pendIds = (sheet, more=[]) => new Set([...state.queue.filter(o=>o.sheet===sheet).map(opId), ...more]);
 function enqueue(op){ state.queue.push(op); persist(); setSync(); clearTimeout(syncT); syncT=setTimeout(sync, 300); }   // 연달아 바꾼 것은 모아서 한 번에 보낸다
-function sync(){
+function sync(poll){
   clearTimeout(syncT); culFetch();
   if(syncP){ syncAgain=true; return syncP; }                         // 도는 중이면 끝난 뒤 한 번 더
   if(!state.apiUrl || !navigator.onLine){ setSync(); return Promise.resolve(); }
-  return syncP = syncOnce().then(ok=>{ syncP=null; const more=ok && (syncAgain || state.queue.length); syncAgain=false; if(more) return sync(); });   // 실패하면 다음 기회(화면 켜짐·온라인·1분 뒤)에
+  return syncP = syncOnce(poll===true).then(ok=>{ syncP=null; const more=ok && (syncAgain || state.queue.length); syncAgain=false; if(more) return sync(); });   // 실패하면 다음 기회(화면 켜짐·온라인·1분 뒤)에
 }
-async function syncOnce(){
+async function syncOnce(poll){
   state.queue.forEach(o=>{ o.oid = o.oid || uuid(); });              // 보낸 것만 정확히 빼려고 번호를 붙인다
   const ops=state.queue.slice(), sent=new Set(ops.map(o=>o.oid));
   try{
@@ -1362,7 +1362,9 @@ async function syncOnce(){
     if(!r.ok) throw new Error(r.error||'server');
     state.queue = state.queue.filter(o=>!sent.has(o.oid));
     syncMsg = ''; if(r.errs&&r.errs.length) syncLost = `저장 안 된 것 ${r.errs.length}건 (${r.errs[0].error})`;
-    await applyServer(r.data||{});
+    const raw=JSON.stringify(r.data||{});
+    if(poll && !ops.length && (raw===lastRaw || !calm())){ setSync('ok'); return true; }   // 스스로 받아 온 것: 바뀐 게 없거나 그사이 손대기 시작했으면 화면을 안 건드린다(다음 차례에)
+    await applyServer(r.data||{}); lastRaw=raw;
     state.gate=''; gateHide(); persist(); applyLock(); render(); setSync('ok'); return true;
   }catch(e){ if(e.message==='key') gateDeny(); else if(gate==='wait') gateHide();
     syncMsg = e.message==='key' ? '로그인 필요' : e.message==='unknown action' ? '서버가 옛 버전 — Code.gs 새 버전 배포 필요' : ''; setSync('err'); return false; }
@@ -1388,7 +1390,9 @@ async function applyServer(d){
   if(Array.isArray(st.folders)){ if(!vaultOn()) state.folders=st.folders; else if(vaultKey) legacyFolders=st.folders; }
   if(Array.isArray(srvNotes)){ await mergeNotes(srvNotes); noteFresh(); }
 }
-let lastSync = '';
+let lastSync = '', lastRaw = '';
+// 지금 화면을 새로 그려도 되나: 글 쓰는 중 · 끄는 중 · 창 열림 · 방금 만짐이면 안 된다. 맨 위 한 줄 입력칸(qIn)은 새로 그리지 않으니 괜찮다
+const calm = () => { const a=document.activeElement; return !gate && !tdMove && Date.now()-lastActive>2000 && !document.querySelector('.overlay.show,.dragging') && !(a && a.id!=='qIn' && a.matches('input:not(.cb),textarea,select,[contenteditable="true"]')); };
 function setSync(kind){
   if(kind){ syncState=kind; if(kind==='ok') lastSync = new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}); }
   const q = state.queue.length + Object.keys(ckWait).length, bad = syncState==='err' && navigator.onLine;
@@ -1401,7 +1405,7 @@ function setSync(kind){
 window.addEventListener('online', ()=>sync());
 window.addEventListener('offline', ()=>setSync());
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') sync(); else { ckCommit(); if(state.queue.length && !syncP) sync(); } });   // 화면을 떠날 땐 모아 둔 것을 바로 보낸다
-setInterval(()=>{ if(state.queue.length && document.visibilityState==='visible') sync(); }, 60000);   // 실패해서 남은 대기열을 다시 보낸다
+setInterval(()=>{ if(document.visibilityState!=='visible') return; if(state.queue.length) sync(); else if(!syncP && calm()) sync(true); }, 30000);   // 켜 둔 화면: 남은 대기열을 다시 보내고, 없으면 단축어·다른 기기에서 적은 것을 받아 온다
 
 // ── 노트 금고 ─────────────────────────────────────────────────
 // 비밀번호 → PBKDF2(SHA-256, 80만 회) → AES-GCM 키. 노트(제목·본문·태그·폴더)는 암호문으로만 시트·기기에 나간다.
