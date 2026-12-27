@@ -136,7 +136,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 .cul-b{flex:none;font:inherit;font-size:12.5px;font-weight:700;border-radius:8px;padding:5px 11px;border:1px solid var(--c-문화부);background:var(--c-문화부);color:#140d24;white-space:nowrap;text-decoration:none;cursor:pointer}
 .cul-b.o{background:transparent;color:var(--c-문화부);border-color:#57408a}.cul-b:disabled{opacity:.55;cursor:default}
 .cul-f{border-top:1px solid #251e39;padding:8px 0 5px;font-size:12.5px;line-height:1.5;color:var(--muted);word-break:keep-all}.cul-f b{color:var(--c-문화부);font-weight:700;margin-right:6px}.cul-f.er{color:#ff9b9b}
-.nav-btn .culn{background:var(--c-문화부);color:#1a1030;border-radius:99px;padding:1px 8px;font-weight:800;font-size:11.5px;margin-left:8px}
+.nav-btn .nn.culn{background:var(--c-문화부);color:#1a1030;border-radius:99px;padding:1px 8px;font-weight:800;font-size:11.5px}
 .sday .tl .ev.cu{border:1.5px dashed #7f5fd0;border-left:3px solid var(--c-문화부);background:#1a1330;cursor:pointer}.sday .tl .ev.cu small{text-decoration:none}
 @media(max-width:820px){.cul-r{padding:8px 0;gap:9px}.cul-r .t{font-size:14.5px}.cul-r .t small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;word-break:keep-all;margin:1px 0 0}.cul-b{font-size:13px;padding:7px 12px}}
 .late .ttl small{display:block;color:#b98a4e;font-size:11px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1266,7 +1266,7 @@ const EDU_MAX = 12;
 const ALIAS = {문화부장:'문화부', 상상:'상상스퀘어', 사업:'개인', 신차장:'개인', 신부장:'개인', 가온파:'개인', 육아:'개인'};   // 예전 분류(신부장·가온파·육아)는 개인으로 보인다 · 시트 값은 그대로
 const TRASH = '🗑';                                                    // 휴지통 = 맨 위 폴더 '🗑' (지운 노트의 폴더 앞에 붙인다 · 옛 버전에서는 그냥 '🗑' 폴더로 보인다)
 const CHS = CATS.filter(c=>c!=='운동');   // 채널 = 할 일 분류 · 편집 채널 · 노트 맨 위 폴더가 같이 쓰는 축
-const APP_VER = '12-27 문화부 볼 것';   // 올릴 때마다 바꾼다. 설정 창에 보임 · 올리기.command 가 이 줄로 본체인지 확인
+const APP_VER = '12-27c 할 일 이번 주만';   // 올릴 때마다 바꾼다. 설정 창에 보임 · 올리기.command 가 이 줄로 본체인지 확인
 const BIZ_URL = { shin:'', choe:'', roof:'' };   // 주소를 넣으면 사업 탭이 생긴다
 const PAGES = [
   ['week','이번 주','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'],
@@ -1579,7 +1579,7 @@ function moreSet(on){ const m=$('moreModal');
         return [n&&`할 일 ${n}`, pn&&`${PST[g][0]} ${pn}명`, late&&`밀린 일 ${late}`].filter(Boolean).join(' · '); },
       row=(go,col,name,mt,id='')=>`<button class="mr" onclick="moreSet(0);${go}"><i class="cdot" style="background:${col}"></i><b>${name}</b><span${id}>${mt}</span><u>›</u></button>`;
     setHtml('moreList', `<h3>더<small>나머지 화면</small></h3>`+row("goPpl('문화부')",PCOL.문화부장,'문화부장 · 인재',meta('문화부장'))+row("goPpl('전도')",PCOL.전도,'전도 · 1년 DB',meta('전도'))+row("goCh('개인')",PCOL.개인,'개인',meta('개인'))
-      +row("goPage('gym')",'var(--muted)','운동',`이번 주 ${new Set(doneSessions().filter(x=>x.date>=ws&&x.date<=addDays(ws,6)).map(x=>x.date)).size}회`)+row('openSettings()','var(--muted)','설정 · 연결','',' id="moreSync"'));
+      +row("goPage('gym')",'var(--muted)','운동',`이번 주 ${new Set(doneSessions().filter(x=>x.date>=ws&&x.date<=addDays(ws,6)).map(x=>x.date)).size}회`)+row('culOpen()','var(--c-문화부)','문화부 OS ↗',culLeft().length?`지금 볼 것 ${culLeft().length}`:'')+row('openSettings()','var(--muted)','설정 · 연결','',' id="moreSync"'));
     m.style.bottom=$('tabbar').offsetHeight+'px'; }
   m.classList.toggle('show',!!on); if(on) setSync(); tabSync(); }
 function navBtn([id,n,ic]){ return `<button class="nav-btn" data-page="${id}" onclick="goPage('${id}')">${ic}<span>${n}</span></button>`; }
@@ -1692,9 +1692,10 @@ function renderCh(){
   const inEd=page==='ed'||page==='ch'&&PD_CH.includes(c), inMe=page==='ch'&&c==='개인', role=(k,n,on,go)=>`<button class="nav-btn${on?' active':''}" onclick="${go}"><i class="cdot" style="background:${PCOL[k]}"></i><span>${n}</span></button>`;
   setHtml('sideCh', top('today','오늘',page==='today',"goPage('today')")+top('week','이번 주',page==='week',"goPage('week')")+top('cal','달력',page==='cal',"goPage('cal')")+lab('역할')
     +role('편집','편집',inEd,"goPage('ed')")+(inEd?PD_CH.map(sub).join(''):'')
-    +role('문화부장',`문화부장<em class="nn">${pn('문화부')||''}</em><i class="nn culn" id="culN"${culLeft().length?'':' hidden'}>${culLeft().length}</i>`,page==='ppl'&&state.pplSel==='문화부',"goPpl('문화부')")+role('전도',`전도<em class="nn">${pn('전도')||''}</em>`,page==='ppl'&&state.pplSel==='전도',"goPpl('전도')")
+    +role('문화부장',`문화부장<em class="nn">${pn('문화부')||''}</em>`,page==='ppl'&&state.pplSel==='문화부',"goPpl('문화부')")+role('전도',`전도<em class="nn">${pn('전도')||''}</em>`,page==='ppl'&&state.pplSel==='전도',"goPpl('전도')")
     +role('개인','개인',inMe,"goCh('개인')")+(inMe?sub('개인'):'')
-    +lab('기록')+top('gym','운동',page==='gym',"goPage('gym')")+top('notes','노트',page==='notes',"goPage('notes')"));   // 12-23d: 운동·노트는 '개인' 안에 접혀 있어 못 찾았다 → 항상 보이게
+    +lab('기록')+top('gym','운동',page==='gym',"goPage('gym')")+top('notes','노트',page==='notes',"goPage('notes')")
+    +lab('바로가기')+`<button class="nav-btn" onclick="culOpen()" title="문화부 OS 열기 (새 탭)">${P.ppl[2]}<span>문화부 OS ↗<i class="nn culn" id="culN"${culLeft().length?'':' hidden'}>${culLeft().length}</i></span></button>`);   // 12-23d: 운동·노트는 '개인' 안에 접혀 있어 못 찾았다 → 항상 보이게
   tabSync();
   setHtml('chChips', CHS.map(k=>{ const n=opn(k).length+edLeft(k); return `<button class="chip${k===c?' active':''}" style="--cc:var(--c-${k})" onclick="goCh('${k}')">${k}${n?`<small>${n}</small>`:''}</button>`; }).join(''));
   const eds=all.filter(x=>edChOf(x)===c), grp=(st,asc)=>eds.filter(x=>edOf(x)===st).sort((a,b)=>asc?a.date.localeCompare(b.date):b.date.localeCompare(a.date)), wip=grp('wip',true), rd=grp('ready',true), cf=eds.filter(x=>edOf(x)==='confirm').sort((a,b)=>(a.sent||'').localeCompare(b.sent||'')), wait=grp('todo',true), fin=grp('done',false);
@@ -1733,9 +1734,9 @@ function colAdd(el, p){ const v=el.value.trim(); if(!v) return; const keep=state
 // 밀린 일 = 시간 없이 날짜만 지난 할 일(오늘 화면과 같은 규칙). 시간 있던 지난 일정은 지나간 걸로 보고 안 센다 — 달력엔 남는다
 const lateOf = cats => state.todo.filter(t=>!isDone(t)&&!t.time&&t.due&&endD(t)<today()&&cats.includes(cat(t))).sort((a,b)=>endD(a).localeCompare(endD(b)));
 const lateCol = {};                                                  // 열마다 밀린 일 펼침
-let lateSel = new Set();
-function lateOpen(){ const td=today(), L=lateOf(PILLARS.flatMap(p=>p[1])); lateSel=new Set(L.filter(t=>endD(t)<addDays(td,-30)).map(t=>t.id)); lateDraw(); openM('lateModal'); }
-function lateDraw(){ const td=today(), all=PILLARS.map(([n,c])=>[n,lateOf(c)]).filter(([,L])=>L.length), N=all.reduce((a,[,L])=>a+L.length,0);
+let lateSel = new Set(), lateOnly = '';                              // lateOnly = 이 역할 것만(문화부장 화면에서 열 때) · 빈칸 = 전부
+function lateOpen(only){ lateOnly=only||''; const td=today(), L=lateOf(PILLARS.filter(p=>!lateOnly||p[0]===lateOnly).flatMap(p=>p[1])); lateSel=new Set(L.filter(t=>endD(t)<addDays(td,-30)).map(t=>t.id)); lateDraw(); openM('lateModal'); }
+function lateDraw(){ const td=today(), all=PILLARS.filter(p=>!lateOnly||p[0]===lateOnly).map(([n,c])=>[n,lateOf(c)]).filter(([,L])=>L.length), N=all.reduce((a,[,L])=>a+L.length,0);
   if(!N){ closeM('lateModal'); return; }
   $('lmTitle').textContent=`밀린 일 ${N}개`;
   setHtml('lmBody', all.map(([n,L])=>`<div class="lm-g" style="color:${PCOL[n]}">${n} ${L.length}<label><input type="checkbox" ${L.every(t=>lateSel.has(t.id))?'checked':''} onchange="lateAll('${n}',this.checked)"> 전부</label></div>`
@@ -1756,7 +1757,7 @@ function renderWeek(){
   $('wkShare').textContent = tot ? `3가지에 쓴 시간 ${three}% · 목표 80% ${three>=80?'✓':''}` : '시간 넣은 일정이 생기면 역할별로 나눠 보여 줘요';
   const day = d => d<td ? `<em class="ov">${Math.round((new Date(td)-new Date(d))/864e5)}일 지남</em>` : d===td ? '<em>오늘</em>' : `<em>${WD[new Date(d+'T00:00:00').getDay()]}</em>`;
   const it = t => `<div class="it${isDone(t)?' dn':''}"><input type="checkbox" class="cb" ${isDone(t)?'checked':''} onchange="toggleTodo('${t.id}',this.checked)"><span onclick="openItem(null,'${t.id}')">${esc(t.title)}</span>${t.due?day(t.due):''}</div>`;
-  const wkTodos = cats => state.todo.filter(t=>!isDone(t) && cats.includes(cat(t)) && t.due && endD(t)>=td && t.due<=we)   // 지난 날은 밀린 일 줄로(시간 있던 지난 일정은 지나간 걸로 봄).sort((a,b)=>isDone(a)-isDone(b)||(a.due+(a.time||'')).localeCompare(b.due+(b.time||'')));
+  const wkTodos = cats => state.todo.filter(t=>!isDone(t) && cats.includes(cat(t)) && t.due && endD(t)>=td && t.due<=we).sort((a,b)=>(a.due+(a.time||'')).localeCompare(b.due+(b.time||'')));   // 지난 날은 밀린 일 줄로(시간 있던 지난 일정은 지나간 걸로 봄)
   const mini = x => `<div class="mini" onclick="pplOpen('${x.id}')"><span class="av${x.grp==='전도'?'':' cul'}">${esc(String(x.name).slice(0,1))}</span><span>${esc(x.name)} · ${x.grp==='전도'?`${+x.edu||0}/${EDU_MAX}회`:esc(x.stage)}</span>${x.next?day(x.next):''}</div>`;
   const sec = (h, body) => `<div class="sec">${h}</div>${body}`;
   const lateRow = cats => { const L=lateOf(cats), n=PILLARS.find(p=>p[1]===cats)[0]; if(!L.length) return '';
@@ -1802,8 +1803,8 @@ function whoRow(x){
   const btn = ev ? `<button class="btn sm" onclick="event.stopPropagation();pplEdu('${x.id}')">기록 +1</button>` : last ? '' : `<button class="btn sm" onclick="event.stopPropagation();pplNext('${x.id}')">${st[st.indexOf(x.stage)+1]} ›</button>`;
   return `<div class="who" onclick="pplOpen('${x.id}')"><span class="av${ev?'':' cul'}">${esc(String(x.name||'?').slice(0,1))}</span><div><b>${esc(x.name)}</b><p>${sub}</p>${ev?`<div class="step">${Array.from({length:EDU_MAX},(_,i)=>`<i class="${i<(+x.edu||0)?'on':''}"></i>`).join('')}</div>`:''}</div>${btn}</div>`;
 }
-let pplStage='';
-function goPpl(g){ state.pplSel=g; pplStage=''; persist(); goPage('ppl'); renderPpl(); }
+let pplStage='', pplLater=false;   // pplLater = '다음 주부터' 펼침
+function goPpl(g,all){ state.pplSel=g; pplStage=''; pplLater=!!all; persist(); goPage('ppl'); renderPpl(); }
 function pplFilter(s){ pplStage = pplStage===s?'':s; renderPpl(); }
 function renderPpl(){
   if(!$('pplBody')) return;
@@ -1812,10 +1813,13 @@ function renderPpl(){
   $('pplSub').textContent = ev?`교육 ${EDU_MAX}회 과정 · 사람마다 다음 만남과 회차를 적어 둔다`:'후보 → 연락함 → 면담 → 합류, 합류하면 과를 정해 양성';
   setHtml('pplTabs', [['문화부','문화부장 · 인재'],['전도','전도']].map(([k,n])=>`<button class="chip${k===g?' active':''}" onclick="goPpl('${k}')">${n} <small>${ppl(k).length}</small></button>`).join(''));
   const list = P.filter(x=>!pplStage||x.stage===pplStage).sort((a,b)=>(a.next||'9999').localeCompare(b.next||'9999')||String(a.name).localeCompare(String(b.name)));
-  const todos = state.todo.filter(t=>!isDone(t)&&cat(t)===c).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+  // 할 일 칸 = 이번 주까지 + 날짜 없는 것(오늘 화면과 같은 규칙). 밀린 일 · 다음 주부터는 한 줄로 접고, 시간 있던 지난 일정은 안 보인다(달력엔 남음)
+  const td=today(), we=addDays(weekStart(),6), mine=state.todo.filter(t=>!isDone(t)&&cat(t)===c).sort((a,b)=>((a.due||'9999')+(a.time||'')).localeCompare((b.due||'9999')+(b.time||'')));
+  const todos=mine.filter(t=>!t.due||onIt(t,td)||(t.due>td&&t.due<=we)), later=mine.filter(t=>t.due>we), late=lateOf([c]).length;
+  const trow=t=>`<div class="prow" onclick="openItem(null,'${t.id}')"><span>${esc(t.title)}</span><small>${t.due?onIt(t,td)?'오늘':md(t.due):''}</small></div>`;
   setHtml('pplBody', `<div><div class="card" style="--c:var(--c-${c})">${ev?evSum(false):culSum(false)}</div>
     <div class="card"><div class="pil"><div class="ttl" style="margin:0"><b>${pplStage?pplStage+' ':''}${list.length}명</b>${pplStage?`<a onclick="pplFilter('${pplStage}')">전체 보기</a>`:''}</div></div>${list.map(whoRow).join('')||`<div class="emp">아직 없어요 · 오른쪽 위 ＋ 사람</div>`}</div></div>
-    <div><div class="card sc"><h4>${c} 할 일<em>${todos.length}</em></h4>${todos.map(t=>`<div class="prow" onclick="openItem(null,'${t.id}')"><span>${esc(t.title)}</span><small>${t.due?md(t.due):''}</small></div>`).join('')||'<div class="emp">남은 할 일 없음</div>'}<input class="tadd" placeholder="＋ ${c} 할 일 (엔터)" style="margin-top:8px;width:100%" onkeydown="if(event.key==='Enter'&&!event.isComposing&&this.value.trim()){event.preventDefault();addItem('todo',{title:this.value.trim(),category:'${c}',due:'',time:'',end:'',priority:0,memo:'',done:false,dur:''});this.value='';}"></div></div>`);
+    <div><div class="card sc"><h4>${c} 할 일 · 이번 주<em>${todos.length}</em></h4>${todos.map(trow).join('')||'<div class="emp">이번 주 할 일 없음</div>'}${late?`<div class="late" onclick="lateOpen('${ev?'전도':'문화부장'}')">⏳ 밀린 일 <b>${late}개</b><small>정리하기 ›</small></div>`:''}${later.length?`<div class="late" style="color:var(--muted)" onclick="pplLater=!pplLater;renderPpl()">다음 주부터 ${later.length}개<small>${pplLater?'접기 ‹':'펼치기 ›'}</small></div>${pplLater?later.map(trow).join(''):''}`:''}<input class="tadd" placeholder="＋ ${c} 할 일 (엔터)" style="margin-top:8px;width:100%" onkeydown="if(event.key==='Enter'&&!event.isComposing&&this.value.trim()){event.preventDefault();addItem('todo',{title:this.value.trim(),category:'${c}',due:'',time:'',end:'',priority:0,memo:'',done:false,dur:''});this.value='';}"></div></div>`);
 }
 const pplPut = () => { persist(); putSetting('people', state.people); render(); };   // ponytail: 장부 전체를 settings 한 칸에 — 사람 수백 명(칸 5만 자) 넘으면 시트 탭으로
 function pplNext(id){ const x=state.people.find(p=>p.id===id); if(!x) return; const st=PST[x.grp], i=st.indexOf(x.stage); if(i<st.length-1){ x.stage=st[i+1]; (x.log=x.log||[]).push({d:today(),t:`${x.stage}(으)로`}); } if(x.stage===st[3]&&!x.team){ pplPut(); return pplOpen(id); } pplPut(); }
@@ -2859,7 +2863,7 @@ function ntdSync(){                                                   // 할 일
   if(dirty && n && !inTrash(n)){ $('noteBody').value=edMd(); clearTimeout(noteTimer); saveNote(); }
   ntdPlace();
 }
-function ntdGo(){ const c=noteCat(state.notes.find(x=>x.id===curNote)); c==='문화부'||c==='전도' ? goPpl(c) : goCh(c); }   // 그 역할의 할 일 목록이 있는 화면으로
+function ntdGo(){ const c=noteCat(state.notes.find(x=>x.id===curNote)); c==='문화부'||c==='전도' ? goPpl(c,1) : goCh(c); }   // 그 역할의 할 일 목록이 있는 화면으로 · 방금 보낸 다음 주 할 일도 보이게 펼쳐서
 ['keydown','beforeinput'].forEach(ev=>ED().addEventListener(ev,()=>{ if(!$('ntdBar').hidden) ntdHide(); }));   // 치기 시작하면 버튼 줄은 접는다(줄이 복제되기 전에)
 document.addEventListener('pointerdown', e=>{ if(!$('ntdBar').hidden && !e.target.closest('.edw')) ntdHide(); });
 window.addEventListener('resize', ntdPlace); if(window.visualViewport) visualViewport.addEventListener('resize', ntdReveal);
@@ -3948,7 +3952,7 @@ function culCall(action,p){ culAt=Date.now();                      // 한 번에
 }
 function culFetch(){ if(state.culKey&&!culP&&navigator.onLine&&Date.now()-culAt>=60e3) culCall('myos'); }   // 1분에 한 번까지
 function culHit(i){ const r=culRows()[i]; if(!r||culBusy) return; culBusy=r.a; renderCul(); culCall('myosDo',{a:r.a,id:r.id}); }   // 독촉 · 부르기 · 읽음. 부를 곳은 문화부 서버가 다시 센다
-function culOpen(){ culAt=0; open(CUL_APP,'munhwabu-os'); }       // culAt=0: 처리하고 돌아오면 바로 새로 받는다
+function culOpen(){ culAt=0; open(CUL_APP+'/#','munhwabu-os'); }   // culAt=0: 처리하고 돌아오면 바로 새로 받는다 · 끝의 '#': 이미 열려 있으면 새로고침 없이 그 탭으로만 간다(쓰던 글이 남는다)
 function culRows(){ const c=state.culKey&&state.cul; return !c?[]:c.rows||c.todo.map(t=>({g:'me',c:'',b:'열기',go:'',n:1,d:[],...t})); }   // 뒤쪽 = 문화부 서버가 아직 옛 판일 때
 function culLeft(){ return culRows().filter(r=>!r.sent); }
 // 문화부 OS 일정(시간 있는 것)을 시간표·'다음'에 끼운다. 보기만 · 내가 같은 시각·제목으로 적어 둔 것은 뺀다
