@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="MY OS"/>
 <meta name="theme-color" content="#07090d"/>
+<meta name="robots" content="noindex"/>
 <link rel="manifest" href="manifest.json"/>
 <link rel="apple-touch-icon" href="icon-180.png"/>
 <title>MY OS</title>
@@ -173,6 +174,19 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 .vmemo{justify-items:stretch;text-align:left;padding:14px}.vmemo h4{font-size:14.5px}
 .vwait{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:5px;font-size:13px;color:#c3cad8}.vwait:empty{display:none}.vwait small{color:#5f6775;font-size:12px;line-height:1.6}
 #page-notes.locked .notes,#page-notes.locked .topline .btn{display:none}
+/* 로그인: 노트 잠금과 같은 칸·단추 */
+.gate{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}.gate[hidden]{display:none}
+.gcard{width:100%;max-width:330px;margin:auto}.gbm{width:46px;height:46px;border-radius:12px;background:#f2f4f7;color:#0b0d11;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900}
+.gcard h2{font-size:21px;margin:16px 0 4px}.gcard p{font-size:13.5px;line-height:1.55;color:var(--muted);margin-bottom:16px;word-break:keep-all}
+.gcard input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:13px;font-size:16px;outline:none;color:var(--text)}.gcard input:focus{border-color:var(--blue)}
+.gcard input.num{text-align:center;letter-spacing:.42em;font-size:22px;font-weight:700;padding:10px 0 10px .42em}
+.gcard .go{width:100%;margin-top:10px;border:0;border-radius:10px;background:#f2f4f7;color:#0b0d11;font-weight:800;font-size:15px;min-height:48px;cursor:pointer}.gcard .go:disabled{opacity:.5}
+.glk{display:flex;justify-content:space-between;margin-top:12px}.glk button{background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer;min-height:32px}
+.gerr{color:var(--red);font-size:13.5px;line-height:1.5;margin-top:10px;min-height:21px;word-break:keep-all}
+.gtoast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:310;background:var(--lime-bg);border:1px solid var(--lime-line);color:var(--lime);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none}
+@media(min-width:821px){.gtoast{bottom:34px}}
+.setrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:13.5px}.setrow small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5;word-break:keep-all}
+.setrow input{width:100%;margin-top:6px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px}
 
 /* CALENDAR */
 .cal-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
@@ -952,6 +966,7 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
 </style>
 </head>
 <body>
+<div class="gate" id="gate" hidden></div>
 <div class="app" id="app">
 <aside class="sidebar">
   <div class="sb-head"><div class="brand-mark">OS</div><div class="brand"><b>MY OS</b><small>Personal Operating System</small></div><button class="sb-toggle" id="sbToggle" onclick="toggleSb()" title="메뉴 접기">‹</button></div>
@@ -1246,10 +1261,13 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
 <div class="overlay" id="settingsModal"><div class="modal">
   <h3>설정 · 연결</h3>
   <div class="f"><label>Apps Script URL</label><input id="apiUrl" placeholder="https://script.google.com/macros/s/.../exec"></div>
-  <div class="f"><label>열쇠 <small style="font-weight:400;color:var(--muted)">— 서버 스크립트 속성에 KEY 를 넣었을 때만. 이 기기에만 저장</small></label><input id="apiKey" type="password" autocomplete="off" placeholder="비워 두면 열쇠 없이"></div>
   <div class="f"><label>문화부 열쇠 <small style="font-weight:400;color:var(--muted)">— 문화부 OS [더] 탭 › ‘MY OS 연결 · 열쇠 만들기’에서 받은 것. 이 기기에만 저장 · 맥과 폰에 같은 열쇠</small></label><input id="culKey" type="password" autocomplete="off" placeholder="비워 두면 문화부 카드 안 보임"></div>
   <div style="font-size:12px;color:var(--muted);margin-bottom:10px" id="setStatus"></div>
   <div class="f"><label>노트 잠금</label><button class="btn" onclick="closeM('settingsModal');goPage('notes');openVault()">잠금 켜기 · 비밀번호 바꾸기 · 끄기</button></div>
+  <div id="setLogin" hidden>
+    <div class="setrow"><div>로그인<small>폰을 잃어버리면 [모든 기기 로그아웃]을 누릅니다. 그 폰도 로그인 화면으로 돌아갑니다</small></div><button class="btn" onclick="logoutAll()">모든 기기 로그아웃</button></div>
+    <div class="setrow" style="margin-bottom:10px"><div>단축어 열쇠<small>폰의 '바로 적기' 단축어에 한 번 넣는 열쇠</small><input id="skeyOut" readonly hidden aria-label="단축어 열쇠" onclick="this.select()"></div><button class="btn" id="skeyBtn" onclick="skeyGo()">만들기</button></div>
+  </div>
   <div class="m-foot"><button class="btn danger" onclick="if(confirm('저장 대기 중인 항목을 버릴까요?')){state.queue=[];persist();setSync();}">대기 큐 비우기</button><div style="display:flex;gap:8px"><button class="btn" onclick="closeM('settingsModal')">닫기</button><button class="btn primary" onclick="saveSettings()">저장 후 동기화</button></div></div>
 </div></div>
 
@@ -1266,7 +1284,7 @@ const EDU_MAX = 12;
 const ALIAS = {문화부장:'문화부', 상상:'상상스퀘어', 사업:'개인', 신차장:'개인', 신부장:'개인', 가온파:'개인', 육아:'개인'};   // 예전 분류(신부장·가온파·육아)는 개인으로 보인다 · 시트 값은 그대로
 const TRASH = '🗑';                                                    // 휴지통 = 맨 위 폴더 '🗑' (지운 노트의 폴더 앞에 붙인다 · 옛 버전에서는 그냥 '🗑' 폴더로 보인다)
 const CHS = CATS.filter(c=>c!=='운동');   // 채널 = 할 일 분류 · 편집 채널 · 노트 맨 위 폴더가 같이 쓰는 축
-const APP_VER = '12-27d 개인도 이번 주만';   // 올릴 때마다 바꾼다. 설정 창에 보임 · 올리기.command 가 이 줄로 본체인지 확인
+const APP_VER = '12-27e 로그인';   // 올릴 때마다 바꾼다. 설정 창에 보임 · 올리기.command 가 이 줄로 본체인지 확인
 const BIZ_URL = { shin:'', choe:'', roof:'' };   // 주소를 넣으면 사업 탭이 생긴다
 const PAGES = [
   ['week','이번 주','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'],
@@ -1345,8 +1363,9 @@ async function syncOnce(){
     state.queue = state.queue.filter(o=>!sent.has(o.oid));
     syncMsg = ''; if(r.errs&&r.errs.length) syncLost = `저장 안 된 것 ${r.errs.length}건 (${r.errs[0].error})`;
     await applyServer(r.data||{});
-    persist(); applyLock(); render(); setSync('ok'); return true;
-  }catch(e){ syncMsg = e.message==='key' ? '열쇠 필요 — 설정에서 입력' : e.message==='unknown action' ? '서버가 옛 버전 — Code.gs 새 버전 배포 필요' : ''; setSync('err'); return false; }
+    state.gate=''; gateHide(); persist(); applyLock(); render(); setSync('ok'); return true;
+  }catch(e){ if(e.message==='key') gateDeny(); else if(gate==='wait') gateHide();
+    syncMsg = e.message==='key' ? '로그인 필요' : e.message==='unknown action' ? '서버가 옛 버전 — Code.gs 새 버전 배포 필요' : ''; setSync('err'); return false; }
 }
 async function applyServer(d){
   // 서버 줄 + 내가 아직 못 보낸 줄. 서버가 그 탭을 안 줬으면 손대지 않는다(빈 응답에 기기 데이터가 지워지지 않게)
@@ -3943,8 +3962,8 @@ function deleteCurrent(){
 // 제목 칸 엔터 저장은 #iTitle 의 onkeydown 이 한다. 여기서도 부르면 엔터 한 번에 두 줄이 생긴다(11-22 장례 일정 중복)
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(document.querySelector('.overlay.show')) document.querySelectorAll('.overlay.show').forEach(o=>closeM(o.id)); else dpClose(); } });
 
-function openSettings(){ $('apiUrl').value=state.apiUrl||''; $('apiKey').value=state.key||''; $('culKey').value=state.culKey||''; setSync(); openM('settingsModal'); }
-function saveSettings(){ const v=$('apiUrl').value.trim()||DEFAULT_API; if(v!==state.apiUrl) state.queue=[]; state.apiUrl=v; state.apiUrlOverride=v===DEFAULT_API?'':v; state.key=$('apiKey').value.trim(); const ck=$('culKey').value.trim(); if(ck!==(state.culKey||'')){ state.culKey=ck; state.cul=null; culAt=0; } persist(); closeM('settingsModal'); sync(); renderCul(); }   // 다른 시트로 바꿀 때만 대기열을 버린다
+function openSettings(){ $('apiUrl').value=state.apiUrl||''; $('culKey').value=state.culKey||''; $('setLogin').hidden=!state.key; $('skeyOut').hidden=true; $('skeyOut').value=''; $('skeyBtn').textContent='만들기'; setSync(); openM('settingsModal'); }
+function saveSettings(){ const v=$('apiUrl').value.trim()||DEFAULT_API; if(v!==state.apiUrl) state.queue=[]; state.apiUrl=v; state.apiUrlOverride=v===DEFAULT_API?'':v; const ck=$('culKey').value.trim(); if(ck!==(state.culKey||'')){ state.culKey=ck; state.cul=null; culAt=0; } persist(); closeM('settingsModal'); sync(); renderCul(); }   // 다른 시트로 바꿀 때만 대기열을 버린다
 
 // ── 문화부 OS(따로 있는 앱)의 '지금 볼 것' · 일정: 줄은 문화부 서버(Myos.gs)가 다 만들어 보내고 여기서는 그리기만. 독촉·부르기·읽음만 여기서 누른다 ──
 // 열쇠와 받은 내용은 이 기기에만 둔다(내 시트에는 안 올린다)
@@ -3979,8 +3998,58 @@ function renderCul(){
     +(evs.length?`<div class="cul-f"><b>일정</b>${evs.map(e=>`${e.date===td?'오늘':'내일'} ${e.time?esc(e.time)+' ':''}${esc(e.title)}(${esc(e.dept)})`).join(' · ')}</div>`:'');
 }
 
+// ── 로그인: 이메일 → 메일로 온 번호 → 비밀번호 4자리. 이 기기 열쇠(state.key)를 받으면 다시 묻지 않는다. 막는 일은 서버(Code.gs)가 하고 여기는 창일 뿐이다 ──
+let gate='', gMail='', gTicket='', gFirst=false, gBusy=false;       // gate = 지금 단계('' = 안 보임 · wait · mail · code · pin)
+const GATE={
+  wait:()=>'',
+  mail:()=>`<h2>로그인</h2><p>승인된 이메일만 들어올 수 있습니다</p><input id="gIn" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="이메일" placeholder="이메일" value="${esc(gMail)}"><button class="go">인증번호 받기</button>`,
+  code:()=>`<h2>인증번호</h2><p>이메일로 6자리 번호를 보냈습니다. 10분 안에 넣어 주세요</p><input id="gIn" class="num" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="인증번호"><button class="go">확인</button><div class="glk"><button type="button" onclick="gateShow('mail')">이메일 바꾸기</button><button type="button" onclick="gateDo('code')">번호 다시 받기</button></div>`,
+  pin:()=>`<h2>비밀번호${gFirst?' 정하기':''}</h2><p>${gFirst?'숫자 4자리. 새 기기에서 로그인할 때 씁니다':'숫자 4자리를 넣어 주세요'}</p><input id="gIn" class="num" type="${gFirst?'text':'password'}" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="비밀번호"><button class="go">들어가기</button>`};   // 정할 때는 숫자가 보인다(잘못 눌러 정하지 않게)
+function gateShow(step, err=''){
+  gate=step; const g=$('gate'); g.hidden=false; $('app').inert=true;
+  g.innerHTML=`<form class="gcard" onsubmit="event.preventDefault();gateDo()"><div class="gbm">OS</div>${GATE[step]()}<div class="gerr" id="gErr" role="alert">${esc(err)}</div></form>`;
+  if(step!=='wait' && !isPhone()) $('gIn').focus();
+}
+function gateHide(){ if(!gate) return; gate=''; gTicket=''; $('gate').hidden=true; $('gate').innerHTML=''; $('app').inert=false; }
+const srvLogin = p => fetch(state.apiUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'login',email:gMail,...p})}).then(r=>r.json());
+async function gateDo(what){
+  if(gBusy) return; const v=$('gIn').value.trim(), act=what||{mail:'code',code:'verify',pin:'pin'}[gate], b=$('gate').querySelector('.go');
+  if(gate==='mail') gMail=v; if(!v && act!=='code' || !gMail) return $('gIn').focus();
+  gBusy=true; b.disabled=true; $('gErr').textContent='';
+  let r; try{ r=await srvLogin(act==='code'?{do:act}:act==='verify'?{do:act,code:v}:{do:act,ticket:gTicket,pin:v,device:navigator.platform||''}); }catch(e){ r={error:'연결되지 않았습니다. 잠시 뒤 다시 해 주세요'}; }
+  gBusy=false; if(!gate) return;                                    // 그사이 들어왔다(다른 탭)
+  if(!r.ok){ if(r.again) return gateShow('mail',r.error); b.disabled=false; $('gErr').textContent=r.error==='unknown action'?'서버가 옛 버전입니다':r.error; return; }
+  if(act==='code') return gateShow('code');
+  if(act==='verify'){ gTicket=r.ticket; gFirst=r.first; return gateShow('pin'); }
+  state.key=r.key; state.gate=''; persist(); gateHide(); sync();
+  const t=document.createElement('div'); t.className='gtoast'; t.textContent='이 기기에서는 다시 묻지 않습니다'; document.body.append(t); setTimeout(()=>t.remove(),4000);
+}
+// 서버가 로그인하라고 한다. 로그인했던 기기가 거절당했으면(모든 기기 로그아웃) 이 기기에 받아 둔 내용도 지운다. 아직 못 보낸 것과 잠가 둔 메모는 남겨 다시 들어오면 보낸다
+function gateDeny(){
+  if(state.key){ vaultKey=null; ['todo','notes','workout','body','settings','folders','people','edits'].forEach(k=>state[k]=[]);
+    Object.assign(state,{key:'',cul:null,culKey:'',vaultRows:{},foldersEnc:'',plan:JSON.parse(JSON.stringify(PLAN_DEFAULT)),goal:null,meals:{},rocks:{},edDone:null,editScan:null,editState:{}});
+    document.querySelectorAll('.overlay.show').forEach(o=>closeM(o.id)); render(); }
+  state.gate=1; persist(); if(!gate||gate==='wait') gateShow('mail');
+}
+async function logoutAll(){
+  if(!confirm('맥과 폰에서 모두 로그아웃합니다. 다시 로그인해야 하고, 단축어 열쇠와 문화부 열쇠도 다시 넣어야 합니다. 할까요?')) return;
+  await sync(); let r; try{ r=await srvLogin({do:'logoutAll',k:state.key}); }catch(e){ r={}; }
+  if(r.ok || r.error==='key') gateDeny(); else alert('로그아웃하지 못했습니다. 잠시 뒤 다시 해 주세요');
+}
+async function skeyGo(){
+  const o=$('skeyOut'), b=$('skeyBtn');
+  if(o.value){ o.select(); try{ await navigator.clipboard.writeText(o.value); b.textContent='복사됨'; }catch(e){ document.execCommand('copy'); b.textContent='복사됨'; } return; }
+  if(!confirm('단축어 열쇠를 만들까요? 전에 만든 열쇠가 있으면 그것은 멈춥니다.')) return;
+  let r; try{ r=await srvLogin({do:'skey',k:state.key}); }catch(e){ r={}; }
+  if(!r.ok) return alert('만들지 못했습니다. 잠시 뒤 다시 해 주세요');
+  o.value=r.key; o.hidden=false; b.textContent='복사';
+}
+window.addEventListener('keydown', e=>{ if(gate) e.stopPropagation(); }, true);   // 로그인 창 뒤에서 단축키가 먹지 않게
+
 // ── INIT ───────────────────────────────────────────────────────
-render(); goPage('today'); setSync(); sync();
+render(); goPage('today'); setSync();
+if(state.apiUrl && !state.key){ if(state.gate) gateShow('mail'); else if(!state.todo.length && navigator.onLine) gateShow('wait'); }   // 처음 연 기기는 서버 대답이 올 때까지 빈 화면
+sync();
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
