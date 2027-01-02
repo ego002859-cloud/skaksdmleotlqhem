@@ -1058,6 +1058,9 @@ button.nav-label.etc{background:none;border:0;cursor:pointer;text-align:left;wid
 .z-tvh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 14px;border-bottom:1px solid #1b202a}.z-tvh b{font-size:16px}.z-tvh span{color:#8992a4;font-size:13px}.z-tvh .z-lk{margin-left:0}.z-tvh .z-bt{padding:7px 12px}
 .z-tv iframe{flex:1;min-height:0;width:100%;border:0;background:#000}.z-qh .z-bt{align-self:center;padding:6px 11px;font-size:13px}.z-qh .z-lk{align-self:center;padding:10px 0 10px 12px;margin-top:-10px;margin-bottom:-10px;cursor:pointer}
 @media(max-width:820px){#tvModal .z-tv{width:100%;height:100vh;height:100dvh;border:0;border-radius:0}.z-tvh{padding:calc(9px + env(safe-area-inset-top)) 12px 9px;gap:8px}.z-tvh span{order:9;flex-basis:100%;font-size:12px}.z-tv iframe{margin-bottom:env(safe-area-inset-bottom)}}
+.z-at em.zon{color:#63d69c;border-color:#23503c}.z-at em.zer{color:#ff8b94;border-color:#7a2a35}
+.z-cn{display:flex;gap:8px;margin-top:10px}.z-cn input{flex:1;min-width:0;background:#0b0e14;border:1px solid #3a4150;border-radius:10px;padding:10px 12px;font-size:16px;color:inherit;outline:0;-webkit-text-security:disc}.z-cn input:focus{border-color:#c8ff3d}.z-cn button:disabled{opacity:.6}
+.z-er{color:#ff8b94;font-size:13px;margin-top:8px;line-height:1.5}.z-bx .z-fn a{color:#5da9ff;cursor:pointer;white-space:nowrap}
 /* Z-CSS⟧ */
 </style>
 </head>
@@ -1391,7 +1394,7 @@ const EDU_MAX = 12;
 const ALIAS = {문화부장:'문화부', 상상:'상상스퀘어', 사업:'개인', 신차장:'개인', 신부장:'개인', 가온파:'개인', 육아:'개인'};   // 예전 분류(신부장·가온파·육아)는 개인으로 보인다 · 시트 값은 그대로
 const TRASH = '🗑';                                                    // 휴지통 = 맨 위 폴더 '🗑' (지운 노트의 폴더 앞에 붙인다 · 옛 버전에서는 그냥 '🗑' 폴더로 보인다)
 const CHS = CATS.filter(c=>c!=='운동');   // 채널 = 할 일 분류 · 편집 채널 · 노트 맨 위 폴더가 같이 쓰는 축
-const APP_VER = '01-01b 인스타·투자·차트';   // 올릴 때마다 바꾼다. 설정 창에 보임 · 올리기.command 가 이 줄로 본체인지 확인
+const APP_VER = '01-02 인스타 연결';   // 올릴 때마다 바꾼다. 설정 창에 보임 · 올리기.command 가 이 줄로 본체인지 확인
 const BIZ_URL = { shin:'', choe:'', roof:'' };   // 주소를 넣으면 사업 탭이 생긴다
 const PAGES = [
   ['week','이번 주','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'],
@@ -1409,7 +1412,7 @@ const PAGES = [
 const K = 'myos-v3';
 const DEFAULT_API = 'https://script.google.com/macros/s/AKfycbzjg-YPDVetuvNBYfxkQdUY_Y9fKvkf_BWiG6-vmUVTxfErCcdeKjR4mdery2ol88Ez/exec';
 let saved={}; try{ saved=JSON.parse(localStorage.getItem(K)||'{}'); }catch(e){}
-const state = Object.assign({todo:[], notes:[], queue:[], workout:[], plan:null, body:[], goal:null, settings:[], folders:[], sbMin:false, foldOpen:{}, ftOpen:false, meals:{}, editScan:null, editState:{}, people:[], edits:[], pplSel:'문화부', rocks:{}, edDone:null, chSel:'', key:'', ig:null, igp:[], iv:null, ivs:null, ivHide:false}, saved);
+const state = Object.assign({todo:[], notes:[], queue:[], workout:[], plan:null, body:[], goal:null, settings:[], folders:[], sbMin:false, foldOpen:{}, ftOpen:false, meals:{}, editScan:null, editState:{}, people:[], edits:[], pplSel:'문화부', rocks:{}, edDone:null, chSel:'', key:'', ig:null, igp:[], iv:null, ivs:null, igs:{}, ivHide:false}, saved);
 delete state.sop; delete state.sopReady; state.queue = state.queue.filter(o => o.sheet!=='sop');   // 문화부(SOP) 탭은 노션으로 옮김(11-11) — 남은 대기열이 저장을 막지 않게
 state.apiUrl = saved.apiUrlOverride || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : DEFAULT_API);   // 설정에서 직접 바꾼 경우만 기기별로 유지. 맥 미리보기(localhost)는 진짜 시트에 안 붙는다
 state.vaultRows = state.vaultRows || {};                           // 암호화된 노트 행(서버와 같은 모양). 잠금이 켜지면 이것만 기기에 남는다
@@ -1495,7 +1498,7 @@ async function applyServer(d){
   if(Array.isArray(d.settings) && !ps.has('rocks') && st.rocks && typeof st.rocks==='object') state.rocks=st.rocks;   // 주마다 역할별 큰 돌   // 사람 장부 = settings 한 칸(JSON)
   if(Array.isArray(d.settings)){ if(!ps.has('edDone')) state.edDone=st.edDone||null; if(!ps.has('edits') && Array.isArray(st.edits)) state.edits=st.edits; }   // 편집 장부 = settings 한 칸(JSON)
   if(Array.isArray(d.settings)){                                    // 인스타 · 투자: ig·iv = 한 칸씩, igp:<id> = 편마다 한 줄, ivs = 서버가 쓰는 시세 칸(읽기만)
-    if(!ps.has('ig') && st.ig && typeof st.ig==='object') state.ig=st.ig; if(!ps.has('iv') && st.iv && typeof st.iv==='object') state.iv=st.iv; state.ivs=st.ivs||null;
+    if(!ps.has('ig') && st.ig && typeof st.ig==='object') state.ig=st.ig; if(!ps.has('iv') && st.iv && typeof st.iv==='object') state.iv=st.iv; state.ivs=st.ivs||null; state.igs=Object.fromEntries(Object.keys(st).filter(k=>k.startsWith('igs:')&&st[k]&&typeof st[k]==='object').map(k=>[k.slice(4),st[k]]));
     state.igp=[...Object.keys(st).filter(k=>k.startsWith('igp:')&&st[k]&&st[k].id).map(k=>st[k]), ...state.igp.filter(p=>ps.has('igp:'+p.id))]; }
   if(Array.isArray(st.folders)){ if(!vaultOn()) state.folders=st.folders; else if(vaultKey) legacyFolders=st.folders; }
   if(Array.isArray(srvNotes)){ await mergeNotes(srvNotes); noteFresh(); }
@@ -4169,6 +4172,7 @@ window.addEventListener('keydown', e=>{ if(gate) e.stopPropagation(); }, true); 
 // ── INIT ───────────────────────────────────────────────────────
 // ⟦Z-JS
 // ══ 인스타 · 투자 (2027-01 · 시안_인스타_투자_0101 그대로) ══════════════════════════════
+// 01-02 인스타 연결: igs:<계정> = 서버(Insta.gs)가 인스타에서 읽어 적는 칸(팔로워 · 최근 글 숫자) — 앱은 읽기만 한다
 // 저장(서버는 그대로 — settings 는 아무 id 나 받는다):  ig = 계정 + 주마다 손으로 적는 숫자 · igp:<id> = 편 하나가 한 줄(칸 하나 5만 자 한도를 피한다) · iv = 내 규칙·산 기록
 //   ivs 는 서버(Invest.gs)가 쓰는 칸(QQQ 종가 · TQQQ 값 · 환율 · 신호 기록) — 앱은 읽기만 한다
 const zNum = v => { v=String(v??'').replace(/,/g,'').replace(/−/g,'-').trim(); return v===''||isNaN(+v) ? null : +v; };
@@ -4195,7 +4199,15 @@ const igD = () => state.ig || (state.ig = {accts:[{id:'a1',name:'신부장',hand
 const igA = id => igD().accts.find(a=>a.id===id);
 const igAt = p => p.d ? p.d+' '+(p.h||'23:59') : '';
 // 판에 놓이는 모양: ok 올라감 · sch 예약됨 · miss 예약 시간이 지났는데 확인 전 · mk 만드는 중(예약 전) · id 기획만
-const igKind = p => p.s==='up' ? 'ok' : p.s==='sch' ? (igAt(p)<zNow() ? 'miss' : 'sch') : p.s==='idea' ? 'id' : 'mk';
+// ── 인스타 연결(01-02): 서버(Insta.gs)가 인스타에서 읽어 settings 의 igs:<계정> 칸에 적어 둔 것 — 앱은 읽기만 한다. 열쇠는 이 기기에 남기지 않는다(붙여 넣는 순간 서버로만 간다)
+const igC = id => (state.igs||{})[id] || null;                                            // 연결된 계정의 서버 칸(없으면 연결 전)
+const igMed = p => p.m ? ((igC(p.a)||{}).media||[]).find(m=>m.id===p.m) || null : null;   // 그 편과 이어진 인스타 글
+const igN = (p,k) => { const m=igMed(p); return m&&m[k]!=null ? m[k] : p[k]; };           // 편의 숫자: 인스타에서 받은 것이 있으면 그것, 없으면 편에 적힌 것
+const igAgo = t => { const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4)); return m<1?'방금':m<60?m+'분 전':m<1440?Math.round(m/60)+'시간 전':Math.round(m/1440)+'일 전'; };
+const igWhen = p => new Date(igAt(p).replace(' ','T'));
+// 예약 시간이 지났나. 연결된 계정은 서버가 그 뒤(20분 넘게 지나서)에 인스타를 보고도 못 찾았을 때만 — 올라가는 족족 '확인 필요'가 떴다 사라지지 않게
+const igLate = p => { const c=igC(p.a); return igAt(p)<zNow() && (!c || !!c.err || !c.at || new Date(c.at)-igWhen(p) > 20*6e4); };
+const igKind = p => p.s==='up' ? 'ok' : p.s==='sch' ? (igLate(p) ? 'miss' : 'sch') : p.s==='idea' ? 'id' : 'mk';
 // 그 계정의 그날 자리: 그날로 적힌 편들. 없는데 약속한 요일이면 빈 자리 하나(k:'no')
 function igSlots(a, ds){ const ps=state.igp.filter(p=>p.a===a.id&&p.d===ds).sort((x,y)=>(x.h||'').localeCompare(y.h||'')); return ps.length ? ps.map(p=>({p,k:igKind(p),ds})) : (a.days||[]).includes(new Date(ds+'T00:00:00').getDay()) ? [{k:'no',ds}] : []; }
 const igWeek = (a, ws) => [0,1,2,3,4,5,6].flatMap(i=>igSlots(a, addDays(ws,i)));
@@ -4210,7 +4222,7 @@ function igUntil(a){ const td=today(); let last=''; for(let i=0;i<35;i++){ const
 // 알림: 빨강 = 예약 시간이 지났는데 확인 안 한 편 · 주황 = 사흘 안에 비는 약속 자리. todo 가 있는 것은 할 일로도 올린다(빈 자리는 이틀 안일 때만)
 function igAlerts(){ const td=today(), out=[];
   state.igp.filter(p=>igKind(p)==='miss').sort((x,y)=>igAt(x).localeCompare(igAt(y))).forEach(p=>{ const n=(igA(p.a)||{}).name||'인스타';
-    out.push({k:'r', id:'igt:'+p.id, t:`${zDay(p.d)} ${p.h||''} 예약 · 올라갔는지 확인해 주세요`, s:`${n} · ${p.t}`, b:'확인', go:`igOpen('${p.id}')`, todo:`${n} ${zMd(p.d)} 예약 올라갔는지 확인`}); });
+    out.push({k:'r', id:'igt:'+p.id, t:`${zDay(p.d)} ${p.h||''} 예약 · ${igC(p.a)&&!igC(p.a).err?'인스타에 안 올라왔습니다':'올라갔는지 확인해 주세요'}`, s:`${n} · ${p.t}`, b:'확인', go:`igOpen('${p.id}')`, todo:`${n} ${zMd(p.d)} 예약 올라갔는지 확인`}); });
   igD().accts.forEach(a=>{ const e=igEmpty(a)[0]; if(!e||dGap(td,e)>3) return; const u=igUntil(a);
     out.push({k:'o', id:`igt:${a.id}:${e}`, t:`${a.name} · ${zDay(e)} 자리가 비어 있습니다`, s:u[2]==='to'?`예약해 둔 것은 ${u[0]}입니다`:u[2]==='n'?`그 뒤에 걸어 둔 ${u[0]}이 있습니다`:'예약해 둔 것이 없습니다', b:'편 넣기', go:`igNew('${a.id}','${e}')`, todo:dGap(td,e)<=2?`${a.name} ${zMd(e)} 편 넣기`:''}); });
   return out; }
@@ -4223,39 +4235,55 @@ function igTodoSync(){ const g=igD(), al=igAlerts().filter(x=>x.todo), on=new Se
 function igAfter(saveIg){ const ch=igTodoSync(); persist(); if(saveIg||ch) putSetting('ig', state.ig); render(); }
 const igSave = () => igAfter(1);
 function igpPut(p){ persist(); putSetting('igp:'+p.id, p); igAfter(); }
-function igTick(){ if(igTodoSync()){ persist(); putSetting('ig', state.ig); } }   // 받아 온 뒤 · 1분마다(시간이 지나 '확인 필요'가 된 것)
+// 인스타에 올라간 글 ↔ 편 잇기. 예약해 둔 편이 그 시간(앞뒤 3시간)에 올라갔으면 '올라감'으로 넘기고, 짝이 없는 글(최근 4주)은 올라간 편으로 새로 넣는다
+// 새로 넣는 편의 id 는 글 번호로 정해서 어느 기기가 해도 같은 줄이 된다(겹치지 않는다). 지운 것은 ig.skip 에 적어 다시 만들지 않는다
+// ponytail: 날짜·시간만 보고 짝짓는다(내용은 안 본다) → 같은 시간대에 계획에 없던 글을 올리면 예약 편과 짝지어질 수 있다. 틀리면 편 창의 [올라감 취소] → 그 글은 따로 한 편이 된다
+function igLink(){ let ch=false; const g=igD(), skip=new Set(g.skip||[]), td=today(), used=new Set(state.igp.map(p=>p.m).filter(Boolean)), NK=['v','l','k','w'];
+  g.accts.forEach(a=>{ const c=igC(a.id); if(!c||!Array.isArray(c.media)) return;
+    c.media.slice().sort((x,y)=>x.ts<y.ts?-1:1).forEach(m=>{ const dt=new Date(m.ts); if(isNaN(dt)) return;
+      if(used.has(m.id)){ const p=m.fz&&state.igp.find(q=>q.m===m.id);   // 굳힌 글(서버가 숫자를 더 안 받는다): 마지막 숫자를 편에 옮겨 적어 둔다(서버 목록에서 빠져도 남게) — 한 번
+        if(p&&NK.some(k=>m[k]!=null&&p[k]!==m[k])){ NK.forEach(k=>{ if(m[k]!=null) p[k]=m[k]; }); putSetting('igp:'+p.id,p); ch=true; } return; }
+      if(skip.has(m.id)) return;
+      const d=iso(dt), h=pad(dt.getHours())+':'+pad(dt.getMinutes()), gap=p=>Math.abs(igWhen(p)-dt)/6e4, near=p=>p.d===d||gap(p)<=180;
+      const cand=state.igp.filter(p=>p.a===a.id&&!p.m&&p.d&&(p.s==='up' ? near(p) : p.s==='sch'&&(p.h?gap(p)<=180:p.d===d))).sort((x,y)=>gap(x)-gap(y))[0];
+      if(cand){ Object.assign(cand,{m:m.id,d,h}); if(cand.s==='sch'){ cand.s='up'; cand.auto=1; } used.add(m.id); putSetting('igp:'+cand.id,cand); ch=true; }
+      else if(dGap(d,td)<=28 && !state.igp.some(p=>p.id==='m'+m.id)){ const p={id:'m'+m.id,a:a.id,t:m.t||'제목 없는 글',s:'up',d,h,m:m.id,auto:1}; state.igp.push(p); used.add(m.id); putSetting('igp:'+p.id,p); ch=true; } }); });
+  return ch; }
+function igTick(){ igLink(); if(igTodoSync()){ persist(); putSetting('ig', state.ig); } }   // 받아 온 뒤 · 1분마다(시간이 지나 '확인 필요'가 된 것)
 // 예약한 편 · 올라간 편은 시간표와 달력에 보인다(보기만 — 누르면 그 편)
 const igOn = ds => state.igp.filter(p=>p.d===ds&&(p.s==='sch'||p.s==='up')).sort((x,y)=>(x.h||'').localeCompare(y.h||''));
 const igEvs = ds => igOn(ds).filter(p=>p.h).map(p=>({id:'igp:'+p.id, ro:'인스타 예약', ig:p.id, title:`인스타 · ${(igA(p.a)||{}).name||''} ${p.t}${p.s==='up'?' ✓':' (예약)'}`, time:p.h, due:ds, category:'개인', dur:20, done:p.s==='up'}));
 // 숫자: 팔로워·문의 DM 은 주마다 손으로 적은 값, 7일 조회·댓글·저장은 올라간 편에 적은 값의 합
-function igNums(a){ const n=(igD().nums||{})[a.id]||{}, f=Object.keys(n).sort().filter(w=>n[w].f!=null), lf=f[f.length-1], pf=f[f.length-2], td=today();
-  const ups=state.igp.filter(p=>p.a===a.id&&p.s==='up'&&p.d), sum=(k,o=0)=>ups.filter(p=>{ const g=dGap(p.d,td)-o; return g>=0&&g<7; }).reduce((s,p)=>s+(+p[k]||0),0), v7=sum('v'), v7p=sum('v',7);
-  return {fol:lf?n[lf].f:null, dFol:lf&&pf?n[lf].f-n[pf].f:0, dm:(n[weekStart()]||{}).dm??null, v7, dV:v7&&v7p?Math.round((v7/v7p-1)*100):0, k7:sum('k'), w7:sum('w'), series:f.slice(-12).map(w=>n[w].f)}; }
+function igNums(a){ const c=igC(a.id), man=(igD().nums||{})[a.id]||{}, auto=!!(c&&c.fol!=null), n=auto ? Object.fromEntries(Object.keys(c.hist||{}).map(w=>[w,{f:c.hist[w]}])) : man, f=Object.keys(n).sort().filter(w=>n[w].f!=null), lf=f[f.length-1], pf=f[f.length-2], td=today();
+  const ups=state.igp.filter(p=>p.a===a.id&&p.s==='up'&&p.d), sum=(k,o=0)=>ups.filter(p=>{ const g=dGap(p.d,td)-o; return g>=0&&g<7; }).reduce((s,p)=>s+(+igN(p,k)||0),0), v7=sum('v'), v7p=sum('v',7);
+  return {auto, fol:auto?c.fol:lf?n[lf].f:null, dFol:lf&&pf?n[lf].f-n[pf].f:0, dm:(man[weekStart()]||{}).dm??null, v7, dV:v7&&v7p?Math.round((v7/v7p-1)*100):0, k7:sum('k'), w7:sum('w'), series:f.slice(-12).map(w=>n[w].f)}; }
 // 올해 목표: 팔로워 N명 또는 문의 월 N건 → [글, 퍼센트].  ponytail: 문의는 주 시작일이 이 달인 주만 더한다(달이 걸친 주는 어림)
 function igGoal(a, m){ const t=+a.gv||0; if(!t) return ['정하지 않음',0]; if(a.gk!=='dm'){ const p=m.fol==null?0:Math.min(100,Math.round(m.fol/t*100)); return [`팔로워 ${zK(t)} · ${p}%`,p]; }
   const n=(igD().nums||{})[a.id]||{}, mon=today().slice(0,7), s=Object.keys(n).filter(w=>w.slice(0,7)===mon).reduce((x,w)=>x+(+n[w].dm||0),0), p=Math.min(100,Math.round(s/t*100)); return [`문의 월 ${zN(t)}건 · ${p}%`,p]; }
 // 그 계정 평균 조회의 몇 배인가(올라간 편이 둘은 있어야 견준다)
-function igRatio(p){ const l=state.igp.filter(q=>q.a===p.a&&q.s==='up'&&+q.v>0); return +p.v>0&&l.length>1 ? +p.v/(l.reduce((s,q)=>s+ +q.v,0)/l.length) : 0; }
+function igRatio(p){ const l=state.igp.filter(q=>q.a===p.a&&q.s==='up'&&+igN(q,'v')>0), v=+igN(p,'v'); return v>0&&l.length>1 ? v/(l.reduce((s,q)=>s+ +igN(q,'v'),0)/l.length) : 0; }
 // 다 만든 편 중 날짜 없는 것에는 그 계정의 다음 빈 자리를 차례로 권한다
 function igSug(){ const m={}; igD().accts.forEach(a=>{ const e=igEmpty(a,56); state.igp.filter(p=>p.a===a.id&&p.s==='ready'&&!p.d).forEach((p,i)=>{ if(e[i]) m[p.id]=e[i]; }); }); return m; }
 const zUp = d => !d ? '' : d>0 ? `<u>▲ ${zN(d)}</u>` : `<u class="zneg">▼ ${zN(-d)}</u>`;
 const zDots = sl => sl.map(s=>`<i class="z-d ${IG_DC[s.k]}"></i>`).join('');
-function zSpark(v, col){ if(v.length<2) return '<p>팔로워를 2주 넘게 적으면 선이 생깁니다</p>'; const lo=Math.min(...v), hi=Math.max(...v), X=i=>2+196*i/(v.length-1), Y=p=>30-26*(hi>lo?(p-lo)/(hi-lo):.5);
+function zSpark(v, col, auto){ if(v.length<2) return `<p>${auto?'한 주가 지나면 선이 생깁니다(주마다 저절로 쌓입니다)':'팔로워를 2주 넘게 적으면 선이 생깁니다'}</p>`; const lo=Math.min(...v), hi=Math.max(...v), X=i=>2+196*i/(v.length-1), Y=p=>30-26*(hi>lo?(p-lo)/(hi-lo):.5);
   return `<svg viewBox="0 0 200 34" width="100%" style="display:block"><polyline points="${v.map((p,i)=>X(i).toFixed(1)+','+Y(p).toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="2"/></svg>`; }
 const igAl = al => al.map(x=>`<div class="z-al z${x.k}"><div onclick="${x.go}"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div><button onclick="${x.go}">${x.b}</button></div>`).join('');
 
 let igTab='home', igWk=0, igSeg=0;   // 폰: 한눈에 · 이번 주 · 만드는 줄 / 폰 이번 주: 몇 주 뒤 / PC 판: 0 이번 주 · 1 다음 주 · 4 = 4주
 function renderIg(){ if(page!=='ig') return; setHtml('igV', isPhone() ? igPhone() : igPc()); }
+const igPill = a => { const c=igC(a.id); return !c ? '<em>연결 전</em>' : c.err ? '<em class="zer">연결 오류</em>' : '<em class="zon">연결됨</em>'; };
+const igHow = () => { const A=igD().accts, n=A.filter(a=>igC(a.id)).length; return !n ? '계정 연결 전이라 숫자는 손으로 적습니다(노란 글씨)' : n<A.length ? `연결한 계정 ${n}개는 인스타에서 저절로 받습니다 · 노란 글씨는 손으로 적는 칸` : '숫자는 인스타에서 저절로 받습니다(한 시간마다)'+(A.some(a=>a.dm)?' · 문의 DM 만 손으로':''); };
 function igCard(a){ const m=igNums(a), wk=igWeek(a,weekStart()), c=k=>wk.filter(s=>s.k===k).length, u0=igUntil(a), u=u0[1]==='zx'&&!(a.days||[]).length ? ['요일을 정해 주세요','zq'] : u0, g=igGoal(a,m), ws=weekStart();
-  const cell=(k,v,x='',hand)=>`<div class="${hand?'zhand':''}${v==null?' zna':''}"><small>${k}${hand?' <i>손으로</i>':''}</small><b>${v==null?'—':v}</b>${x}</div>`, v7=cell('7일 조회',m.v7?zK(m.v7):null,m.dV?`<u${m.dV<0?' class="zneg"':''}>${m.dV<0?'▼':'▲'} ${Math.abs(m.dV)}%</u>`:''), fol=cell('팔로워',m.fol==null?null:zN(m.fol),zUp(m.dFol),1), cm=cell('댓글',m.k7?zN(m.k7):null);
-  return `<section class="z-ac" style="--c:${a.color}" onclick="igaOpen('${a.id}')"><div class="z-at"><b>${esc(a.name)}</b><small>${esc(a.handle||'')}</small><em>연결 전</em></div><div class="z-an">${a.dm ? cell('문의 DM',m.dm==null?null:zN(m.dm),'',1)+cm+fol+v7 : fol+v7+cm+cell('저장',m.w7?zN(m.w7):null)}</div>
-    <div class="z-spk"><small>팔로워 · 최근 12주</small>${zSpark(m.series,a.color)}</div>
+  const cell=(k,v,x='',hand)=>`<div class="${hand?'zhand':''}${v==null?' zna':''}"><small>${k}${hand?' <i>손으로</i>':''}</small><b>${v==null?'—':v}</b>${x}</div>`, v7=cell('7일 조회',m.v7?zK(m.v7):null,m.dV?`<u${m.dV<0?' class="zneg"':''}>${m.dV<0?'▼':'▲'} ${Math.abs(m.dV)}%</u>`:''), fol=cell('팔로워',m.fol==null?null:zN(m.fol),zUp(m.dFol),!m.auto), cm=cell('댓글',m.k7?zN(m.k7):null);
+  return `<section class="z-ac" style="--c:${a.color}" onclick="igaOpen('${a.id}')"><div class="z-at"><b>${esc(a.name)}</b><small>${esc(a.handle||'')}</small>${igPill(a)}</div><div class="z-an">${a.dm ? cell('문의 DM',m.dm==null?null:zN(m.dm),'',1)+cm+fol+v7 : fol+v7+cm+cell('저장',m.w7?zN(m.w7):null)}</div>
+    <div class="z-spk"><small>팔로워 · 최근 12주</small>${zSpark(m.series,a.color,m.auto)}</div>
     <div class="z-ar"><span>이번 주</span>${zDots(wk)}<b>${[c('ok')&&`올라감 ${c('ok')}`, c('sch')&&`예약 ${c('sch')}`, c('miss')&&`확인 필요 ${c('miss')}`].filter(Boolean).join(' · ')||(wk.length?'아직 없음':'자리 없음')}</b></div>
     <div class="z-a4"><div><span>앞으로 4주 예약</span><b class="${u[1]}">${u[0]}</b></div><div class="z-w4">${[0,1,2,3].map(i=>`<span><span>${zDots(igWeek(a,addDays(ws,7*i)))}</span><small>${i?i>1?md(addDays(ws,7*i))+' 주':'다음 주':'이번 주'}</small></span>`).join('')}</div></div>
     <div class="z-ar"><span>올해 목표</span><span class="z-gl"><i style="width:${g[1]}%"></i></span><b>${g[0]}</b></div></section>`; }
 function igBoard(ws){ const td=today(), days=[0,1,2,3,4,5,6].map(i=>addDays(ws,i));
   const chip=(a,s)=>{ const p=s.p; if(!p) return `<a class="z-ch zno" onclick="event.stopPropagation();igNew('${a.id}','${s.ds}')">${s.ds<td?'올린 것 없음':'비어 있음<br>＋'}</a>`;
-    return `<a class="z-ch z${s.k}" onclick="event.stopPropagation();igOpen('${p.id}')"><small>${{ok:'✓ 올라감'+(+p.v?` · 조회 ${zK(p.v)}`:''), sch:`◷ 예약됨 ${p.h||''}`, miss:`확인 필요 · 예약 ${p.h||''}`, mk:`${IG_NM[p.s]} · 예약 전`, id:'기획만 있음'}[s.k]}</small>${esc(p.t)}</a>`; };
+    return `<a class="z-ch z${s.k}" onclick="event.stopPropagation();igOpen('${p.id}')"><small>${{ok:'✓ 올라감'+(+igN(p,'v')?` · 조회 ${zK(igN(p,'v'))}`:''), sch:`◷ 예약됨 ${p.h||''}`, miss:`확인 필요 · 예약 ${p.h||''}`, mk:`${IG_NM[p.s]} · 예약 전`, id:'기획만 있음'}[s.k]}</small>${esc(p.t)}</a>`; };
   return `<div class="z-wkw"><div class="z-wk"><div class="zh zn"></div>${days.map(ds=>`<div class="zh${ds===td?' zt':''}">${zDw(ds)} ${+ds.slice(8)}${ds===td?' · 오늘':''}</div>`).join('')}`
     + igD().accts.map(a=>`<div class="zn" style="--c:${a.color}" onclick="igaOpen('${a.id}')"><b><i></i>${esc(a.name)}</b><small>${igProm(a)}</small></div>`+days.map(ds=>`<div class="zc${ds===td?' zt':''}" onclick="igNew('${a.id}','${ds}')">${igSlots(a,ds).map(s=>chip(a,s)).join('')}</div>`).join('')).join('') + `</div></div>`; }
 function igKan(){ const td=today(), sug=igSug();
@@ -4264,22 +4292,22 @@ function igKan(){ const td=today(), sug=igSug();
   return `<div class="z-kb">${kc('idea','기획')}${kc('make','만드는 중')}${kc('conf','컨펌 기다림')}${kc('ready','다 만듦 · 예약만 걸면 됨',' zrdy','<p>이 칸이 쌓여 있으면 빈 자리가 생기지 않습니다</p>')}</div>`; }
 function igPerf(){ const ups=state.igp.filter(p=>p.s==='up').sort((x,y)=>igAt(y).localeCompare(igAt(x))).slice(0,8), rt=ups.map(igRatio), mx=Math.max(1,...rt), n=v=>+v?zK(v):'—';
   return `<div class="z-tbw">${ups.length?`<div class="z-tr"><span>편</span><span class="zrt">올라간 날</span><span class="zrt">조회</span><span class="zrt">댓글</span><span class="zrt">저장</span><span>계정 평균과 견주면</span></div>`:'<div class="z-emp">올라간 편이 아직 없습니다</div>'}`
-    + ups.map((p,i)=>{ const a=igA(p.a)||{}, r=rt[i]; return `<div class="z-tr" onclick="igOpen('${p.id}')"><span class="z-ti" style="--c:${a.color||'#8992a4'}"><i></i><span>${esc(p.t)}</span><em>${esc(a.name||'')}</em></span><span class="zrt">${p.d?zMd(p.d):''}</span><span class="zrt">${n(p.v)}</span><span class="zrt">${n(p.k)}</span><span class="zrt">${n(p.w)}</span>`
+    + ups.map((p,i)=>{ const a=igA(p.a)||{}, r=rt[i]; return `<div class="z-tr" onclick="igOpen('${p.id}')"><span class="z-ti" style="--c:${a.color||'#8992a4'}"><i></i><span>${esc(p.t)}</span><em>${esc(a.name||'')}</em></span><span class="zrt">${p.d?zMd(p.d):''}</span><span class="zrt">${n(igN(p,'v'))}</span><span class="zrt">${n(igN(p,'k'))}</span><span class="zrt">${n(igN(p,'w'))}</span>`
       + (r?`<span class="z-cmp" style="--c:${r>=2?'#c8ff3d':r>=1.2?'#63d69c':r>=.8?'#8992a4':'#ff8b94'}"><span class="z-gl"><i style="width:${Math.round(r/mx*100)}%"></i></span><b>${r.toFixed(1)}배${r>=2?' 🔥':''}</b></span>`:'<span class="z-mu">—</span>')+`</div>`; }).join('') + `</div>`; }
 function igPc(){ const A=igD().accts, ws=weekStart(), wk=A.flatMap(a=>igWeek(a,ws)), c=k=>wk.filter(s=>s.k===k).length, al=igAlerts(), wl=w=>`${md(w)} ~ ${md(addDays(w,6))}`;
   return `<div class="z-hd"><h1>인스타</h1><span>계정 ${A.length}개 · 이번 주 ${wk.length}편 — 올라감 ${c('ok')} · 예약 ${c('sch')} · 손볼 것 ${wk.length-c('ok')-c('sch')}</span><i class="z-sp"></i><button class="z-bt" onclick="goPage('cal')">달력으로 보기</button><button class="z-bt zp" onclick="igNew()">＋ 편 넣기</button></div>`
     + (al.length?`<div class="z-als">${igAl(al)}</div>`:'')
-    + `<div class="z-sec" style="margin-top:0"><h2>계정 현황표</h2><span>계정 연결 전이라 숫자는 손으로 적습니다(노란 글씨) · 카드를 누르면 그 계정의 1년 화면</span></div><div class="z-acs">${A.map(igCard).join('')}<section class="z-ac zadd" onclick="igaOpen()"><b>＋ 계정 넣기</b><span>이름과 올리는 요일만 정하면<br>아래 판에 줄이 생깁니다</span></section></div>`
+    + `<div class="z-sec" style="margin-top:0"><h2>계정 현황표</h2><span>${igHow()} · 카드를 누르면 그 계정의 1년 화면</span></div><div class="z-acs">${A.map(igCard).join('')}<section class="z-ac zadd" onclick="igaOpen()"><b>＋ 계정 넣기</b><span>이름과 올리는 요일만 정하면<br>아래 판에 줄이 생깁니다</span></section></div>`
     + `<div class="z-sec"><h2>이번 주 판</h2><span>계정마다 약속한 요일에 자리가 생깁니다 · 빈 자리를 누르면 그 날짜로 편을 넣습니다</span><i class="z-sp"></i><span class="z-seg">${[[0,'이번 주'],[1,'다음 주'],[4,'4주']].map(([k,n])=>`<button class="${igSeg===k?'zon':''}" onclick="igSeg=${k};renderIg()">${n}</button>`).join('')}</span></div>`
     + (igSeg===4 ? [0,1,2,3].map(i=>`<p class="z-wl">${i?i>1?'':'다음 주 · ':'이번 주 · '}${wl(addDays(ws,7*i))}</p>`+igBoard(addDays(ws,7*i))).join('') : igBoard(addDays(ws,7*igSeg)))
     + `<div class="z-lg"><span><i class="z-d zok"></i> 올라감</span><span><i class="z-d zsch"></i> 예약됨</span><span><i class="z-d zmk"></i> 만드는 중</span><span><i class="z-d"></i> 비어 있음</span><span><i class="z-d zmiss"></i> 예약 시간이 지남 · 확인 필요</span></div>`
     + `<div class="z-sec"><h2>만드는 줄</h2><span>단계는 누를 때만 넘어갑니다 · 올라간 편은 여기서 사라지고 위 판과 달력에만 남습니다</span></div>${igKan()}`
-    + `<div class="z-sec"><h2>올라간 편 성과</h2><span>편을 열어 숫자를 적으면 그 계정 평균과 견줍니다</span></div>${igPerf()}`; }
+    + `<div class="z-sec"><h2>올라간 편 성과</h2><span>${igD().accts.some(a=>igC(a.id))?'연결한 계정의 편은 숫자가 저절로 들어옵니다 · 그 계정 평균과 견줍니다':'편을 열어 숫자를 적으면 그 계정 평균과 견줍니다'}</span></div>${igPerf()}`; }
 function igPhone(){ const A=igD().accts, td=today(), seg=[['home','한눈에'],['week','이번 주'],['kan','만드는 줄']];
   const head=`<div class="z-hd"><h1>인스타</h1><span>${+td.slice(5,7)}월 ${+td.slice(8)}일 ${zDw(td)}</span><i class="z-sp"></i><button class="z-bt zp" onclick="igNew()">＋ 편</button></div><div class="z-seg zfull">${seg.map(([k,n])=>`<button class="${igTab===k?'zon':''}" onclick="igTab='${k}';renderIg()">${n}</button>`).join('')}</div>`;
   if(igTab==='kan') return head+igKan();
   if(igTab==='week'){ const ws=addDays(weekStart(),7*igWk);
-    const c1=(a,s)=>{ const p=s.p; return p ? `<a class="z-c1 z${s.k}" onclick="igOpen('${p.id}')">${zDot(a.color)}<span>${esc(p.t)}</span><small>${{ok:'✓'+(+p.v?' '+zK(p.v):''), sch:'◷ '+(p.h||''), miss:'확인 필요', mk:IG_NM[p.s], id:'기획만'}[s.k]}</small></a>` : `<a class="z-c1 zno" onclick="igNew('${a.id}','${s.ds}')">${zDot(a.color)}<span>${esc(a.name)} ${s.ds<td?'올린 것 없음':'자리 비어 있음'}</span><small>${s.ds<td?'':'＋ 넣기'}</small></a>`; };
+    const c1=(a,s)=>{ const p=s.p; return p ? `<a class="z-c1 z${s.k}" onclick="igOpen('${p.id}')">${zDot(a.color)}<span>${esc(p.t)}</span><small>${{ok:'✓'+(+igN(p,'v')?' '+zK(igN(p,'v')):''), sch:'◷ '+(p.h||''), miss:'확인 필요', mk:IG_NM[p.s], id:'기획만'}[s.k]}</small></a>` : `<a class="z-c1 zno" onclick="igNew('${a.id}','${s.ds}')">${zDot(a.color)}<span>${esc(a.name)} ${s.ds<td?'올린 것 없음':'자리 비어 있음'}</span><small>${s.ds<td?'':'＋ 넣기'}</small></a>`; };
     return head + [0,1,2,3,4,5,6].map(i=>{ const ds=addDays(ws,i); return `<div class="z-dy${ds===td?' zt':''}"><em>${zDw(ds)}<br>${+ds.slice(8)}</em><div>${A.flatMap(a=>igSlots(a,ds).map(s=>c1(a,s))).join('')}</div></div>`; }).join('')
       + `<p class="z-ce" style="margin-top:14px"><a onclick="igWk--;renderIg()">‹ 지난 주</a> &nbsp;·&nbsp; ${igWk?`<a onclick="igWk=0;renderIg()">이번 주</a> &nbsp;·&nbsp; `:''}<a onclick="igWk++;renderIg()">다음 주 ›</a></p>`; }
   const soon=state.igp.filter(p=>p.s!=='up'&&(p.d===td||p.d===addDays(td,1))).sort((x,y)=>igAt(x).localeCompare(igAt(y)));
@@ -4297,9 +4325,11 @@ function igOpen(id){ if(!state.igp.some(p=>p.id===id)) return; igpId=id; igpDraf
 function igpSet(k,v,redraw){ const p=igpCur(); if(!p) return; p[k]=v; if(k==='s'&&v==='conf') p.sent=today(); if((k==='d'||k==='h')&&$('igpDw')) $('igpDw').textContent=p.d?' · '+zDw(p.d):''; if(!igpDraft) igpPut(p); if(redraw) igpDraw(); }
 function igpAcct(id){ const p=igpDraft, a=igA(id); if(!p||!a) return; p.t=$('igpT').value; p.a=id; if(p.d&&!p.h) p.h=a.time||''; igpDraw(); }
 function igpAdd(){ const p=igpDraft; if(!p) return; p.t=($('igpT').value||'').trim(); if(!p.t) return $('igpT').focus(); p.id=uuid(); state.igp.push(p); igpDraft=null; closeM('igpModal'); igpPut(p); }
-function igpStage(s){ const p=igpCur(); if(!p) return; if(s==='up'){ if(!p.d) p.d=today(); if(!p.h) p.h=nowHM(); } igpSet('s',s,1); }
+function igpStage(s){ const p=igpCur(); if(!p) return; if(s==='up'){ if(!p.d) p.d=today(); if(!p.h) p.h=nowHM(); } else if(p.m){ delete p.m; delete p.auto; }   // 올라감 취소: 인스타 글과 잇던 것을 푼다(그 글은 따로 한 편이 된다)
+  igpSet('s',s,1); }
 function igpBook(){ const p=igpCur(); if(!p.d||!p.h){ const e=$('igpM').querySelector(p.d?'input[type=time]':'input[type=date]'); if(e){ e.focus(); e.parentNode.classList.add('zin'); } return; } igpSet('s','sch',1); }
-function igpDel(){ const p=igpCur(); if(!p||!confirm('이 편을 지울까요?')) return; state.igp=state.igp.filter(x=>x.id!==p.id); enqueue({action:'delete',sheet:'settings',id:'igp:'+p.id}); closeM('igpModal'); igAfter(); }
+function igpDel(){ const p=igpCur(); if(!p||!confirm('이 편을 지울까요?')) return; if(p.m){ const g=igD(); g.skip=[...(g.skip||[]), p.m].slice(-200); }   // 이어진 인스타 글은 다시 편으로 만들지 않는다
+  state.igp=state.igp.filter(x=>x.id!==p.id); enqueue({action:'delete',sheet:'settings',id:'igp:'+p.id}); closeM('igpModal'); igAfter(p.m?1:0); }
 function igpCopy(b){ const v=(igpCur()||{}).c||''; if(v) navigator.clipboard.writeText(v).then(()=>{ b.textContent='복사됨'; setTimeout(()=>b.textContent='복사',2000); }); }
 function igpDraw(){ const p=igpCur(); if(!p) return closeM('igpModal'); const a=igA(p.a)||{}, nw=!!igpDraft, k=nw?'':igKind(p), sug=nw?'':igSug()[p.id];
   const steps=[['idea','기획'],['make','만드는 중'],...(a.cf||p.s==='conf'?[['conf','컨펌']]:[]),['ready','예약'],['up','올라감']], si=steps.findIndex(x=>x[0]===(p.s==='sch'?'ready':p.s));
@@ -4308,14 +4338,15 @@ function igpDraw(){ const p=igpCur(); if(!p) return closeM('igpModal'); const a=
   let h = nw ? `<p class="z-who">어느 계정에 넣을까요</p><div class="z-pk" style="margin-bottom:12px">${igD().accts.map(x=>`<button class="${x.id===p.a?'zon':''}" onclick="igpAcct('${x.id}')">${zDot(x.color)}${esc(x.name)}</button>`).join('')}</div>` : `<p class="z-who">${zDot(a.color||'#8992a4')}${esc(a.name||'지운 계정')}${a.handle?' · '+esc(a.handle):''}</p>`;
   h += `<input class="z-t2" id="igpT" value="${esc(p.t)}" placeholder="편 제목" enterkeyhint="done" ${nw?`onkeydown="if(event.key==='Enter'&&!event.isComposing)igpAdd()"`:`onchange="if(this.value.trim())igpSet('t',this.value.trim())" onkeydown="if(event.key==='Enter'&&!event.isComposing)this.blur()"`}>`;
   if(nw) h += when + go('넣기','igpAdd()') + `<p class="z-ce">기획 칸에 들어갑니다 · 날짜는 비워 둬도 됩니다</p>`;
-  else if(p.s==='up'){ const r=igRatio(p), tile=(f,n)=>`<label><small>${n}</small><input inputmode="numeric" value="${p[f]??''}" placeholder="—" onchange="igpSet('${f}',zNum(this.value))"></label>`;
-    h += `<div class="z-okb"><b>✓ 올라감</b><span>${p.d?`${md(p.d)} (${zDw(p.d)}) ${p.h||''}`:''}</span>${a.handle?`<a href="https://www.instagram.com/${encodeURIComponent(a.handle.replace(/^@/,''))}/" target="_blank" rel="noopener">인스타에서 보기 ↗</a>`:''}</div>`
+  else if(p.s==='up'){ const r=igRatio(p), mm=igMed(p), c=igC(p.a), ln=mm&&/^https:\/\/www\.instagram\.com\//.test(mm.ln||'') ? mm.ln : a.handle ? `https://www.instagram.com/${encodeURIComponent(a.handle.replace(/^@/,''))}/` : '';
+    const tile=(f,n)=>mm ? `<div><small>${n}</small><b>${mm[f]!=null?zN(mm[f]):'—'}</b></div>` : `<label><small>${n}</small><input inputmode="numeric" value="${p[f]??''}" placeholder="—" onchange="igpSet('${f}',zNum(this.value))"></label>`;
+    h += `<div class="z-okb"><b>✓ 올라감</b><span>${p.d?`${md(p.d)} (${zDw(p.d)}) ${p.h||''}`:''}</span>${ln?`<a href="${esc(ln)}" target="_blank" rel="noopener">인스타에서 보기 ↗</a>`:''}</div>`
       + `<div class="z-tl2">${tile('v','조회')}${tile('l','좋아요')}${tile('k','댓글')}${tile('w','저장')}</div>`
       + `<div class="z-bx"><div class="z-bh"><small>이 계정 평균과 견주면</small><b class="z-lm">${r?r.toFixed(1)+'배':'—'}</b></div>${r?`<span class="z-gl" style="--c:#c8ff3d;display:block;margin-top:8px"><i style="width:${Math.min(100,Math.round(r*44))}%"></i></span>`:'<p class="z-mu">조회를 적은 편이 둘은 있어야 견줍니다</p>'}</div>`
-      + `<p class="z-ce" style="text-align:left">계정 연결 전이라 숫자는 손으로 적습니다${p.d?` · 올린 지 ${Math.max(0,dGap(p.d,today()))}일`:''}</p><div class="z-bx"><div class="z-bh"><small>다음에 참고할 것</small></div>${ta('nt','잘된 점 · 바꿀 점',44)}</div>`; }
+      + `<p class="z-ce" style="text-align:left">${mm ? (mm.fz?'숫자는 인스타에서 받았습니다(오래된 편이라 더 바뀌지 않음)':`숫자는 인스타에서 저절로 받습니다 · ${igAgo(c.at)} 받음`) : c ? '인스타에서 이 편을 아직 못 찾았습니다 · 숫자는 손으로 적어도 됩니다' : '계정 연결 전이라 숫자는 손으로 적습니다'}${p.d?` · 올린 지 ${Math.max(0,dGap(p.d,today()))}일`:''}</p><div class="z-bx"><div class="z-bh"><small>다음에 참고할 것</small></div>${ta('nt','잘된 점 · 바꿀 점',44)}</div>`; }
   else { h += `<div class="z-stp">${steps.map(([s,n],i)=>`<button class="${i<si||(p.s==='sch'&&i===si)?'zdn':i===si?'znow':''}" onclick="igpStage('${s}')">${n}</button>`).join('')}</div>` + when;
-    if(k==='sch') h += `<div class="z-okb zb"><b>◷ 예약됨</b><span>${zLong(p.d)} ${p.h||''}</span><a onclick="igpStage('ready')">예약 취소</a></div><p class="z-ce">예약 시간이 지나면 올라갔는지 한 번 묻습니다</p>`;
-    else if(k==='miss') h += `<div class="z-okb zm"><b>확인 필요</b><span>${zLong(p.d)} ${p.h||''} 예약 · 시간이 지났습니다</span></div>`+go('올라갔어요',"igpStage('up')")+go('안 올라갔어요 · 다시 예약',"igpStage('ready')",' z2')+`<p class="z-ce">계정 연결 전이라 올라갔는지는 대표님이 눌러 알려 주셔야 합니다</p>`;
+    if(k==='sch') h += `<div class="z-okb zb"><b>◷ 예약됨</b><span>${zLong(p.d)} ${p.h||''}</span><a onclick="igpStage('ready')">예약 취소</a></div><p class="z-ce">${igC(p.a)?'올라가면 저절로 「올라감」으로 넘어갑니다(한 시간 안)':'예약 시간이 지나면 올라갔는지 한 번 묻습니다'}</p>`;
+    else if(k==='miss') h += `<div class="z-okb zm"><b>확인 필요</b><span>${zLong(p.d)} ${p.h||''} 예약 · ${igC(p.a)&&!igC(p.a).err?'인스타에 안 올라왔습니다':'시간이 지났습니다'}</span></div>`+go('올라갔어요',"igpStage('up')")+go('안 올라갔어요 · 다시 예약',"igpStage('ready')",' z2')+`<p class="z-ce">${igC(p.a)&&!igC(p.a).err?`${igAgo(igC(p.a).at)}에 인스타를 봤는데 이 시간에 올라간 글이 없었습니다`:'계정 연결 전이라 올라갔는지는 대표님이 눌러 알려 주셔야 합니다'}</p>`;
     else if(p.s==='idea') h += go('만들기 시작했어요',"igpStage('make')");
     else if(p.s==='make') h += a.cf ? go('컨펌 보냈어요',"igpStage('conf')") : go('다 만들었어요',"igpStage('ready')");
     else if(p.s==='conf') h += go('컨펌 받았어요',"igpStage('ready')")+`<p class="z-ce">${p.sent?(dGap(p.sent,today())?`보낸 지 ${dGap(p.sent,today())}일`:'오늘 보냄'):''}</p>`;
@@ -4323,14 +4354,38 @@ function igpDraw(){ const p=igpCur(); if(!p) return closeM('igpModal'); const a=
     h += `<div class="z-bx"><div class="z-bh"><small>캡션</small><a onclick="igpCopy(this)">복사</a></div>${ta('c','캡션 · 해시태그')}</div><div class="z-bx"><div class="z-bh"><small>메모</small></div>${ta('m','파일 위치 · 참고할 것',44)}</div>`; }
   setHtml('igpM', h + `<div class="z-ft">${nw?'<span></span>':`<span><button class="zdel" onclick="igpDel()">지우기</button>${p.s==='up'?`<button class="zdel" style="color:#8992a4" onclick="igpStage('ready')">올라감 취소</button>`:''}</span>`}<button class="z-bt${nw?'':' zp'}" onclick="closeM('igpModal')">닫기</button></div>`); }
 
+// 연결 칸(계정 창): 열쇠는 붙여 넣는 순간 서버로만 간다 — 이 기기의 저장소·보낼 줄에 남기지 않고, 누르는 즉시 칸도 비운다. 서버는 열쇠를 돌려주지 않는다
+let igBusy='', igMsg='';
+function igConnBox(a){ const c=igC(a.id), hd=(a.handle||'').replace(/^@/,'').toLowerCase(), left=c&&c.exp ? Math.ceil((c.exp-Date.now())/864e5) : 99;
+  const inp=t=>`<div class="z-cn"><input id="igKey" type="text" placeholder="${t}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')igConn('key','${a.id}')"><button class="z-bt zp" onclick="igConn('key','${a.id}')"${igBusy?' disabled':''}>${igBusy==='key'?'확인 중…':'연결'}</button></div>`;
+  const msg=igMsg?`<p class="z-er">${esc(igMsg)}</p>`:'', off=`<a onclick="igConn('off','${a.id}')">${igBusy==='off'?'끊는 중…':'연결 끊기'}</a>`, hd2=(t,col)=>`<div class="z-bh"><small>인스타 연결</small><b style="color:${col}">${t}</b></div>`;
+  if(!c) return `<div class="z-bx" id="igCn">${hd2('연결 전','#8992a4')}<p>연결하면 팔로워 · 조회 · 좋아요 · 댓글 · 저장을 인스타에서 저절로 받습니다.</p>${inp('연결 열쇠 붙여넣기')}${msg}<p class="z-fn">열쇠는 MY OS 서버에만 둡니다(이 기기 · 시트 · 깃허브에 남지 않음) · 숫자를 읽기만 합니다</p></div>`;
+  if(c.err) return `<div class="z-bx" id="igCn">${hd2('연결 오류','#ff8b94')}<p class="z-er" style="margin-top:0">${esc(c.err)}</p><p class="z-mu">받아 둔 숫자는 그대로 보입니다${c.u?` · @${esc(c.u)}`:''}</p>${inp('새 열쇠 붙여넣기')}${msg}<p class="z-fn">${off}</p></div>`;
+  return `<div class="z-bx" id="igCn">${hd2('✓ 연결됨','#63d69c')}<p>@${esc(c.u||'')}${c.fol!=null?` · 팔로워 ${zN(c.fol)}`:''} · ${igAgo(c.at)} 받음</p>`
+    + (c.u&&hd&&c.u.toLowerCase()!==hd ? `<p class="z-er">적어 둔 계정 주소(@${esc(hd)})와 다른 계정입니다 · 열쇠를 바꿔 넣지 않았는지 봐 주세요</p>` : '')
+    + (left<=10 ? `<p class="z-er">열쇠가 ${Math.max(0,left)}일 뒤 끝납니다(저절로 늘리지 못했습니다) · 메타 화면에서 새 열쇠를 만들어 붙여 넣어 주세요</p>${inp('새 열쇠 붙여넣기')}` : '')
+    + `${msg}<p class="z-fn">한 시간마다 저절로 받습니다${c.exp?` · 열쇠는 ${md(iso(new Date(c.exp)))}까지(서버가 저절로 늘립니다)`:''} · ${off}</p></div>`; }
+const igSend = (what,id,token) => fetch(state.apiUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'ig',do:what,id,token:token||'',k:state.key||''})}).then(r=>r.json());
+async function igConn(what, id){ const e=$('igKey'), token=what==='key' ? ((e&&e.value)||'').trim() : ''; if(igBusy) return; if(what==='key'&&!token) return e&&e.focus();
+  if(what==='off'&&!confirm('이 계정의 인스타 연결을 끊을까요?\n서버에 둔 열쇠를 지웁니다. 받아 둔 편은 남습니다.')) return;
+  if(e) e.value=''; igMsg=''; igBusy=what; igaDraw();
+  try{ if(!state.apiUrl) throw new Error('서버에 연결돼 있지 않습니다');
+    const r=await igSend(what,id,token).catch(()=>null); if(!r) throw new Error('서버에 닿지 못했습니다 · 인터넷을 확인한 뒤 다시 붙여 넣어 주세요');
+    if(!r.ok) throw new Error(r.error==='key' ? 'MY OS 로그인이 풀렸습니다 · 다시 로그인한 뒤 붙여 넣어 주세요' : r.error==='unknown action' ? '서버가 옛 버전입니다 · 인스타 연결을 서버에 먼저 올려야 합니다' : r.error||'연결하지 못했습니다');
+    if(what==='off'&&state.igs) delete state.igs[id];
+    await sync(); }
+  catch(err){ igMsg=err.message; }
+  igBusy=''; if($('igaModal').classList.contains('show')) igaDraw(); render(); }
+
 // 계정 하나 창(1년 화면). 새 계정도 같은 창에서 만든다
 let igaId='', igaDraft=null, igaEd=false;
 const igaCur = () => igaDraft || igA(igaId);
-function igaOpen(id){ if(id){ if(!igA(id)) return; igaId=id; igaDraft=null; igaEd=false; } else { igaId=''; igaEd=true; igaDraft={id:'a'+uuid(),name:'',handle:'',color:IG_COL[igD().accts.length%IG_COL.length],days:[],time:''}; } igaDraw(); openM('igaModal'); }
+function igaOpen(id){ igMsg=''; if(id){ if(!igA(id)) return; igaId=id; igaDraft=null; igaEd=false; } else { igaId=''; igaEd=true; igaDraft={id:'a'+uuid(),name:'',handle:'',color:IG_COL[igD().accts.length%IG_COL.length],days:[],time:''}; } igaDraw(); openM('igaModal'); }
 function igaSet(k,v,redraw){ const a=igaCur(); if(!a) return; a[k]=v; if(!igaDraft) igSave(); if(redraw) igaDraw(); }
 function igaDay(d){ const a=igaCur(); a.days=a.days.includes(d)?a.days.filter(x=>x!==d):[...a.days,d]; igaSet('days',a.days,1); }
 function igaAdd(){ const a=igaDraft; if(!a) return; const e=$('igaM').querySelector('[data-f=name]'); a.name=(e.value||'').trim(); if(!a.name) return e.focus(); igD().accts.push(a); igaDraft=null; igaId=a.id; igaEd=false; igSave(); closeM('igaModal'); }
-function igaDel(){ const a=igaCur(), n=state.igp.filter(p=>p.a===a.id).length; if(!confirm(`'${a.name}' 계정을 지울까요?${n?` 이 계정의 편 ${n}개는 만드는 줄에 남습니다.`:''}`)) return; const g=igD(); g.accts=g.accts.filter(x=>x.id!==a.id); closeM('igaModal'); igSave(); }
+function igaDel(){ const a=igaCur(), n=state.igp.filter(p=>p.a===a.id).length; if(igC(a.id)){ igMsg='계정을 지우려면 먼저 인스타 연결을 끊어 주세요(서버에 둔 열쇠를 지웁니다)'; return igaDraw(); }
+  if(!confirm(`'${a.name}' 계정을 지울까요?${n?` 이 계정의 편 ${n}개는 만드는 줄에 남습니다.`:''}`)) return; const g=igD(); g.accts=g.accts.filter(x=>x.id!==a.id); closeM('igaModal'); igSave(); }
 function igaNum(k,v){ const a=igaCur(), g=igD(), o=(g.nums=g.nums||{})[a.id]||(g.nums[a.id]={}), w=o[weekStart()]||(o[weekStart()]={}), x=zNum(v); if(x==null) delete w[k]; else w[k]=x; igSave(); }
 // 올해 52주: 약속한 만큼(주 N편) 올라간 주 = 지킨 주. 이 계정의 첫 편보다 앞선 주는 세지 않는다.  1월 4일이 든 주 = 그 해 첫 주
 function igYear(a){ const w0=weekStartOf(today().slice(0,4)+'-01-04'), cur=weekStart(), need=(a.days||[]).length, mine=state.igp.filter(p=>p.a===a.id&&p.d), first=mine.length?weekStartOf(mine.map(p=>p.d).sort()[0]):'9'; let kept=0, past=0;
@@ -4345,8 +4400,8 @@ function igaDraw(){ const a=igaCur(); if(!a) return closeM('igaModal'); const nw
     + fd('올해 목표',`<select onchange="igaSet('gk',this.value)"><option value="f"${a.gk==='dm'?'':' selected'}>팔로워</option><option value="dm"${a.gk==='dm'?' selected':''}>문의 월 건수</option></select><input inputmode="numeric" value="${a.gv??''}" placeholder="없으면 비움" onchange="igaSet('gv',zNum(this.value))">`);
   const num=(f,lab,ph)=>`<label class="zhand"><small>${lab}</small><input inputmode="numeric" value="${n[f]??''}" placeholder="${ph}" onchange="igaNum('${f}',this.value)"></label>`;
   setHtml('igaM', `<div class="z-hd"><h1>${zDot(a.color)}${esc(a.name)||'새 계정'}</h1><span>${esc(a.handle||'')}</span></div>` + (nw ? ed+`<button class="z-go" onclick="igaAdd()">넣기</button><div class="z-ft"><span></span><button class="z-bt" onclick="closeM('igaModal')">닫기</button></div>` :
-    `<div class="z-tl2">${num('f','팔로워 · 이번 주 적기',m.fol==null?'—':zN(m.fol))}${a.dm?num('dm','문의 DM · 이번 주 적기','—'):`<div><small>7일 조회</small><b>${m.v7?zK(m.v7):'—'}</b>${m.dV?`<u>${m.dV<0?'▼':'▲'} ${Math.abs(m.dV)}%</u>`:''}</div>`}</div>`
-    + `<div class="z-bx"><div class="z-bh"><small>팔로워 · 최근 12주</small>${m.dFol?`<b>${m.dFol>0?'▲':'▼'} ${zN(Math.abs(m.dFol))}</b>`:''}</div>${m.series.length>1?`<div class="z-bars" style="--c:${a.color}">${m.series.map(v=>`<i style="height:${hi>lo?Math.round(30+70*(v-lo)/(hi-lo)):100}%"></i>`).join('')}</div>`:'<p class="z-mu">매주 팔로워를 적으면 막대가 생깁니다</p>'}</div>`
+    `<div class="z-tl2">${m.auto?`<div><small>팔로워 · 인스타에서</small><b>${zN(m.fol)}</b>${zUp(m.dFol)}</div>`:num('f','팔로워 · 이번 주 적기',m.fol==null?'—':zN(m.fol))}${a.dm?num('dm','문의 DM · 이번 주 적기','—'):`<div><small>7일 조회</small><b>${m.v7?zK(m.v7):'—'}</b>${m.dV?`<u>${m.dV<0?'▼':'▲'} ${Math.abs(m.dV)}%</u>`:''}</div>`}</div>`
+    + igConnBox(a) + `<div class="z-bx"><div class="z-bh"><small>팔로워 · 최근 12주</small>${m.dFol?`<b>${m.dFol>0?'▲':'▼'} ${zN(Math.abs(m.dFol))}</b>`:''}</div>${m.series.length>1?`<div class="z-bars" style="--c:${a.color}">${m.series.map(v=>`<i style="height:${hi>lo?Math.round(30+70*(v-lo)/(hi-lo)):100}%"></i>`).join('')}</div>`:`<p class="z-mu">${m.auto?'한 주가 지나면 막대가 생깁니다(주마다 저절로 쌓입니다)':'매주 팔로워를 적으면 막대가 생깁니다'}</p>`}</div>`
     + `<div class="z-bx"><div class="z-bh"><small>올해 목표${+a.gv?' · '+g[0].split(' · ')[0]:''}</small><b>${+a.gv?g[1]+'%':'정하지 않음'}</b></div><span class="z-gl" style="--c:${a.color};display:block;margin-top:8px"><i style="width:${g[1]}%"></i></span></div>`
     + `<div class="z-bx"><div class="z-bh"><small>올리는 약속</small><a onclick="igaEd=!igaEd;igaDraw()">${igaEd?'접기':'고치기'}</a></div><p>${igProm(a)} <span class="z-mu">(주 ${a.days.length}편)</span></p></div>${igaEd?ed:''}` + igYear(a)
     + `<div class="z-ft"><button class="zdel" onclick="igaDel()">계정 지우기</button><button class="z-bt zp" onclick="closeM('igaModal')">닫기</button></div>`)); }
