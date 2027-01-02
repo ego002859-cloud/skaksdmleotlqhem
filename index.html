@@ -1414,7 +1414,7 @@ const EDU_MAX = 12;
 const ALIAS = {문화부장:'문화부', 상상:'상상스퀘어', 사업:'개인', 신차장:'개인', 신부장:'개인', 가온파:'개인', 육아:'개인'};   // 예전 분류(신부장·가온파·육아)는 개인으로 보인다 · 시트 값은 그대로
 const TRASH = '🗑';                                                    // 휴지통 = 맨 위 폴더 '🗑' (지운 노트의 폴더 앞에 붙인다 · 옛 버전에서는 그냥 '🗑' 폴더로 보인다)
 const CHS = CATS.filter(c=>c!=='운동');   // 채널 = 할 일 분류 · 편집 채널 · 노트 맨 위 폴더가 같이 쓰는 축
-const APP_VER = '01-02d 자투';   // 올릴 때마다 바꾼다. 설정 창에 보임 · 올리기.command 가 이 줄로 본체인지 확인
+const APP_VER = '01-02e 자투 기한';   // 올릴 때마다 바꾼다. 설정 창에 보임 · 올리기.command 가 이 줄로 본체인지 확인
 const BIZ_URL = { shin:'', choe:'', roof:'' };   // 주소를 넣으면 사업 탭이 생긴다
 const PAGES = [
   ['week','이번 주','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'],
@@ -4461,14 +4461,16 @@ function ivInd(r, c) {   // 봉마다의 지표 값. 아직 계산할 수 없는
     if (i >= n) out[i] = l ? 100 - 100 / (1 + g / l) : 100; } }
   return out;
 }
-function ivEval(iv, D, C) {   // 지금 회차(cur) = 아직 안 산 첫 회차. 그 규칙이 마지막 종가에서 참이면 신호 — d = 참이 이어지기 시작한 날(주봉은 그 주 월요일) = 신호 하나의 이름
+function ivEval(iv, D, C, now) {   // 지금 회차(cur) = 아직 안 산 첫 회차. 그 규칙이 마지막 종가에서 참이면 신호 — d = 참이 이어지기 시작한 날(주봉은 그 주 월요일) = 신호 하나의 이름. now(오늘 날짜)가 그 회차의 기한(by)에 닿으면 규칙에 안 닿아도 신호(d = 기한 날, by: 1)
   const rules = (iv && iv.rules) || [], buys = (iv && iv.buys) || [], cur = rules.findIndex((_, i) => !buys.some(b => +b.r === i + 1));
   const rows = rules.map(r => { if (!ivOk(r)) return { ok: false };
     const b = ivBars(D, C, r.tf), s = ivInd(r, b.c), at = i => r.op === 'le' ? s[i] <= +r.val : s[i] >= +r.val;
     let k = s.length - 1; const v = s[k], hit = k >= 0 && at(k); if (hit) while (k > 0 && at(k - 1)) k--;
     return { ok: true, v, hit, since: !hit ? '' : r.tf === 'W' ? ivWk(b.d[k]) : b.d[k] }; });
-  const c = rows[cur], m = iv && iv.mute;
-  return { cur, rows, sig: c && c.hit ? { r: cur + 1, d: c.since, muted: !!m && +m.r === cur + 1 && m.d === c.since } : null };
+  const c = rows[cur], m = iv && iv.mute, by = c && c.ok && !c.hit && now && /^\d{4}-\d\d-\d\d$/.test(rules[cur].by || '') && now >= rules[cur].by ? rules[cur].by : '', d = c && c.hit ? c.since : by;
+  if (!d) return { cur, rows, sig: null };
+  const sig = { r: cur + 1, d, muted: !!m && +m.r === cur + 1 && m.d === d }; if (by) sig.by = 1;
+  return { cur, rows, sig };
 }
 // IV-CALC⟧
 const IV_C = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
@@ -4478,7 +4480,7 @@ const ivH = x => state.ivHide ? '•••' : x;
 const zWs = n => n>=1e8 ? '₩'+(n/1e8).toFixed(1)+'억' : n>=1e4 ? '₩'+zN(n/1e4)+'만' : zW(n);
 const ivName = r => ({px:'QQQ 종가', ma:`이동평균선(${r.n||'?'})과의 거리`, rsi:`RSI(${r.n||'?'})`, dd:`고점(${r.n||'?'}봉)에서 빠진 폭`})[r.ind] || '';
 const ivFmt = (r,v) => v==null||isNaN(v) ? '—' : r.ind==='px' ? '$'+v.toFixed(2) : r.ind==='rsi' ? v.toFixed(1) : (v>0?'+':'')+v.toFixed(1)+'%';
-const ivTxt = r => ivOk(r) ? `${r.tf==='W'?'주봉':'일봉'} · ${ivName(r)} ${r.ind==='px'?'$':''}${r.val}${r.ind==='ma'||r.ind==='dd'?'%':''} ${r.op==='le'?'이하':'이상'}` : '규칙을 정해 주세요';
+const ivTxt = r => ivOk(r) ? `${r.tf==='W'?'주봉':'일봉'} · ${ivName(r)} ${r.ind==='px'?'$':''}${r.val}${r.ind==='ma'||r.ind==='dd'?'%':''} ${r.op==='le'?'이하':'이상'}${r.by?` · 못 사면 ${md(r.by)}에`:''}` : '규칙을 정해 주세요';
 // 다음 종가가 얼마면 그 규칙이 참이 되나. 네 지표 모두 종가가 오르면 같이 오르므로 이분법으로 찾는다. 이미 참이거나 ±50% 안에 없으면 0
 function ivLevel(r, D, C){ if(!ivOk(r)||C.length<2) return 0;
   const cut=r.ind==='ma'||r.ind==='dd' ? Math.max(0, C.length-((Math.round(+r.n)||1)+3)*(r.tf==='W'?5:1)) : 0, x=new Date(D[D.length-1]+'T00:00:00Z');   // 평균·고점은 마지막 기간만 보면 된다(RSI 는 앞의 값이 이어져서 전부)
@@ -4488,8 +4490,8 @@ function ivLevel(r, D, C){ if(!ivOk(r)||C.length<2) return 0;
   for(let i=0;i<40;i++){ const m=(lo+hi)/2; if(f(m)<0) lo=m; else hi=m; } return (lo+hi)/2; }
 // 화면이 쓰는 계산 한 벌(시세나 규칙이 바뀔 때만 다시 센다). sig = 지금 뜬 신호(시세를 못 받은 날은 만들지 않는다) · lv = 회차마다 '다음 종가가 여기면 닿는다'
 let ivMemo={k:'',v:null}, ivFold=true;
-function ivView(){ const iv=ivD(), s=state.ivs||{}, D=s.D||[], C=s.C||[], k=(s.at||'')+JSON.stringify([iv.rules,iv.buys.map(b=>b.r),iv.mute]);
-  if(ivMemo.k!==k){ const e=ivEval(iv,D,C); ivMemo={k, v:{e, D, C, last:C[C.length-1]||0, sig:s.err?null:e.sig, lv:iv.rules.map((r,i)=>iv.buys.some(b=>+b.r===i+1)||(e.rows[i]||{}).hit ? 0 : ivLevel(r,D,C))}}; }
+function ivView(){ const iv=ivD(), s=state.ivs||{}, D=s.D||[], C=s.C||[], k=(s.at||'')+today()+JSON.stringify([iv.rules,iv.buys.map(b=>b.r),iv.mute]);
+  if(ivMemo.k!==k){ const e=ivEval(iv,D,C,today()); ivMemo={k, v:{e, D, C, last:C[C.length-1]||0, sig:s.err?null:e.sig, lv:iv.rules.map((r,i)=>iv.buys.some(b=>+b.r===i+1)||(e.rows[i]||{}).hit ? 0 : ivLevel(r,D,C))}}; }
   return ivMemo.v; }
 const ivBadge = () => { const g=ivView().sig; return g&&!g.muted ? '1' : ''; };
 // 가진 것. ponytail: 넣은 돈(원)은 적은 날 받은 환율로 어림한다 → 정확히 하려면 산 기록에 '산 날 환율' 칸을 더한다
@@ -4527,9 +4529,9 @@ function ivLadder(ph){ const v=ivView(), iv=ivD(), R=iv.rules, cur=v.e.cur, sg=v
   R.forEach((r,i)=>{ const b=done[i], nm=`${i+1}회차 · 규칙 ${IV_C[i]}`, go=`ivrOpen(${i})`;
     if(b){ if(!pack) rows.push(row('zdn','✓',nm,`${md(b.d)} 삼 · ${ivH(b.sh+'주')} × $${(+b.px).toFixed(2)}`,'<em>삼</em>',go)); return; }
     if(ivFold&&i>=keep&&R.length-keep>1){ if(!fold++) f0=i; return; }
-    if(sg&&cur===i) return rows.push(sg.muted ? row('',i+1,nm,'이번 신호는 넘김 · 다음 신호를 기다립니다','<em>넘김</em>',go) : row('znow',i+1,nm,`${md(v.D[v.D.length-1])} 종가에 닿음`,ph?'<em>오늘</em>':`<button onclick="event.stopPropagation();ivbOpen()">샀어요</button>`,go));
+    if(sg&&cur===i) return rows.push(sg.muted ? row('',i+1,nm,'이번 신호는 넘김 · 다음 신호를 기다립니다','<em>넘김</em>',go) : row('znow',i+1,nm,sg.by?`정해 둔 날 ${md(sg.d)}이 됨 · 규칙에 안 닿아도 삽니다`:`${md(v.D[v.D.length-1])} 종가에 닿음`,ph?'<em>오늘</em>':`<button onclick="event.stopPropagation();ivbOpen()">샀어요</button>`,go));
     const x=v.lv[i], gp=x?Math.abs((x/v.last-1)*100):0, nr=x&&i===cur;   // 지금 회차: 규칙까지 남은 거리를 막대로(10% 넘게 남으면 빈 막대)
-    rows.push(row('',i+1,nm,!ivOk(r)?'규칙을 정해 주세요':x?`${nr?`<span class="z-dg"><i style="width:${Math.round(Math.max(4,100-gp*10))}%"></i></span>`:''}QQQ가 ${gp.toFixed(1)}% 더 ${x<v.last?'내리면':'오르면'}`:esc(ivTxt(r)),`<em>${!ivOk(r)?'비어 있음':nr?gp.toFixed(1)+'% 남음':'기다림'}</em>`,go)); });
+    rows.push(row('',i+1,nm,!ivOk(r)?'규칙을 정해 주세요':x?`${nr?`<span class="z-dg"><i style="width:${Math.round(Math.max(4,100-gp*10))}%"></i></span>`:''}QQQ가 ${gp.toFixed(1)}% 더 ${x<v.last?'내리면':'오르면'}${r.by?` · 못 사면 ${md(r.by)}에`:''}`:esc(ivTxt(r)),`<em>${!ivOk(r)?'비어 있음':nr?gp.toFixed(1)+'% 남음':'기다림'}</em>`,go)); });
   if(fold) rows.push(row('zfold','…',`${f0+1} ~ ${R.length}회차`,ph?'펼쳐 보기':`나머지 ${fold}회차 펼쳐 보기`,'<em>›</em>','ivFold=false;renderIv()'));
   return rows.join('')+row('zfold','＋','회차 넣기',R.length?`지금은 ${R.length}회차로 나눠 삽니다`:'몇 회차로 나눌지 · 회차마다 규칙을 정합니다','<em>›</em>','ivrAdd()'); }
 // ── 자투: 가진 것은 처음 한 번 적고(iv.hold), 그 뒤 「산 것 적기」가 TQQQ 에 더해진다. 시세·환율은 서버(Invest.gs)가 한 시간마다 ivs 칸에 적는다. 증권사에는 닿지 않는다 · 주문도 없다
@@ -4596,8 +4598,8 @@ function renderIv(){ if(page!=='iv') return;
   const qh=has?`<small>QQQ · ${md(v.D[v.D.length-1])} 종가</small><b>$${v.last.toFixed(2)}</b><u${ch>=0?' class="zup"':''}>${ch>=0?'+':''}${ch.toFixed(1)}%</u>`:'';
   const tvB=ph?`<a class="z-lk" onclick="tvOpen()">트레이딩뷰 차트 ›</a>`:`<button class="z-bt" onclick="tvOpen()">트레이딩뷰 차트 · 선 긋기</button>`;
   const noPx=`<div class="z-qh"><small>QQQ</small><i class="z-sp"></i><span>시세 확인이 아직 꺼져 있습니다</span>${tvB}</div><p class="z-emp">서버에서 시세 확인을 켜면 QQQ 종가 차트와 살 차례 알림이 여기에 뜹니다.<br>규칙 정하기와 산 기록은 지금도 쓸 수 있습니다.</p>`;
-  const sig=!sg?'':ph?`<div class="z-sig zcol"><div><b>🔔 ${sg.r}회차 살 차례입니다</b><span>${md(v.D[v.D.length-1])} QQQ 종가가 규칙 ${IV_C[sg.r-1]}에 닿았습니다</span></div><div class="z-bs"><button class="z-sk" onclick="ivSkip()">이번엔 넘김</button><button class="z-g2" onclick="ivbOpen()">샀어요 적기</button></div></div>`
-    : `<div class="z-sig"><span class="z-bell">🔔</span><div><b>${sg.r}회차 살 차례입니다</b><span>${md(v.D[v.D.length-1])} QQQ 종가가 규칙 ${IV_C[sg.r-1]}에 닿았습니다 · 오늘 탭과 노치에도 할 일로 올라갑니다</span></div><button class="z-sk" onclick="ivSkip()">이번엔 넘김</button><button class="z-g2" onclick="ivbOpen()">샀어요 적기</button></div>`;
+  const sig=!sg?'':ph?`<div class="z-sig zcol"><div><b>🔔 ${sg.r}회차 살 차례입니다</b><span>${sg.by?`정해 둔 날 ${md(sg.d)}이 됐습니다 · 규칙에 안 닿아도 사기로 한 날`:`${md(v.D[v.D.length-1])} QQQ 종가가 규칙 ${IV_C[sg.r-1]}에 닿았습니다`}</span></div><div class="z-bs"><button class="z-sk" onclick="ivSkip()">이번엔 넘김</button><button class="z-g2" onclick="ivbOpen()">샀어요 적기</button></div></div>`
+    : `<div class="z-sig"><span class="z-bell">🔔</span><div><b>${sg.r}회차 살 차례입니다</b><span>${sg.by?`정해 둔 날 ${md(sg.d)}이 됐습니다 · 규칙에 안 닿아도 사기로 한 날`:`${md(v.D[v.D.length-1])} QQQ 종가가 규칙 ${IV_C[sg.r-1]}에 닿았습니다`} · 오늘 탭과 노치에도 할 일로 올라갑니다</span></div><button class="z-sk" onclick="ivSkip()">이번엔 넘김</button><button class="z-g2" onclick="ivbOpen()">샀어요 적기</button></div>`;
   // 돈은 달러로 셈해 두고, 환율을 알면 원으로 보여 준다
   const sgn=x=>x<0?'−':x>0?'+':'', cl=x=>x<0?'z-neg':x>0?'z-pos':'', pct=(r,d=2)=>sgn(r)+Math.abs(r*100).toFixed(d)+'%', M=x=>ivH(fx?zN(Math.abs(x)*fx)+'원':'$'+zN(Math.abs(x))), man=x=>ivH(fx?zN(Math.abs(x)*fx/1e4)+'만원':'$'+zN(Math.abs(x)));
   const P1=x=>fx?zN(x*fx)+'원':'$'+x.toFixed(2), shs=q=>ivH((+(+q).toFixed(2)).toLocaleString('ko-KR')+'주'), D2=x=>ivH('$'+(+x).toFixed(2)), D0=x=>ivH('$'+zN(x));
@@ -4642,7 +4644,7 @@ function ivbSave(){ const iv=ivD(), b=ivbD, sh=zNum($('ivbSh').value), px=zNum($
   if(iv.mute&&+iv.mute.r===+b.r) iv.mute=null; closeM('ivbModal'); if(b.sig) ivTodoDone(b.r,b.sig); ivSave(); }
 function ivbDel(){ const iv=ivD(); if(!confirm('이 기록을 지울까요?')) return; iv.buys=iv.buys.filter(x=>x.id!==ivbD.id); closeM('ivbModal'); ivSave(); }
 function ivbDraw(){ const b=ivbD, v=ivView(), ed=!!b.id, H=ivHold(), pick=!ed&&!b.sig, cur=v.e.cur, past=pick&&ivPast();
-  const who=+b.r&&b.sig ? `${b.r}회차 · 규칙 ${IV_C[b.r-1]} · ${+b.sig.slice(5,7)}월 ${+b.sig.slice(8)}일 종가에 닿음` : ed ? (b.old?'전에 산 것':+b.r?`${b.r}회차 · 신호 없이 삼`:'회차 밖 · 규칙 없이 삼') : '지금은 떠 있는 신호가 없습니다';
+  const who=+b.r&&b.sig ? (ivD().rules[b.r-1]||{}).by===b.sig ? `${b.r}회차 · 정해 둔 날 ${md(b.sig)}이 되어 삼` : `${b.r}회차 · 규칙 ${IV_C[b.r-1]} · ${+b.sig.slice(5,7)}월 ${+b.sig.slice(8)}일 종가에 닿음` : ed ? (b.old?'전에 산 것':+b.r?`${b.r}회차 · 신호 없이 삼`:'회차 밖 · 규칙 없이 삼') : '지금은 떠 있는 신호가 없습니다';
   setHtml('ivbM', `<p class="z-who">${who}</p><h1 class="z-t2">${ed?'산 기록 고치기':'샀어요'}</h1>`
     + (pick?`<div class="z-fd"><small>어떤 것</small><select id="ivbK" onchange="ivbPv()">${past?`<option value="s:${past.d}" selected>${cur+1}회차 · ${md(past.d)} 신호에 산 것</option>`:''}<option value="old"${b.old?' selected':''}>전에 산 것 (MY OS 쓰기 전)</option><option value="0"${b.old||past?'':' selected'}>회차 밖 · 규칙 없이 삼</option>${cur>=0?`<option value="${cur+1}">${cur+1}회차 · 신호 없이 삼</option>`:''}</select></div>`:'')
     + `<div class="z-fd"><small>산 날</small><input type="date" id="ivbDt" value="${esc(b.d||today())}"></div><div class="z-fd zin"><small>몇 주</small><input id="ivbSh" inputmode="decimal" value="${esc(b.sh)}" placeholder="적기" oninput="ivbPv()"></div>`
@@ -4661,7 +4663,7 @@ function ivrDraw(){ const iv=ivD(), R=iv.rules;
     return fd('어떤 지표',sel('ind',[['','고르기'],['px','QQQ 종가'],['ma','이동평균선과의 거리 (%)'],['rsi','RSI'],['dd','고점에서 빠진 폭 (%)']]))+(r.ind&&r.ind!=='px'?fd('기간 (봉 수)',num('n','적기','numeric')):'')
       + fd('봉',`<span class="z-seg"><button class="${r.tf==='W'?'':'zon'}" onclick="ivrSet(${i},'tf','D',1)">일봉</button><button class="${r.tf==='W'?'zon':''}" onclick="ivrSet(${i},'tf','W',1)">주봉</button></span>`)
       + fd('조건',sel('op',[['','고르기'],['le','기준 값 이하로 내려오면'],['ge','기준 값 이상으로 올라가면']]))+fd('기준 값'+(r.ind==='px'?' ($)':pc?' (%)':''),num('val','적기'))+(pc?'<p class="z-ce" style="text-align:left;margin:0 2px 8px">내린 쪽은 앞에 − 를 붙여 적습니다</p>':'')
-      + fd('살 금액 (원)',num('amt','적기','numeric'))+(i===R.length-1&&!iv.buys.some(b=>+b.r===i+1)?`<div class="z-ft" style="margin:0 0 10px"><button class="zdel" onclick="ivrDel(${i})">이 회차 지우기</button><span></span></div>`:''); };
+      + fd('살 금액 (원)',num('amt','적기','numeric'))+fd('이 날까지 못 사면 그날 알림',`<input type="date" value="${esc(r.by||'')}" onchange="ivrSet(${i},'by',this.value)">`)+'<p class="z-ce" style="text-align:left;margin:0 2px 8px">비워 두면 규칙에 닿을 때만 알립니다</p>'+(i===R.length-1&&!iv.buys.some(b=>+b.r===i+1)?`<div class="z-ft" style="margin:0 0 10px"><button class="zdel" onclick="ivrDel(${i})">이 회차 지우기</button><span></span></div>`:''); };
   setHtml('ivrM', `<div class="z-hd"><h1>내 규칙</h1></div><div class="z-bx"><div class="z-bh"><small>지키는 원칙</small><a onclick="ivrPr=!ivrPr;ivrDraw()">${ivrPr?'접기':'고치기'}</a></div>${ivrPr?`<textarea style="min-height:96px" onchange="ivD().prin=this.value;ivSave()">${esc(iv.prin||'')}</textarea>`:`<p style="white-space:pre-line">${esc(iv.prin||'')}</p>`}</div>`
     + `<h5 class="z-h5">회차마다 규칙 <span class="z-mu">— 눌러서 고칩니다</span></h5>` + (R.map((r,i)=>{ const on=i===ivrOn; return `<div class="z-lr" onclick="ivrOn=${on?-1:i};ivrDraw()"><div><b>규칙 ${IV_C[i]} · ${i+1}회차${iv.buys.some(b=>+b.r===i+1)?' · 삼':''}</b><small>${on?'아래에서 고치는 중':esc(ivTxt(r))+(+r.amt?' · '+ivH(zW(r.amt)):'')}</small></div><span class="z-rt"><small>${on?'접기':'고치기'}</small></span></div>`+(on?ed(r,i):''); }).join('') || '<div class="z-emp">아직 회차가 없습니다</div>')
     + `<button class="z-go z2" onclick="ivrAdd()">＋ 회차 넣기</button><p class="z-ce" style="text-align:left">규칙의 내용과 숫자는 대표님이 정합니다. MY OS는 그 규칙을 하루 한 번 종가에 그대로 대 볼 뿐입니다.</p><div class="z-ft"><span></span><button class="z-bt zp" onclick="closeM('ivrModal')">닫기</button></div>`); }
